@@ -1,0 +1,97 @@
+{
+  "timestamp": "2025-06-29T09:36:01.521Z",
+  "filters": {
+    "topCount": 500,
+    "inputFile": "/Users/akhil/Documents/akhilmern/Arbitrage/TraderV1 /FilteredInstruments_Above50.json",
+    "outputFile": "/Users/akhil/Documents/akhilmern/Arbitrage/TraderV1 /FilteredInstruments_Top500.json"
+  },
+  "summary": {
+    "totalInstruments": 1731,
+    "instrumentsWithMarketCap": 500,
+    "highestMarketCap": 3325000,
+    "lowestMarketCap": 857.5,
+    "averageMarketCap": 21987.72646000005
+  },
+  "top10ByMarketCap": [
+    {
+      "symbol": "NHIT",
+      "marketCap": 3325000,
+      "price": 133,
+      "lotSize": 25000,
+      "nseKey": "NSE_EQ|INE0H7R23014",
+      "bseKey": "BSE_EQ|INE0H7R23014"
+    },
+    {
+      "symbol": "CUBEINVIT",
+      "marketCap": 3187500,
+      "price": 127.5,
+      "lotSize": 25000,
+      "nseKey": "NSE_EQ|INE0NR623014",
+      "bseKey": "BSE_EQ|INE0NR623014"
+    },
+    {
+      "symbol": "ANZEN",
+      "marketCap": 2814000,
+      "price": 112.56,
+      "lotSize": 25000,
+      "nseKey": "NSE_EQ|INE0MIZ23019",
+      "bseKey": "BSE_EQ|INE0MIZ23019"
+    },
+    {
+      "symbol": "MRF",
+      "marketCap": 142515,
+      "price": 142515,
+      "lotSize": 1,
+      "nseKey": "NSE_EQ|INE883A01011",
+      "bseKey": "BSE_EQ|INE883A01011"
+    },
+    {
+      "symbol": "PAGEIND",
+      "marketCap": 48700,
+      "price": 48700,
+      "lotSize": 1,
+      "nseKey": "NSE_EQ|INE761H01022",
+      "bseKey": "BSE_EQ|INE761H01022"
+    },
+    {
+      "symbol": "HONAUT",
+      "marketCap": 38650,
+      "price": 38650,
+      "lotSize": 1,
+      "nseKey": "NSE_EQ|INE671A01010",
+      "bseKey": "BSE_EQ|INE671A01010"
+    },
+    {
+      "symbol": "ABBOTINDIA",
+      "marketCap": 33055,
+      "price": 33055,
+      "lotSize": 1,
+      "nseKey": "NSE_EQ|INE358A01014",
+      "bseKey": "BSE_EQ|INE358A01014"
+    },
+    {
+      "symbol": "BOSCHLTD",
+      "marketCap": 32215,
+      "price": 32215,
+      "lotSize": 1,
+      "nseKey": "NSE_EQ|INE323A01026",
+      "bseKey": "BSE_EQ|INE323A01026"
+    },
+    {
+      "symbol": "SHREECEM",
+      "marketCap": 30105,
+      "price": 30105,
+      "lotSize": 1,
+      "nseKey": "NSE_EQ|INE070A01015",
+      "bseKey": "BSE_EQ|INE070A01015"
+    },
+    {
+      "symbol": "3MINDIA",
+      "marketCap": 28605,
+      "price": 28605,
+      "lotSize": 1,
+      "nseKey": "NSE_EQ|INE470A01017",
+      "bseKey": "BSE_EQ|INE470A01017"
+    }
+  ]
+}

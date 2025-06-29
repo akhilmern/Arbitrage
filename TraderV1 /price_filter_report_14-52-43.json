@@ -1,0 +1,1991 @@
+{
+  "timestamp": "2025-06-29T09:22:43.001Z",
+  "minPrice": 50,
+  "totalInstruments": 2127,
+  "included": 1731,
+  "excluded": 396,
+  "notFound": 0,
+  "excludedStocks": [
+    {
+      "symbol": "CAPTRU-RE",
+      "price": 0.03,
+      "reason": "Price ₹0.03 < ₹50"
+    },
+    {
+      "symbol": "SANWARIA",
+      "price": 0.38,
+      "reason": "Price ₹0.38 < ₹50"
+    },
+    {
+      "symbol": "DHARAN",
+      "price": 0.45,
+      "reason": "Price ₹0.45 < ₹50"
+    },
+    {
+      "symbol": "SITINET",
+      "price": 0.49,
+      "reason": "Price ₹0.49 < ₹50"
+    },
+    {
+      "symbol": "FILATFASH",
+      "price": 0.5,
+      "reason": "Price ₹0.5 < ₹50"
+    },
+    {
+      "symbol": "AKSHAR",
+      "price": 0.54,
+      "reason": "Price ₹0.54 < ₹50"
+    },
+    {
+      "symbol": "FEL",
+      "price": 0.6,
+      "reason": "Price ₹0.6 < ₹50"
+    },
+    {
+      "symbol": "TPHQ",
+      "price": 0.76,
+      "reason": "Price ₹0.76 < ₹50"
+    },
+    {
+      "symbol": "VIVIDHA",
+      "price": 0.85,
+      "reason": "Price ₹0.85 < ₹50"
+    },
+    {
+      "symbol": "EXCEL",
+      "price": 0.85,
+      "reason": "Price ₹0.85 < ₹50"
+    },
+    {
+      "symbol": "SETUINFRA",
+      "price": 0.9,
+      "reason": "Price ₹0.9 < ₹50"
+    },
+    {
+      "symbol": "GOENKA",
+      "price": 0.92,
+      "reason": "Price ₹0.92 < ₹50"
+    },
+    {
+      "symbol": "GATECHDVR",
+      "price": 1,
+      "reason": "Price ₹1 < ₹50"
+    },
+    {
+      "symbol": "GATECH",
+      "price": 1.01,
+      "reason": "Price ₹1.01 < ₹50"
+    },
+    {
+      "symbol": "GAYAHWS",
+      "price": 1.29,
+      "reason": "Price ₹1.29 < ₹50"
+    },
+    {
+      "symbol": "VINNY",
+      "price": 1.41,
+      "reason": "Price ₹1.41 < ₹50"
+    },
+    {
+      "symbol": "INVENTURE",
+      "price": 1.63,
+      "reason": "Price ₹1.63 < ₹50"
+    },
+    {
+      "symbol": "NAVKARURB",
+      "price": 1.72,
+      "reason": "Price ₹1.72 < ₹50"
+    },
+    {
+      "symbol": "FLFL",
+      "price": 1.73,
+      "reason": "Price ₹1.73 < ₹50"
+    },
+    {
+      "symbol": "ROLLT",
+      "price": 1.74,
+      "reason": "Price ₹1.74 < ₹50"
+    },
+    {
+      "symbol": "COMPINFO",
+      "price": 1.85,
+      "reason": "Price ₹1.85 < ₹50"
+    },
+    {
+      "symbol": "GTLINFRA",
+      "price": 1.86,
+      "reason": "Price ₹1.86 < ₹50"
+    },
+    {
+      "symbol": "ANKITMETAL",
+      "price": 1.93,
+      "reason": "Price ₹1.93 < ₹50"
+    },
+    {
+      "symbol": "WINSOME",
+      "price": 1.93,
+      "reason": "Price ₹1.93 < ₹50"
+    },
+    {
+      "symbol": "SUNDARAM",
+      "price": 2.11,
+      "reason": "Price ₹2.11 < ₹50"
+    },
+    {
+      "symbol": "MTEDUCARE",
+      "price": 2.13,
+      "reason": "Price ₹2.13 < ₹50"
+    },
+    {
+      "symbol": "KANANIIND",
+      "price": 2.13,
+      "reason": "Price ₹2.13 < ₹50"
+    },
+    {
+      "symbol": "ESSENTIA",
+      "price": 2.2,
+      "reason": "Price ₹2.2 < ₹50"
+    },
+    {
+      "symbol": "FSC",
+      "price": 2.2,
+      "reason": "Price ₹2.2 < ₹50"
+    },
+    {
+      "symbol": "MEP",
+      "price": 2.22,
+      "reason": "Price ₹2.22 < ₹50"
+    },
+    {
+      "symbol": "IMPEXFERRO",
+      "price": 2.28,
+      "reason": "Price ₹2.28 < ₹50"
+    },
+    {
+      "symbol": "VIJIFIN",
+      "price": 2.3,
+      "reason": "Price ₹2.3 < ₹50"
+    },
+    {
+      "symbol": "HAVISHA",
+      "price": 2.4,
+      "reason": "Price ₹2.4 < ₹50"
+    },
+    {
+      "symbol": "VIKASECO",
+      "price": 2.49,
+      "reason": "Price ₹2.49 < ₹50"
+    },
+    {
+      "symbol": "ARSHIYA",
+      "price": 2.49,
+      "reason": "Price ₹2.49 < ₹50"
+    },
+    {
+      "symbol": "PARASPETRO",
+      "price": 2.54,
+      "reason": "Price ₹2.54 < ₹50"
+    },
+    {
+      "symbol": "VIKASLIFE",
+      "price": 2.58,
+      "reason": "Price ₹2.58 < ₹50"
+    },
+    {
+      "symbol": "FCSSOFT",
+      "price": 2.59,
+      "reason": "Price ₹2.59 < ₹50"
+    },
+    {
+      "symbol": "ORCHASP",
+      "price": 2.84,
+      "reason": "Price ₹2.84 < ₹50"
+    },
+    {
+      "symbol": "SAKUMA",
+      "price": 3.02,
+      "reason": "Price ₹3.02 < ₹50"
+    },
+    {
+      "symbol": "SVPGLOB",
+      "price": 3.3,
+      "reason": "Price ₹3.3 < ₹50"
+    },
+    {
+      "symbol": "DAVANGERE",
+      "price": 3.38,
+      "reason": "Price ₹3.38 < ₹50"
+    },
+    {
+      "symbol": "KEEPLEARN",
+      "price": 3.51,
+      "reason": "Price ₹3.51 < ₹50"
+    },
+    {
+      "symbol": "FELDVR",
+      "price": 3.53,
+      "reason": "Price ₹3.53 < ₹50"
+    },
+    {
+      "symbol": "PREMIER",
+      "price": 3.69,
+      "reason": "Price ₹3.69 < ₹50"
+    },
+    {
+      "symbol": "NDL",
+      "price": 3.78,
+      "reason": "Price ₹3.78 < ₹50"
+    },
+    {
+      "symbol": "NOIDATOLL",
+      "price": 3.8,
+      "reason": "Price ₹3.8 < ₹50"
+    },
+    {
+      "symbol": "SUVIDHAA",
+      "price": 3.84,
+      "reason": "Price ₹3.84 < ₹50"
+    },
+    {
+      "symbol": "IL&FSTRANS",
+      "price": 3.92,
+      "reason": "Price ₹3.92 < ₹50"
+    },
+    {
+      "symbol": "SHAH",
+      "price": 4.01,
+      "reason": "Price ₹4.01 < ₹50"
+    },
+    {
+      "symbol": "ANSALAPI",
+      "price": 4.07,
+      "reason": "Price ₹4.07 < ₹50"
+    },
+    {
+      "symbol": "CALSOFTPP",
+      "price": 4.21,
+      "reason": "Price ₹4.21 < ₹50"
+    },
+    {
+      "symbol": "GVKPIL",
+      "price": 4.23,
+      "reason": "Price ₹4.23 < ₹50"
+    },
+    {
+      "symbol": "RADAAN",
+      "price": 4.24,
+      "reason": "Price ₹4.24 < ₹50"
+    },
+    {
+      "symbol": "AGSTRA",
+      "price": 4.54,
+      "reason": "Price ₹4.54 < ₹50"
+    },
+    {
+      "symbol": "LAKPRE",
+      "price": 4.69,
+      "reason": "Price ₹4.69 < ₹50"
+    },
+    {
+      "symbol": "DNAMEDIA",
+      "price": 4.92,
+      "reason": "Price ₹4.92 < ₹50"
+    },
+    {
+      "symbol": "DISHTV",
+      "price": 4.93,
+      "reason": "Price ₹4.93 < ₹50"
+    },
+    {
+      "symbol": "KRIDHANINF",
+      "price": 5.08,
+      "reason": "Price ₹5.08 < ₹50"
+    },
+    {
+      "symbol": "SADBHIN",
+      "price": 5.12,
+      "reason": "Price ₹5.12 < ₹50"
+    },
+    {
+      "symbol": "NAGAFERT",
+      "price": 5.41,
+      "reason": "Price ₹5.41 < ₹50"
+    },
+    {
+      "symbol": "BHANDARI",
+      "price": 5.5,
+      "reason": "Price ₹5.5 < ₹50"
+    },
+    {
+      "symbol": "UMESLTD",
+      "price": 5.79,
+      "reason": "Price ₹5.79 < ₹50"
+    },
+    {
+      "symbol": "DUCON",
+      "price": 5.97,
+      "reason": "Price ₹5.97 < ₹50"
+    },
+    {
+      "symbol": "GLFL",
+      "price": 6.12,
+      "reason": "Price ₹6.12 < ₹50"
+    },
+    {
+      "symbol": "PRAKASHSTL",
+      "price": 6.25,
+      "reason": "Price ₹6.25 < ₹50"
+    },
+    {
+      "symbol": "SABEVENTS",
+      "price": 6.26,
+      "reason": "Price ₹6.26 < ₹50"
+    },
+    {
+      "symbol": "KESORAMIND",
+      "price": 6.27,
+      "reason": "Price ₹6.27 < ₹50"
+    },
+    {
+      "symbol": "RHFL",
+      "price": 6.31,
+      "reason": "Price ₹6.31 < ₹50"
+    },
+    {
+      "symbol": "CEREBRAINT",
+      "price": 6.52,
+      "reason": "Price ₹6.52 < ₹50"
+    },
+    {
+      "symbol": "NEXTMEDIA",
+      "price": 6.93,
+      "reason": "Price ₹6.93 < ₹50"
+    },
+    {
+      "symbol": "DCMFINSERV",
+      "price": 6.98,
+      "reason": "Price ₹6.98 < ₹50"
+    },
+    {
+      "symbol": "COUNCODOS",
+      "price": 7.05,
+      "reason": "Price ₹7.05 < ₹50"
+    },
+    {
+      "symbol": "TVVISION",
+      "price": 7.06,
+      "reason": "Price ₹7.06 < ₹50"
+    },
+    {
+      "symbol": "SAMBHAAV",
+      "price": 7.11,
+      "reason": "Price ₹7.11 < ₹50"
+    },
+    {
+      "symbol": "SARVESHWAR",
+      "price": 7.12,
+      "reason": "Price ₹7.12 < ₹50"
+    },
+    {
+      "symbol": "IDEA",
+      "price": 7.24,
+      "reason": "Price ₹7.24 < ₹50"
+    },
+    {
+      "symbol": "SHYAMCENT",
+      "price": 7.33,
+      "reason": "Price ₹7.33 < ₹50"
+    },
+    {
+      "symbol": "MADHUCON",
+      "price": 7.36,
+      "reason": "Price ₹7.36 < ₹50"
+    },
+    {
+      "symbol": "BAGFILMS",
+      "price": 7.43,
+      "reason": "Price ₹7.43 < ₹50"
+    },
+    {
+      "symbol": "AFIL",
+      "price": 7.49,
+      "reason": "Price ₹7.49 < ₹50"
+    },
+    {
+      "symbol": "MKPL",
+      "price": 7.62,
+      "reason": "Price ₹7.62 < ₹50"
+    },
+    {
+      "symbol": "RUCHINFRA",
+      "price": 7.67,
+      "reason": "Price ₹7.67 < ₹50"
+    },
+    {
+      "symbol": "SALASAR",
+      "price": 7.77,
+      "reason": "Price ₹7.77 < ₹50"
+    },
+    {
+      "symbol": "TREEHOUSE",
+      "price": 7.82,
+      "reason": "Price ₹7.82 < ₹50"
+    },
+    {
+      "symbol": "AKI",
+      "price": 7.82,
+      "reason": "Price ₹7.82 < ₹50"
+    },
+    {
+      "symbol": "LYPSAGEMS",
+      "price": 7.95,
+      "reason": "Price ₹7.95 < ₹50"
+    },
+    {
+      "symbol": "GOYALALUM",
+      "price": 8.07,
+      "reason": "Price ₹8.07 < ₹50"
+    },
+    {
+      "symbol": "TIJARIA",
+      "price": 8.17,
+      "reason": "Price ₹8.17 < ₹50"
+    },
+    {
+      "symbol": "BTML",
+      "price": 8.3,
+      "reason": "Price ₹8.3 < ₹50"
+    },
+    {
+      "symbol": "ZENITHSTL",
+      "price": 8.56,
+      "reason": "Price ₹8.56 < ₹50"
+    },
+    {
+      "symbol": "GAYAPROJ",
+      "price": 8.62,
+      "reason": "Price ₹8.62 < ₹50"
+    },
+    {
+      "symbol": "UNITECH",
+      "price": 8.62,
+      "reason": "Price ₹8.62 < ₹50"
+    },
+    {
+      "symbol": "TAKE",
+      "price": 8.65,
+      "reason": "Price ₹8.65 < ₹50"
+    },
+    {
+      "symbol": "EXXARO",
+      "price": 8.74,
+      "reason": "Price ₹8.74 < ₹50"
+    },
+    {
+      "symbol": "AKSHOPTFBR",
+      "price": 8.82,
+      "reason": "Price ₹8.82 < ₹50"
+    },
+    {
+      "symbol": "LPDC",
+      "price": 8.9,
+      "reason": "Price ₹8.9 < ₹50"
+    },
+    {
+      "symbol": "AXITA",
+      "price": 8.99,
+      "reason": "Price ₹8.99 < ₹50"
+    },
+    {
+      "symbol": "STEELXIND",
+      "price": 9.01,
+      "reason": "Price ₹9.01 < ₹50"
+    },
+    {
+      "symbol": "RADIOCITY",
+      "price": 9.01,
+      "reason": "Price ₹9.01 < ₹50"
+    },
+    {
+      "symbol": "IVC",
+      "price": 9.04,
+      "reason": "Price ₹9.04 < ₹50"
+    },
+    {
+      "symbol": "METALIETF",
+      "price": 9.54,
+      "reason": "Price ₹9.54 < ₹50"
+    },
+    {
+      "symbol": "METAL",
+      "price": 9.56,
+      "reason": "Price ₹9.56 < ₹50"
+    },
+    {
+      "symbol": "ZEELEARN",
+      "price": 9.7,
+      "reason": "Price ₹9.7 < ₹50"
+    },
+    {
+      "symbol": "LASA",
+      "price": 9.76,
+      "reason": "Price ₹9.76 < ₹50"
+    },
+    {
+      "symbol": "VAKRANGEE",
+      "price": 9.8,
+      "reason": "Price ₹9.8 < ₹50"
+    },
+    {
+      "symbol": "HEADSUP",
+      "price": 9.86,
+      "reason": "Price ₹9.86 < ₹50"
+    },
+    {
+      "symbol": "VISHWARAJ",
+      "price": 9.88,
+      "reason": "Price ₹9.88 < ₹50"
+    },
+    {
+      "symbol": "SADHNANIQ",
+      "price": 9.9,
+      "reason": "Price ₹9.9 < ₹50"
+    },
+    {
+      "symbol": "CREATIVEYE",
+      "price": 10.08,
+      "reason": "Price ₹10.08 < ₹50"
+    },
+    {
+      "symbol": "ABSLPSE",
+      "price": 10.18,
+      "reason": "Price ₹10.18 < ₹50"
+    },
+    {
+      "symbol": "EASEMYTRIP",
+      "price": 10.54,
+      "reason": "Price ₹10.54 < ₹50"
+    },
+    {
+      "symbol": "KAMOPAINTS",
+      "price": 10.57,
+      "reason": "Price ₹10.57 < ₹50"
+    },
+    {
+      "symbol": "SUPERSPIN",
+      "price": 10.87,
+      "reason": "Price ₹10.87 < ₹50"
+    },
+    {
+      "symbol": "ADROITINFO",
+      "price": 10.96,
+      "reason": "Price ₹10.96 < ₹50"
+    },
+    {
+      "symbol": "SILVERCASE",
+      "price": 10.99,
+      "reason": "Price ₹10.99 < ₹50"
+    },
+    {
+      "symbol": "GTL",
+      "price": 11.22,
+      "reason": "Price ₹11.22 < ₹50"
+    },
+    {
+      "symbol": "BAIDFIN",
+      "price": 11.41,
+      "reason": "Price ₹11.41 < ₹50"
+    },
+    {
+      "symbol": "BINANIIND",
+      "price": 11.46,
+      "reason": "Price ₹11.46 < ₹50"
+    },
+    {
+      "symbol": "PRAXIS",
+      "price": 11.5,
+      "reason": "Price ₹11.5 < ₹50"
+    },
+    {
+      "symbol": "TNTELE",
+      "price": 11.75,
+      "reason": "Price ₹11.75 < ₹50"
+    },
+    {
+      "symbol": "OILIETF",
+      "price": 11.77,
+      "reason": "Price ₹11.77 < ₹50"
+    },
+    {
+      "symbol": "CONSUMER",
+      "price": 11.83,
+      "reason": "Price ₹11.83 < ₹50"
+    },
+    {
+      "symbol": "ORTINGLOBE",
+      "price": 11.99,
+      "reason": "Price ₹11.99 < ₹50"
+    },
+    {
+      "symbol": "VIPULLTD",
+      "price": 12.01,
+      "reason": "Price ₹12.01 < ₹50"
+    },
+    {
+      "symbol": "NILASPACES",
+      "price": 12.07,
+      "reason": "Price ₹12.07 < ₹50"
+    },
+    {
+      "symbol": "RAMASTEEL",
+      "price": 12.12,
+      "reason": "Price ₹12.12 < ₹50"
+    },
+    {
+      "symbol": "VARDMNPOLY",
+      "price": 12.19,
+      "reason": "Price ₹12.19 < ₹50"
+    },
+    {
+      "symbol": "PCJEWELLER",
+      "price": 12.21,
+      "reason": "Price ₹12.21 < ₹50"
+    },
+    {
+      "symbol": "TGBHOTELS",
+      "price": 12.41,
+      "reason": "Price ₹12.41 < ₹50"
+    },
+    {
+      "symbol": "LAL",
+      "price": 12.42,
+      "reason": "Price ₹12.42 < ₹50"
+    },
+    {
+      "symbol": "NILAINFRA",
+      "price": 12.53,
+      "reason": "Price ₹12.53 < ₹50"
+    },
+    {
+      "symbol": "ORIENTALTL",
+      "price": 12.63,
+      "reason": "Price ₹12.63 < ₹50"
+    },
+    {
+      "symbol": "SADBHAV",
+      "price": 12.92,
+      "reason": "Price ₹12.92 < ₹50"
+    },
+    {
+      "symbol": "JHS",
+      "price": 13.28,
+      "reason": "Price ₹13.28 < ₹50"
+    },
+    {
+      "symbol": "ASMS",
+      "price": 13.63,
+      "reason": "Price ₹13.63 < ₹50"
+    },
+    {
+      "symbol": "SEPC",
+      "price": 13.72,
+      "reason": "Price ₹13.72 < ₹50"
+    },
+    {
+      "symbol": "HLVLTD",
+      "price": 13.78,
+      "reason": "Price ₹13.78 < ₹50"
+    },
+    {
+      "symbol": "TCIFINANCE",
+      "price": 13.86,
+      "reason": "Price ₹13.86 < ₹50"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "price": 13.87,
+      "reason": "Price ₹13.87 < ₹50"
+    },
+    {
+      "symbol": "RTNPOWER",
+      "price": 14.1,
+      "reason": "Price ₹14.1 < ₹50"
+    },
+    {
+      "symbol": "CELEBRITY",
+      "price": 14.11,
+      "reason": "Price ₹14.11 < ₹50"
+    },
+    {
+      "symbol": "GREENPOWER",
+      "price": 14.18,
+      "reason": "Price ₹14.18 < ₹50"
+    },
+    {
+      "symbol": "HARDWYN",
+      "price": 14.22,
+      "reason": "Price ₹14.22 < ₹50"
+    },
+    {
+      "symbol": "JETFREIGHT",
+      "price": 14.26,
+      "reason": "Price ₹14.26 < ₹50"
+    },
+    {
+      "symbol": "SUBEXLTD",
+      "price": 14.29,
+      "reason": "Price ₹14.29 < ₹50"
+    },
+    {
+      "symbol": "ALANKIT",
+      "price": 14.42,
+      "reason": "Price ₹14.42 < ₹50"
+    },
+    {
+      "symbol": "SBC",
+      "price": 14.61,
+      "reason": "Price ₹14.61 < ₹50"
+    },
+    {
+      "symbol": "HEALTHY",
+      "price": 14.61,
+      "reason": "Price ₹14.61 < ₹50"
+    },
+    {
+      "symbol": "ZEEMEDIA",
+      "price": 14.82,
+      "reason": "Price ₹14.82 < ₹50"
+    },
+    {
+      "symbol": "MGEL",
+      "price": 14.96,
+      "reason": "Price ₹14.96 < ₹50"
+    },
+    {
+      "symbol": "BLBLIMITED",
+      "price": 15,
+      "reason": "Price ₹15 < ₹50"
+    },
+    {
+      "symbol": "PILITA",
+      "price": 15.26,
+      "reason": "Price ₹15.26 < ₹50"
+    },
+    {
+      "symbol": "TTL",
+      "price": 15.31,
+      "reason": "Price ₹15.31 < ₹50"
+    },
+    {
+      "symbol": "URJA",
+      "price": 15.33,
+      "reason": "Price ₹15.33 < ₹50"
+    },
+    {
+      "symbol": "GLOBALE",
+      "price": 15.39,
+      "reason": "Price ₹15.39 < ₹50"
+    },
+    {
+      "symbol": "GOLDCASE",
+      "price": 15.42,
+      "reason": "Price ₹15.42 < ₹50"
+    },
+    {
+      "symbol": "PATINTLOG",
+      "price": 15.58,
+      "reason": "Price ₹15.58 < ₹50"
+    },
+    {
+      "symbol": "CALSOFT",
+      "price": 15.66,
+      "reason": "Price ₹15.66 < ₹50"
+    },
+    {
+      "symbol": "FMNL",
+      "price": 15.75,
+      "reason": "Price ₹15.75 < ₹50"
+    },
+    {
+      "symbol": "SGL",
+      "price": 16,
+      "reason": "Price ₹16 < ₹50"
+    },
+    {
+      "symbol": "HATHWAY",
+      "price": 16.07,
+      "reason": "Price ₹16.07 < ₹50"
+    },
+    {
+      "symbol": "EUROTEXIND",
+      "price": 16.11,
+      "reason": "Price ₹16.11 < ₹50"
+    },
+    {
+      "symbol": "TFL",
+      "price": 16.12,
+      "reason": "Price ₹16.12 < ₹50"
+    },
+    {
+      "symbol": "RANASUG",
+      "price": 16.21,
+      "reason": "Price ₹16.21 < ₹50"
+    },
+    {
+      "symbol": "SHYAMTEL",
+      "price": 16.23,
+      "reason": "Price ₹16.23 < ₹50"
+    },
+    {
+      "symbol": "MULTICAP",
+      "price": 16.43,
+      "reason": "Price ₹16.43 < ₹50"
+    },
+    {
+      "symbol": "ASTRON",
+      "price": 16.54,
+      "reason": "Price ₹16.54 < ₹50"
+    },
+    {
+      "symbol": "TRU",
+      "price": 16.81,
+      "reason": "Price ₹16.81 < ₹50"
+    },
+    {
+      "symbol": "MIRCELECTR",
+      "price": 17.1,
+      "reason": "Price ₹17.1 < ₹50"
+    },
+    {
+      "symbol": "CCHHL",
+      "price": 17.11,
+      "reason": "Price ₹17.11 < ₹50"
+    },
+    {
+      "symbol": "HCL-INSYS",
+      "price": 17.14,
+      "reason": "Price ₹17.14 < ₹50"
+    },
+    {
+      "symbol": "SIMBHALS",
+      "price": 17.15,
+      "reason": "Price ₹17.15 < ₹50"
+    },
+    {
+      "symbol": "SALSTEEL",
+      "price": 17.2,
+      "reason": "Price ₹17.2 < ₹50"
+    },
+    {
+      "symbol": "ASHOKAMET",
+      "price": 17.23,
+      "reason": "Price ₹17.23 < ₹50"
+    },
+    {
+      "symbol": "CYBERMEDIA",
+      "price": 17.41,
+      "reason": "Price ₹17.41 < ₹50"
+    },
+    {
+      "symbol": "INFIBEAM",
+      "price": 17.49,
+      "reason": "Price ₹17.49 < ₹50"
+    },
+    {
+      "symbol": "ANMOL",
+      "price": 17.59,
+      "reason": "Price ₹17.59 < ₹50"
+    },
+    {
+      "symbol": "UYFINCORP",
+      "price": 17.64,
+      "reason": "Price ₹17.64 < ₹50"
+    },
+    {
+      "symbol": "YAARI",
+      "price": 17.71,
+      "reason": "Price ₹17.71 < ₹50"
+    },
+    {
+      "symbol": "MIDSELIETF",
+      "price": 17.71,
+      "reason": "Price ₹17.71 < ₹50"
+    },
+    {
+      "symbol": "JPPOWER",
+      "price": 17.97,
+      "reason": "Price ₹17.97 < ₹50"
+    },
+    {
+      "symbol": "PRITIKAUTO",
+      "price": 18.14,
+      "reason": "Price ₹18.14 < ₹50"
+    },
+    {
+      "symbol": "SETCO",
+      "price": 18.36,
+      "reason": "Price ₹18.36 < ₹50"
+    },
+    {
+      "symbol": "AVONMORE",
+      "price": 18.38,
+      "reason": "Price ₹18.38 < ₹50"
+    },
+    {
+      "symbol": "TECILCHEM",
+      "price": 18.45,
+      "reason": "Price ₹18.45 < ₹50"
+    },
+    {
+      "symbol": "INDSWFTLTD",
+      "price": 18.61,
+      "reason": "Price ₹18.61 < ₹50"
+    },
+    {
+      "symbol": "JYOTISTRUC",
+      "price": 18.62,
+      "reason": "Price ₹18.62 < ₹50"
+    },
+    {
+      "symbol": "CINEVISTA",
+      "price": 18.74,
+      "reason": "Price ₹18.74 < ₹50"
+    },
+    {
+      "symbol": "EQUIPPP",
+      "price": 18.93,
+      "reason": "Price ₹18.93 < ₹50"
+    },
+    {
+      "symbol": "NARMADA",
+      "price": 18.95,
+      "reason": "Price ₹18.95 < ₹50"
+    },
+    {
+      "symbol": "GENUSPAPER",
+      "price": 18.99,
+      "reason": "Price ₹18.99 < ₹50"
+    },
+    {
+      "symbol": "SYNCOMF",
+      "price": 19.24,
+      "reason": "Price ₹19.24 < ₹50"
+    },
+    {
+      "symbol": "CCCL",
+      "price": 19.28,
+      "reason": "Price ₹19.28 < ₹50"
+    },
+    {
+      "symbol": "DRCSYSTEMS",
+      "price": 19.3,
+      "reason": "Price ₹19.3 < ₹50"
+    },
+    {
+      "symbol": "PARSVNATH",
+      "price": 19.3,
+      "reason": "Price ₹19.3 < ₹50"
+    },
+    {
+      "symbol": "ATALREAL",
+      "price": 19.34,
+      "reason": "Price ₹19.34 < ₹50"
+    },
+    {
+      "symbol": "SURANAT&P",
+      "price": 19.46,
+      "reason": "Price ₹19.46 < ₹50"
+    },
+    {
+      "symbol": "SIL",
+      "price": 19.55,
+      "reason": "Price ₹19.55 < ₹50"
+    },
+    {
+      "symbol": "A2ZINFRA",
+      "price": 19.82,
+      "reason": "Price ₹19.82 < ₹50"
+    },
+    {
+      "symbol": "MOTISONS",
+      "price": 19.98,
+      "reason": "Price ₹19.98 < ₹50"
+    },
+    {
+      "symbol": "HYBRIDFIN",
+      "price": 20.02,
+      "reason": "Price ₹20.02 < ₹50"
+    },
+    {
+      "symbol": "ALMONDZ",
+      "price": 20.05,
+      "reason": "Price ₹20.05 < ₹50"
+    },
+    {
+      "symbol": "YESBANK",
+      "price": 20.08,
+      "reason": "Price ₹20.08 < ₹50"
+    },
+    {
+      "symbol": "INDOWIND",
+      "price": 20.16,
+      "reason": "Price ₹20.16 < ₹50"
+    },
+    {
+      "symbol": "CENTEXT",
+      "price": 20.18,
+      "reason": "Price ₹20.18 < ₹50"
+    },
+    {
+      "symbol": "ALOKINDS",
+      "price": 20.37,
+      "reason": "Price ₹20.37 < ₹50"
+    },
+    {
+      "symbol": "HDFCLOWVOL",
+      "price": 20.37,
+      "reason": "Price ₹20.37 < ₹50"
+    },
+    {
+      "symbol": "MANUGRAPH",
+      "price": 20.39,
+      "reason": "Price ₹20.39 < ₹50"
+    },
+    {
+      "symbol": "HTMEDIA",
+      "price": 20.96,
+      "reason": "Price ₹20.96 < ₹50"
+    },
+    {
+      "symbol": "BALKRISHNA",
+      "price": 21.18,
+      "reason": "Price ₹21.18 < ₹50"
+    },
+    {
+      "symbol": "BRNL",
+      "price": 21.22,
+      "reason": "Price ₹21.22 < ₹50"
+    },
+    {
+      "symbol": "NIFTYQLITY",
+      "price": 21.61,
+      "reason": "Price ₹21.61 < ₹50"
+    },
+    {
+      "symbol": "ENERGYDEV",
+      "price": 21.83,
+      "reason": "Price ₹21.83 < ₹50"
+    },
+    {
+      "symbol": "VIRINCHI",
+      "price": 21.89,
+      "reason": "Price ₹21.89 < ₹50"
+    },
+    {
+      "symbol": "MAHKTECH",
+      "price": 21.95,
+      "reason": "Price ₹21.95 < ₹50"
+    },
+    {
+      "symbol": "LOWVOLIETF",
+      "price": 21.96,
+      "reason": "Price ₹21.96 < ₹50"
+    },
+    {
+      "symbol": "MIDCAPETF",
+      "price": 22.06,
+      "reason": "Price ₹22.06 < ₹50"
+    },
+    {
+      "symbol": "COMPUSOFT",
+      "price": 22.13,
+      "reason": "Price ₹22.13 < ₹50"
+    },
+    {
+      "symbol": "LANCORHOL",
+      "price": 22.23,
+      "reason": "Price ₹22.23 < ₹50"
+    },
+    {
+      "symbol": "MIDCAPIETF",
+      "price": 22.39,
+      "reason": "Price ₹22.39 < ₹50"
+    },
+    {
+      "symbol": "NECLIFE",
+      "price": 22.56,
+      "reason": "Price ₹22.56 < ₹50"
+    },
+    {
+      "symbol": "IEL",
+      "price": 22.81,
+      "reason": "Price ₹22.81 < ₹50"
+    },
+    {
+      "symbol": "PRAENG",
+      "price": 23.08,
+      "reason": "Price ₹23.08 < ₹50"
+    },
+    {
+      "symbol": "ARCHIES",
+      "price": 23.08,
+      "reason": "Price ₹23.08 < ₹50"
+    },
+    {
+      "symbol": "PVP",
+      "price": 23.15,
+      "reason": "Price ₹23.15 < ₹50"
+    },
+    {
+      "symbol": "DIGISPICE",
+      "price": 23.31,
+      "reason": "Price ₹23.31 < ₹50"
+    },
+    {
+      "symbol": "KHANDSE",
+      "price": 23.44,
+      "reason": "Price ₹23.44 < ₹50"
+    },
+    {
+      "symbol": "SHEKHAWATI",
+      "price": 23.5,
+      "reason": "Price ₹23.5 < ₹50"
+    },
+    {
+      "symbol": "ECAPINSURE",
+      "price": 23.72,
+      "reason": "Price ₹23.72 < ₹50"
+    },
+    {
+      "symbol": "UTKARSHBNK",
+      "price": 23.81,
+      "reason": "Price ₹23.81 < ₹50"
+    },
+    {
+      "symbol": "BAJAJHIND",
+      "price": 24.45,
+      "reason": "Price ₹24.45 < ₹50"
+    },
+    {
+      "symbol": "AUTOIETF",
+      "price": 24.45,
+      "reason": "Price ₹24.45 < ₹50"
+    },
+    {
+      "symbol": "NECCLTD",
+      "price": 24.61,
+      "reason": "Price ₹24.61 < ₹50"
+    },
+    {
+      "symbol": "SAKHTISUG",
+      "price": 24.93,
+      "reason": "Price ₹24.93 < ₹50"
+    },
+    {
+      "symbol": "MAGNUM",
+      "price": 25.48,
+      "reason": "Price ₹25.48 < ₹50"
+    },
+    {
+      "symbol": "SECURKLOUD",
+      "price": 25.48,
+      "reason": "Price ₹25.48 < ₹50"
+    },
+    {
+      "symbol": "SINDHUTRAD",
+      "price": 25.49,
+      "reason": "Price ₹25.49 < ₹50"
+    },
+    {
+      "symbol": "3IINFOLTD",
+      "price": 25.52,
+      "reason": "Price ₹25.52 < ₹50"
+    },
+    {
+      "symbol": "MANAKALUCO",
+      "price": 25.78,
+      "reason": "Price ₹25.78 < ₹50"
+    },
+    {
+      "symbol": "ALPHAETF",
+      "price": 25.79,
+      "reason": "Price ₹25.79 < ₹50"
+    },
+    {
+      "symbol": "NAGREEKCAP",
+      "price": 25.97,
+      "reason": "Price ₹25.97 < ₹50"
+    },
+    {
+      "symbol": "PRIMO",
+      "price": 26.05,
+      "reason": "Price ₹26.05 < ₹50"
+    },
+    {
+      "symbol": "TICL",
+      "price": 26.07,
+      "reason": "Price ₹26.07 < ₹50"
+    },
+    {
+      "symbol": "MOTOGENFIN",
+      "price": 26.54,
+      "reason": "Price ₹26.54 < ₹50"
+    },
+    {
+      "symbol": "PNC",
+      "price": 26.69,
+      "reason": "Price ₹26.69 < ₹50"
+    },
+    {
+      "symbol": "MSPL",
+      "price": 27.47,
+      "reason": "Price ₹27.47 < ₹50"
+    },
+    {
+      "symbol": "TARAPUR",
+      "price": 27.65,
+      "reason": "Price ₹27.65 < ₹50"
+    },
+    {
+      "symbol": "RAJRILTD",
+      "price": 27.75,
+      "reason": "Price ₹27.75 < ₹50"
+    },
+    {
+      "symbol": "ASHIMASYN",
+      "price": 27.81,
+      "reason": "Price ₹27.81 < ₹50"
+    },
+    {
+      "symbol": "BFSI",
+      "price": 27.88,
+      "reason": "Price ₹27.88 < ₹50"
+    },
+    {
+      "symbol": "NIBL",
+      "price": 27.94,
+      "reason": "Price ₹27.94 < ₹50"
+    },
+    {
+      "symbol": "SAMPANN",
+      "price": 28.08,
+      "reason": "Price ₹28.08 < ₹50"
+    },
+    {
+      "symbol": "PENINLAND",
+      "price": 28.25,
+      "reason": "Price ₹28.25 < ₹50"
+    },
+    {
+      "symbol": "MFML",
+      "price": 28.32,
+      "reason": "Price ₹28.32 < ₹50"
+    },
+    {
+      "symbol": "PVTBANIETF",
+      "price": 28.41,
+      "reason": "Price ₹28.41 < ₹50"
+    },
+    {
+      "symbol": "PVTBANKADD",
+      "price": 28.56,
+      "reason": "Price ₹28.56 < ₹50"
+    },
+    {
+      "symbol": "HDFCPVTBAN",
+      "price": 28.68,
+      "reason": "Price ₹28.68 < ₹50"
+    },
+    {
+      "symbol": "NAGREEKEXP",
+      "price": 28.71,
+      "reason": "Price ₹28.71 < ₹50"
+    },
+    {
+      "symbol": "KMSUGAR",
+      "price": 28.75,
+      "reason": "Price ₹28.75 < ₹50"
+    },
+    {
+      "symbol": "ATL",
+      "price": 28.84,
+      "reason": "Price ₹28.84 < ₹50"
+    },
+    {
+      "symbol": "ORIENTPPR",
+      "price": 28.88,
+      "reason": "Price ₹28.88 < ₹50"
+    },
+    {
+      "symbol": "RUSHIL",
+      "price": 28.91,
+      "reason": "Price ₹28.91 < ₹50"
+    },
+    {
+      "symbol": "HINDMOTORS",
+      "price": 28.92,
+      "reason": "Price ₹28.92 < ₹50"
+    },
+    {
+      "symbol": "AMBICAAGAR",
+      "price": 29.01,
+      "reason": "Price ₹29.01 < ₹50"
+    },
+    {
+      "symbol": "NGIL",
+      "price": 29.04,
+      "reason": "Price ₹29.04 < ₹50"
+    },
+    {
+      "symbol": "AXISVALUE",
+      "price": 29.04,
+      "reason": "Price ₹29.04 < ₹50"
+    },
+    {
+      "symbol": "MOHITIND",
+      "price": 29.23,
+      "reason": "Price ₹29.23 < ₹50"
+    },
+    {
+      "symbol": "EVIETF",
+      "price": 29.27,
+      "reason": "Price ₹29.27 < ₹50"
+    },
+    {
+      "symbol": "EVINDIA",
+      "price": 29.32,
+      "reason": "Price ₹29.32 < ₹50"
+    },
+    {
+      "symbol": "BLUECOAST",
+      "price": 29.4,
+      "reason": "Price ₹29.4 < ₹50"
+    },
+    {
+      "symbol": "DHANBANK",
+      "price": 29.44,
+      "reason": "Price ₹29.44 < ₹50"
+    },
+    {
+      "symbol": "BSLNIFTY",
+      "price": 29.45,
+      "reason": "Price ₹29.45 < ₹50"
+    },
+    {
+      "symbol": "ESSARSHPNG",
+      "price": 29.68,
+      "reason": "Price ₹29.68 < ₹50"
+    },
+    {
+      "symbol": "SOUTHBANK",
+      "price": 29.88,
+      "reason": "Price ₹29.88 < ₹50"
+    },
+    {
+      "symbol": "MUKKA",
+      "price": 30.08,
+      "reason": "Price ₹30.08 < ₹50"
+    },
+    {
+      "symbol": "AIRAN",
+      "price": 30.15,
+      "reason": "Price ₹30.15 < ₹50"
+    },
+    {
+      "symbol": "UCOBANK",
+      "price": 30.32,
+      "reason": "Price ₹30.32 < ₹50"
+    },
+    {
+      "symbol": "PSB",
+      "price": 30.37,
+      "reason": "Price ₹30.37 < ₹50"
+    },
+    {
+      "symbol": "VINEETLAB",
+      "price": 30.6,
+      "reason": "Price ₹30.6 < ₹50"
+    },
+    {
+      "symbol": "UDAICEMENT",
+      "price": 30.66,
+      "reason": "Price ₹30.66 < ₹50"
+    },
+    {
+      "symbol": "RKDL",
+      "price": 30.69,
+      "reason": "Price ₹30.69 < ₹50"
+    },
+    {
+      "symbol": "MIRZAINT",
+      "price": 30.79,
+      "reason": "Price ₹30.79 < ₹50"
+    },
+    {
+      "symbol": "DIGIDRIVE",
+      "price": 30.91,
+      "reason": "Price ₹30.91 < ₹50"
+    },
+    {
+      "symbol": "HCC",
+      "price": 30.91,
+      "reason": "Price ₹30.91 < ₹50"
+    },
+    {
+      "symbol": "KAMDHENU",
+      "price": 31,
+      "reason": "Price ₹31 < ₹50"
+    },
+    {
+      "symbol": "PEARLPOLY",
+      "price": 31.1,
+      "reason": "Price ₹31.1 < ₹50"
+    },
+    {
+      "symbol": "FINIETF",
+      "price": 31.31,
+      "reason": "Price ₹31.31 < ₹50"
+    },
+    {
+      "symbol": "RAMANEWS",
+      "price": 31.33,
+      "reason": "Price ₹31.33 < ₹50"
+    },
+    {
+      "symbol": "PAISALO",
+      "price": 31.43,
+      "reason": "Price ₹31.43 < ₹50"
+    },
+    {
+      "symbol": "TRIDENT",
+      "price": 31.59,
+      "reason": "Price ₹31.59 < ₹50"
+    },
+    {
+      "symbol": "CENTRUM",
+      "price": 32.08,
+      "reason": "Price ₹32.08 < ₹50"
+    },
+    {
+      "symbol": "HDFCMOMENT",
+      "price": 32.11,
+      "reason": "Price ₹32.11 < ₹50"
+    },
+    {
+      "symbol": "SBINEQWETF",
+      "price": 32.14,
+      "reason": "Price ₹32.14 < ₹50"
+    },
+    {
+      "symbol": "SHIVAMAUTO",
+      "price": 32.17,
+      "reason": "Price ₹32.17 < ₹50"
+    },
+    {
+      "symbol": "MOMENTUM",
+      "price": 32.3,
+      "reason": "Price ₹32.3 < ₹50"
+    },
+    {
+      "symbol": "JISLDVREQS",
+      "price": 32.51,
+      "reason": "Price ₹32.51 < ₹50"
+    },
+    {
+      "symbol": "HMAAGRO",
+      "price": 32.59,
+      "reason": "Price ₹32.59 < ₹50"
+    },
+    {
+      "symbol": "ESAFSFB",
+      "price": 32.63,
+      "reason": "Price ₹32.63 < ₹50"
+    },
+    {
+      "symbol": "VISASTEEL",
+      "price": 32.7,
+      "reason": "Price ₹32.7 < ₹50"
+    },
+    {
+      "symbol": "RENUKA",
+      "price": 33,
+      "reason": "Price ₹33 < ₹50"
+    },
+    {
+      "symbol": "WILLAMAGOR",
+      "price": 33.02,
+      "reason": "Price ₹33.02 < ₹50"
+    },
+    {
+      "symbol": "DBSTOCKBRO",
+      "price": 33.44,
+      "reason": "Price ₹33.44 < ₹50"
+    },
+    {
+      "symbol": "TREL",
+      "price": 33.47,
+      "reason": "Price ₹33.47 < ₹50"
+    },
+    {
+      "symbol": "DIGJAMLMTD",
+      "price": 33.5,
+      "reason": "Price ₹33.5 < ₹50"
+    },
+    {
+      "symbol": "IL&FSENGG",
+      "price": 33.69,
+      "reason": "Price ₹33.69 < ₹50"
+    },
+    {
+      "symbol": "NORBTEAEXP",
+      "price": 33.77,
+      "reason": "Price ₹33.77 < ₹50"
+    },
+    {
+      "symbol": "XTGLOBAL",
+      "price": 33.98,
+      "reason": "Price ₹33.98 < ₹50"
+    },
+    {
+      "symbol": "GSS",
+      "price": 34.07,
+      "reason": "Price ₹34.07 < ₹50"
+    },
+    {
+      "symbol": "MCLEODRUSS",
+      "price": 34.16,
+      "reason": "Price ₹34.16 < ₹50"
+    },
+    {
+      "symbol": "INDBANK",
+      "price": 34.18,
+      "reason": "Price ₹34.18 < ₹50"
+    },
+    {
+      "symbol": "SELMC",
+      "price": 34.51,
+      "reason": "Price ₹34.51 < ₹50"
+    },
+    {
+      "symbol": "ALLCARGO",
+      "price": 35.01,
+      "reason": "Price ₹35.01 < ₹50"
+    },
+    {
+      "symbol": "SURANASOL",
+      "price": 35.11,
+      "reason": "Price ₹35.11 < ₹50"
+    },
+    {
+      "symbol": "BASML",
+      "price": 35.13,
+      "reason": "Price ₹35.13 < ₹50"
+    },
+    {
+      "symbol": "KOHINOOR",
+      "price": 35.71,
+      "reason": "Price ₹35.71 < ₹50"
+    },
+    {
+      "symbol": "ORIENTCER",
+      "price": 35.71,
+      "reason": "Price ₹35.71 < ₹50"
+    },
+    {
+      "symbol": "ATLANTAA",
+      "price": 35.75,
+      "reason": "Price ₹35.75 < ₹50"
+    },
+    {
+      "symbol": "DAMODARIND",
+      "price": 35.75,
+      "reason": "Price ₹35.75 < ₹50"
+    },
+    {
+      "symbol": "GOLDENTOBC",
+      "price": 35.99,
+      "reason": "Price ₹35.99 < ₹50"
+    },
+    {
+      "symbol": "FLEXITUFF",
+      "price": 36,
+      "reason": "Price ₹36 < ₹50"
+    },
+    {
+      "symbol": "PROZONER",
+      "price": 36.02,
+      "reason": "Price ₹36.02 < ₹50"
+    },
+    {
+      "symbol": "RETAIL",
+      "price": 36.05,
+      "reason": "Price ₹36.05 < ₹50"
+    },
+    {
+      "symbol": "KCPSUGIND",
+      "price": 36.39,
+      "reason": "Price ₹36.39 < ₹50"
+    },
+    {
+      "symbol": "COFFEEDAY",
+      "price": 37.67,
+      "reason": "Price ₹37.67 < ₹50"
+    },
+    {
+      "symbol": "INDTERRAIN",
+      "price": 37.71,
+      "reason": "Price ₹37.71 < ₹50"
+    },
+    {
+      "symbol": "IOB",
+      "price": 37.82,
+      "reason": "Price ₹37.82 < ₹50"
+    },
+    {
+      "symbol": "BVCL",
+      "price": 37.98,
+      "reason": "Price ₹37.98 < ₹50"
+    },
+    {
+      "symbol": "DEN",
+      "price": 38.1,
+      "reason": "Price ₹38.1 < ₹50"
+    },
+    {
+      "symbol": "MOLOWVOL",
+      "price": 38.12,
+      "reason": "Price ₹38.12 < ₹50"
+    },
+    {
+      "symbol": "COASTCORP",
+      "price": 38.15,
+      "reason": "Price ₹38.15 < ₹50"
+    },
+    {
+      "symbol": "USK",
+      "price": 38.17,
+      "reason": "Price ₹38.17 < ₹50"
+    },
+    {
+      "symbol": "ODIGMA",
+      "price": 38.55,
+      "reason": "Price ₹38.55 < ₹50"
+    },
+    {
+      "symbol": "CENTRALBK",
+      "price": 38.74,
+      "reason": "Price ₹38.74 < ₹50"
+    },
+    {
+      "symbol": "PRUDMOULI",
+      "price": 39.48,
+      "reason": "Price ₹39.48 < ₹50"
+    },
+    {
+      "symbol": "SUTLEJTEX",
+      "price": 39.82,
+      "reason": "Price ₹39.82 < ₹50"
+    },
+    {
+      "symbol": "JAYNECOIND",
+      "price": 39.88,
+      "reason": "Price ₹39.88 < ₹50"
+    },
+    {
+      "symbol": "VIPCLOTHNG",
+      "price": 40.33,
+      "reason": "Price ₹40.33 < ₹50"
+    },
+    {
+      "symbol": "AROGRANITE",
+      "price": 40.34,
+      "reason": "Price ₹40.34 < ₹50"
+    },
+    {
+      "symbol": "ITETFADD",
+      "price": 40.4,
+      "reason": "Price ₹40.4 < ₹50"
+    },
+    {
+      "symbol": "ITETF",
+      "price": 40.41,
+      "reason": "Price ₹40.41 < ₹50"
+    },
+    {
+      "symbol": "SBIBPB",
+      "price": 40.62,
+      "reason": "Price ₹40.62 < ₹50"
+    },
+    {
+      "symbol": "HDFCNIFIT",
+      "price": 40.81,
+      "reason": "Price ₹40.81 < ₹50"
+    },
+    {
+      "symbol": "PATELENG",
+      "price": 40.95,
+      "reason": "Price ₹40.95 < ₹50"
+    },
+    {
+      "symbol": "NSLNISP",
+      "price": 41,
+      "reason": "Price ₹41 < ₹50"
+    },
+    {
+      "symbol": "MALUPAPER",
+      "price": 41.13,
+      "reason": "Price ₹41.13 < ₹50"
+    },
+    {
+      "symbol": "GENSOL",
+      "price": 41.14,
+      "reason": "Price ₹41.14 < ₹50"
+    },
+    {
+      "symbol": "INCREDIBLE",
+      "price": 41.28,
+      "reason": "Price ₹41.28 < ₹50"
+    },
+    {
+      "symbol": "TECH",
+      "price": 41.37,
+      "reason": "Price ₹41.37 < ₹50"
+    },
+    {
+      "symbol": "SPLIL",
+      "price": 41.41,
+      "reason": "Price ₹41.41 < ₹50"
+    },
+    {
+      "symbol": "GENCON",
+      "price": 41.44,
+      "reason": "Price ₹41.44 < ₹50"
+    },
+    {
+      "symbol": "SAGILITY",
+      "price": 41.72,
+      "reason": "Price ₹41.72 < ₹50"
+    },
+    {
+      "symbol": "GUJRAFFIA",
+      "price": 41.87,
+      "reason": "Price ₹41.87 < ₹50"
+    },
+    {
+      "symbol": "SHREERAMA",
+      "price": 42.05,
+      "reason": "Price ₹42.05 < ₹50"
+    },
+    {
+      "symbol": "ITIETF",
+      "price": 42.25,
+      "reason": "Price ₹42.25 < ₹50"
+    },
+    {
+      "symbol": "CIFL",
+      "price": 42.39,
+      "reason": "Price ₹42.39 < ₹50"
+    },
+    {
+      "symbol": "REGENCERAM",
+      "price": 42.45,
+      "reason": "Price ₹42.45 < ₹50"
+    },
+    {
+      "symbol": "BCLIND",
+      "price": 42.46,
+      "reason": "Price ₹42.46 < ₹50"
+    },
+    {
+      "symbol": "PFS",
+      "price": 42.91,
+      "reason": "Price ₹42.91 < ₹50"
+    },
+    {
+      "symbol": "MURUDCERA",
+      "price": 42.94,
+      "reason": "Price ₹42.94 < ₹50"
+    },
+    {
+      "symbol": "OLAELEC",
+      "price": 43.16,
+      "reason": "Price ₹43.16 < ₹50"
+    },
+    {
+      "symbol": "PIONEEREMB",
+      "price": 43.27,
+      "reason": "Price ₹43.27 < ₹50"
+    },
+    {
+      "symbol": "ESG",
+      "price": 43.3,
+      "reason": "Price ₹43.3 < ₹50"
+    },
+    {
+      "symbol": "PTL",
+      "price": 43.32,
+      "reason": "Price ₹43.32 < ₹50"
+    },
+    {
+      "symbol": "SOMATEX",
+      "price": 43.45,
+      "reason": "Price ₹43.45 < ₹50"
+    },
+    {
+      "symbol": "MOHEALTH",
+      "price": 44.06,
+      "reason": "Price ₹44.06 < ₹50"
+    },
+    {
+      "symbol": "SBGLP",
+      "price": 44.19,
+      "reason": "Price ₹44.19 < ₹50"
+    },
+    {
+      "symbol": "MBLINFRA",
+      "price": 44.22,
+      "reason": "Price ₹44.22 < ₹50"
+    },
+    {
+      "symbol": "LLOYDSENPP",
+      "price": 44.49,
+      "reason": "Price ₹44.49 < ₹50"
+    },
+    {
+      "symbol": "RAJTV",
+      "price": 44.51,
+      "reason": "Price ₹44.51 < ₹50"
+    },
+    {
+      "symbol": "MODTHREAD",
+      "price": 44.57,
+      "reason": "Price ₹44.57 < ₹50"
+    },
+    {
+      "symbol": "GOKUL",
+      "price": 44.9,
+      "reason": "Price ₹44.9 < ₹50"
+    },
+    {
+      "symbol": "CTE",
+      "price": 44.9,
+      "reason": "Price ₹44.9 < ₹50"
+    },
+    {
+      "symbol": "VLEGOV",
+      "price": 44.91,
+      "reason": "Price ₹44.91 < ₹50"
+    },
+    {
+      "symbol": "DGCONTENT",
+      "price": 44.94,
+      "reason": "Price ₹44.94 < ₹50"
+    },
+    {
+      "symbol": "ORICONENT",
+      "price": 45.02,
+      "reason": "Price ₹45.02 < ₹50"
+    },
+    {
+      "symbol": "GINNIFILA",
+      "price": 45.33,
+      "reason": "Price ₹45.33 < ₹50"
+    },
+    {
+      "symbol": "VASWANI",
+      "price": 45.5,
+      "reason": "Price ₹45.5 < ₹50"
+    },
+    {
+      "symbol": "CORALFINAC",
+      "price": 46.07,
+      "reason": "Price ₹46.07 < ₹50"
+    },
+    {
+      "symbol": "GULFPETRO",
+      "price": 46.17,
+      "reason": "Price ₹46.17 < ₹50"
+    },
+    {
+      "symbol": "OSWALGREEN",
+      "price": 46.28,
+      "reason": "Price ₹46.28 < ₹50"
+    },
+    {
+      "symbol": "BALAJEE",
+      "price": 46.64,
+      "reason": "Price ₹46.64 < ₹50"
+    },
+    {
+      "symbol": "UGARSUGAR",
+      "price": 46.95,
+      "reason": "Price ₹46.95 < ₹50"
+    },
+    {
+      "symbol": "BIOFILCHEM",
+      "price": 47.26,
+      "reason": "Price ₹47.26 < ₹50"
+    },
+    {
+      "symbol": "KAVDEFENCE",
+      "price": 47.4,
+      "reason": "Price ₹47.4 < ₹50"
+    },
+    {
+      "symbol": "MADHAV",
+      "price": 47.44,
+      "reason": "Price ₹47.44 < ₹50"
+    },
+    {
+      "symbol": "SMALLCAP",
+      "price": 48.08,
+      "reason": "Price ₹48.08 < ₹50"
+    },
+    {
+      "symbol": "DWARKESH",
+      "price": 48.56,
+      "reason": "Price ₹48.56 < ₹50"
+    },
+    {
+      "symbol": "SELECTIPO",
+      "price": 48.9,
+      "reason": "Price ₹48.9 < ₹50"
+    },
+    {
+      "symbol": "MEDICO",
+      "price": 49,
+      "reason": "Price ₹49 < ₹50"
+    },
+    {
+      "symbol": "INDORAMA",
+      "price": 49.06,
+      "reason": "Price ₹49.06 < ₹50"
+    },
+    {
+      "symbol": "UJJIVANSFB",
+      "price": 49.1,
+      "reason": "Price ₹49.1 < ₹50"
+    },
+    {
+      "symbol": "RAJSREESUG",
+      "price": 49.15,
+      "reason": "Price ₹49.15 < ₹50"
+    },
+    {
+      "symbol": "WEWIN",
+      "price": 49.28,
+      "reason": "Price ₹49.28 < ₹50"
+    },
+    {
+      "symbol": "NOVAAGRI",
+      "price": 49.72,
+      "reason": "Price ₹49.72 < ₹50"
+    },
+    {
+      "symbol": "AMDIND",
+      "price": 49.74,
+      "reason": "Price ₹49.74 < ₹50"
+    }
+  ],
+  "notFoundStocks": []
+}

@@ -5,10 +5,10 @@ var UpstoxClient = require("upstox-js-sdk");
 
 // === CONFIGURATION ===
 const API_VERSION = "2.0";
-const ACCESS_TOKEN = "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODVmOTMyYzk2ZDE4ODdiMjFmYzFmYzQiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTA5NDA2MCwiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUxMTQ4MDAwfQ.XotKdsht-ir-3YeN8JFAqnOs3A01JmTnju74gl5zRwk";
+const ACCESS_TOKEN = "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODYwZDI2OTk3MDljNDM3M2MyMTVmMDIiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTE3NTc4NSwiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUxMjM0NDAwfQ.Sjr4KaLkvxwc1rmohmKFW1gLT70A3I9Mq2QYWfHhIkQ";
 const ARB_THRESHOLD = 0.001; // 0.1% threshold for arbitrage
-const MIN_LIQUIDITY = 10000; // Minimum liquidity (shares) - 10,000 shares
-const MAX_SPREAD_PCT = 5.0; // Maximum spread percentage - 5%
+const MIN_LIQUIDITY = 1000; // Further reduced minimum liquidity (shares) - 1,000 shares
+const MAX_SPREAD_PCT = 1.0; // Maximum spread percentage - 1%
 
 // === Upstox SDK Setup ===
 let defaultClient = UpstoxClient.ApiClient.instance;
@@ -70,7 +70,7 @@ async function fetchFullMarketQuote(instrumentKeys) {
 }
 
 // === Helper: Process instruments in batches ===
-async function processBatch(instruments, batchSize = 50) {
+async function processBatch(instruments, batchSize = 100) {
   const results = {};
   
   for (let i = 0; i < instruments.length; i += batchSize) {
@@ -89,7 +89,7 @@ async function processBatch(instruments, batchSize = 50) {
 }
 
 // === Helper: Process full market quotes in batches ===
-async function processFullQuoteBatch(instruments, batchSize = 20) {
+async function processFullQuoteBatch(instruments, batchSize = 100) {
   const results = {};
   
   for (let i = 0; i < instruments.length; i += batchSize) {
@@ -279,7 +279,7 @@ async function scanArbitrageWithDepth() {
   
   try {
     // Read filtered instruments file
-    const filteredFile = path.join(__dirname, "filtered_matching_instruments.json");
+    const filteredFile = path.join(__dirname, "FilteredInstruments_Above50.json");
     if (!fs.existsSync(filteredFile)) {
       console.error("❌ Filtered instruments file not found!");
       return;
@@ -318,7 +318,7 @@ async function scanArbitrageWithDepth() {
         }
       }
     });
-    
+
     console.log(`🔍 Found ${potentialInstruments.length} instruments with arbitrage potential, fetching depth data...\n`);
     
     // Fetch full market quotes for potential arbitrage instruments
@@ -479,11 +479,12 @@ async function scanArbitrageWithDepth() {
     }
     
     // Save detailed results
-    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    const arbitrageFile = path.join(__dirname, `high_quality_arbitrage_${timestamp}.json`);
+    const now = new Date();
+    const timestamp = now.toTimeString().split(' ')[0].replace(/:/g, '-'); // Format: HH-MM-SS
+    const arbitrageFile = path.join(__dirname, `BestResults/arbitrage_${timestamp}.json`);
     
     const arbitrageData = {
-      timestamp: new Date().toISOString(),
+      timestamp: now.toISOString(),
       filters: {
         arbitrageThreshold: ARB_THRESHOLD,
         minLiquidity: MIN_LIQUIDITY,
@@ -512,11 +513,11 @@ async function scanArbitrageWithDepth() {
     console.log(`💾 Detailed results saved to: ${arbitrageFile}`);
     console.log(`📊 Total pairs analyzed: ${filteredData.length}`);
     console.log(`📊 Valid pairs with data: ${validPairs}`);
-    console.log(`⏰ Scan completed at: ${new Date().toLocaleString()}`);
+    console.log(`⏰ Scan completed at: ${now.toLocaleString()}`);
     
     // Save top opportunities to a separate file
     if (opportunities.length > 0) {
-      const topOpportunitiesFile = path.join(__dirname, `top_high_quality_arbitrage_${timestamp}.json`);
+      const topOpportunitiesFile = path.join(__dirname, `top_arbitrage_${timestamp}.json`);
       const top10 = opportunities.slice(0, 10);
       fs.writeFileSync(topOpportunitiesFile, JSON.stringify(top10, null, 2));
       console.log(`📋 Top 10 opportunities saved to: ${topOpportunitiesFile}`);
@@ -550,4 +551,5 @@ function setThreshold(threshold) {
   } catch (error) {
     console.error("An error occurred:", error);
   }
-})(); 
+})();
+

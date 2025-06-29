@@ -1,0 +1,21 @@
+{
+  "timestamp": "2025-06-29T09:22:37.614Z",
+  "filters": {
+    "arbitrageThreshold": 0.001,
+    "minLiquidity": 1000,
+    "maxSpreadPct": 1
+  },
+  "totalInstruments": 1731,
+  "validPairs": 1727,
+  "opportunitiesFound": 0,
+  "rejectedByNoDepth": 0,
+  "rejectedByLiquidity": 1119,
+  "rejectedBySpread": 0,
+  "opportunities": [],
+  "summary": {
+    "averageDifference": 0,
+    "averageQualityScore": 0,
+    "totalProfit": 0,
+    "maxDifference": 0
+  }
+}
