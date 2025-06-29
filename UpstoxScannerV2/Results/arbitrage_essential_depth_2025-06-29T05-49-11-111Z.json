@@ -1,0 +1,82 @@
+{
+  "timestamp": "2025-06-29T05:49:11.111Z",
+  "threshold": 0.1,
+  "totalInstruments": 39,
+  "validPairs": 39,
+  "opportunitiesFound": 2,
+  "opportunities": [
+    {
+      "symbol": "CAPTRU-RE",
+      "nseKey": "NSE_EQ|INE707C20018",
+      "bseKey": "BSE_EQ|INE707C20018",
+      "nseLTP": 0.04,
+      "bseLTP": 0.78,
+      "diff": 0.74,
+      "pct": 18.5,
+      "profit": 0.74,
+      "direction": "Buy NSE, Sell BSE",
+      "nseDepthMetrics": {
+        "totalBuyQty": 618970,
+        "totalSellQty": 0,
+        "avgBuyPrice": 0.04,
+        "avgSellPrice": 0,
+        "spread": -0.04,
+        "spreadPct": -100,
+        "liquidity": 0,
+        "buyOrdersCount": 5,
+        "sellOrdersCount": 5
+      },
+      "bseDepthMetrics": {
+        "totalBuyQty": 0,
+        "totalSellQty": 391040,
+        "avgBuyPrice": 0,
+        "avgSellPrice": 0.78,
+        "spread": 0.78,
+        "spreadPct": 0,
+        "liquidity": 0,
+        "buyOrdersCount": 5,
+        "sellOrdersCount": 5
+      },
+      "timestamp": "2025-06-29T05:49:11.080Z"
+    },
+    {
+      "symbol": "SANWARIA",
+      "nseKey": "NSE_EQ|INE890C01046",
+      "bseKey": "BSE_EQ|INE890C01046",
+      "nseLTP": 0.37,
+      "bseLTP": 0.49,
+      "diff": 0.12,
+      "pct": 0.32432432432432434,
+      "profit": 0.12,
+      "direction": "Buy NSE, Sell BSE",
+      "nseDepthMetrics": {
+        "totalBuyQty": 0,
+        "totalSellQty": 0,
+        "avgBuyPrice": 0,
+        "avgSellPrice": 0,
+        "spread": 0,
+        "spreadPct": 0,
+        "liquidity": 0,
+        "buyOrdersCount": 5,
+        "sellOrdersCount": 5
+      },
+      "bseDepthMetrics": {
+        "totalBuyQty": 0,
+        "totalSellQty": 2190270,
+        "avgBuyPrice": 0,
+        "avgSellPrice": 0.49000000000000005,
+        "spread": 0.49000000000000005,
+        "spreadPct": 0,
+        "liquidity": 0,
+        "buyOrdersCount": 5,
+        "sellOrdersCount": 5
+      },
+      "timestamp": "2025-06-29T05:49:11.084Z"
+    }
+  ],
+  "summary": {
+    "averageDifference": 9.412162162162161,
+    "totalProfit": 0.86,
+    "maxDifference": 18.5
+  }
+}

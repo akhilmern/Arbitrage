@@ -1,0 +1,122 @@
+[
+  {
+    "symbol": "CAPTRU-RE",
+    "nseKey": "NSE_EQ|INE707C20018",
+    "bseKey": "BSE_EQ|INE707C20018",
+    "nseLTP": 0.04,
+    "bseLTP": 0.78,
+    "diff": 0.74,
+    "pct": 18.5,
+    "profit": 0.74,
+    "direction": "Buy NSE, Sell BSE",
+    "timestamp": "2025-06-28T15:06:27.367Z"
+  },
+  {
+    "symbol": "RADIOCITY",
+    "nseKey": "NSE_EQ|INE919I01024",
+    "bseKey": "BSE_EQ|INE919I01024",
+    "nseLTP": 113.05,
+    "bseLTP": 8.92,
+    "diff": 104.13,
+    "pct": 11.673766816143498,
+    "profit": 104.13,
+    "direction": "Buy BSE, Sell NSE",
+    "timestamp": "2025-06-28T15:06:27.374Z"
+  },
+  {
+    "symbol": "RADIOCITY",
+    "nseKey": "NSE_EQ|INE919I04010",
+    "bseKey": "BSE_EQ|INE919I04010",
+    "nseLTP": 113.05,
+    "bseLTP": 8.92,
+    "diff": 104.13,
+    "pct": 11.673766816143498,
+    "profit": 104.13,
+    "direction": "Buy BSE, Sell NSE",
+    "timestamp": "2025-06-28T15:06:27.377Z"
+  },
+  {
+    "symbol": "M&MFIN",
+    "nseKey": "NSE_EQ|INE774D01024",
+    "bseKey": "BSE_EQ|INE774D01024",
+    "nseLTP": 2185,
+    "bseLTP": 272.6,
+    "diff": 1912.4,
+    "pct": 7.01540719002201,
+    "profit": 1912.4,
+    "direction": "Buy BSE, Sell NSE",
+    "timestamp": "2025-06-28T15:06:27.378Z"
+  },
+  {
+    "symbol": "M&MFIN",
+    "nseKey": "NSE_EQ|INE774D08MG3",
+    "bseKey": "BSE_EQ|INE774D08MG3",
+    "nseLTP": 2185,
+    "bseLTP": 272.6,
+    "diff": 1912.4,
+    "pct": 7.01540719002201,
+    "profit": 1912.4,
+    "direction": "Buy BSE, Sell NSE",
+    "timestamp": "2025-06-28T15:06:27.383Z"
+  },
+  {
+    "symbol": "TECILCHEM",
+    "nseKey": "NSE_EQ|INE014B01011",
+    "bseKey": "BSE_EQ|INE014B01011",
+    "nseLTP": 19.37,
+    "bseLTP": 30.77,
+    "diff": 11.399999999999999,
+    "pct": 0.5885389778007226,
+    "profit": 11.399999999999999,
+    "direction": "Buy NSE, Sell BSE",
+    "timestamp": "2025-06-28T15:06:27.374Z"
+  },
+  {
+    "symbol": "SANWARIA",
+    "nseKey": "NSE_EQ|INE890C01046",
+    "bseKey": "BSE_EQ|INE890C01046",
+    "nseLTP": 0.37,
+    "bseLTP": 0.49,
+    "diff": 0.12,
+    "pct": 0.32432432432432434,
+    "profit": 0.12,
+    "direction": "Buy NSE, Sell BSE",
+    "timestamp": "2025-06-28T15:06:27.372Z"
+  },
+  {
+    "symbol": "FLEXITUFF",
+    "nseKey": "NSE_EQ|INE060J01017",
+    "bseKey": "BSE_EQ|INE060J01017",
+    "nseLTP": 36,
+    "bseLTP": 40.58,
+    "diff": 4.579999999999998,
+    "pct": 0.12722222222222218,
+    "profit": 4.579999999999998,
+    "direction": "Buy NSE, Sell BSE",
+    "timestamp": "2025-06-28T15:06:27.375Z"
+  },
+  {
+    "symbol": "BLUECOAST",
+    "nseKey": "NSE_EQ|INE472B01011",
+    "bseKey": "BSE_EQ|INE472B01011",
+    "nseLTP": 28.81,
+    "bseLTP": 31.36,
+    "diff": 2.5500000000000007,
+    "pct": 0.08851093370357517,
+    "profit": 2.5500000000000007,
+    "direction": "Buy NSE, Sell BSE",
+    "timestamp": "2025-06-28T15:06:27.375Z"
+  },
+  {
+    "symbol": "GLFL",
+    "nseKey": "NSE_EQ|INE540A01017",
+    "bseKey": "BSE_EQ|INE540A01017",
+    "nseLTP": 6.12,
+    "bseLTP": 6.65,
+    "diff": 0.5300000000000002,
+    "pct": 0.08660130718954252,
+    "profit": 0.5300000000000002,
+    "direction": "Buy NSE, Sell BSE",
+    "timestamp": "2025-06-28T15:06:27.373Z"
+  }
+]

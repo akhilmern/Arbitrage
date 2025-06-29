@@ -1,0 +1,26 @@
+[
+  {
+    "symbol": "CAPTRU-RE",
+    "nseKey": "NSE_EQ|INE707C20018",
+    "bseKey": "BSE_EQ|INE707C20018",
+    "nseLTP": 0.04,
+    "bseLTP": 0.78,
+    "diff": 0.74,
+    "pct": 18.5,
+    "profit": 0.74,
+    "direction": "Buy NSE, Sell BSE",
+    "timestamp": "2025-06-28T15:11:23.392Z"
+  },
+  {
+    "symbol": "SANWARIA",
+    "nseKey": "NSE_EQ|INE890C01046",
+    "bseKey": "BSE_EQ|INE890C01046",
+    "nseLTP": 0.37,
+    "bseLTP": 0.49,
+    "diff": 0.12,
+    "pct": 0.32432432432432434,
+    "profit": 0.12,
+    "direction": "Buy NSE, Sell BSE",
+    "timestamp": "2025-06-28T15:11:23.395Z"
+  }
+]

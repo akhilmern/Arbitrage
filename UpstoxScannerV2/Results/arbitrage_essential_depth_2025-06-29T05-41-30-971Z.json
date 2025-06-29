@@ -1,0 +1,13 @@
+{
+  "timestamp": "2025-06-29T05:41:30.975Z",
+  "threshold": 0.001,
+  "totalInstruments": 39,
+  "validPairs": 0,
+  "opportunitiesFound": 0,
+  "opportunities": [],
+  "summary": {
+    "averageDifference": 0,
+    "totalProfit": 0,
+    "maxDifference": 0
+  }
+}

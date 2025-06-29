@@ -1,0 +1,2490 @@
+[
+  {
+    "nseKey": "NSE_EQ|INE00C501018",
+    "symbol": "AMBANIORGO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00F301010",
+    "symbol": "UWCSL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00N401018",
+    "symbol": "JAKHARIA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00NI01015",
+    "symbol": "UCL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00UG01014",
+    "symbol": "KHFM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00WS01056",
+    "symbol": "GSTL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00Y701026",
+    "symbol": "SECL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE982R01015",
+    "symbol": "ABNINT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE985P01012",
+    "symbol": "GRETEX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE992S01012",
+    "symbol": "BHALCHANDR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE008Z01020",
+    "symbol": "SRPL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE925Y01036",
+    "symbol": "GODHA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE632X01030",
+    "symbol": "SHRENIK"
+  },
+  {
+    "nseKey": "NSE_EQ|INE098201036",
+    "symbol": "VCL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE414B01021",
+    "symbol": "ANTGRAPHIC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE997Y01027",
+    "symbol": "MITTAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE581X01021",
+    "symbol": "GLOBE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE411Y01011",
+    "symbol": "DIL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE013801027",
+    "symbol": "KSHITIJPOL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE782L01012",
+    "symbol": "SANCO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE691Z01023",
+    "symbol": "GANGAFORGE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0GOJ01027",
+    "symbol": "QUADPRO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0DZ101013",
+    "symbol": "SABAR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE688Y01022",
+    "symbol": "DANGEE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00KV01022",
+    "symbol": "RAJMET"
+  },
+  {
+    "nseKey": "NSE_EQ|INE518X01015",
+    "symbol": "CBAZAAR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE820Y01021",
+    "symbol": "AJOONI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE970N01027",
+    "symbol": "SPCENET"
+  },
+  {
+    "nseKey": "NSE_EQ|INE349X01015",
+    "symbol": "JALAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE648Z01023",
+    "symbol": "ACCURACY"
+  },
+  {
+    "nseKey": "NSE_EQ|INF277KA1976",
+    "symbol": "TATAGOLD"
+  },
+  {
+    "nseKey": "NSE_EQ|INE405Y01021",
+    "symbol": "GOLDSTAR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0N5H01017",
+    "symbol": "JIWANRAM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00Z501029",
+    "symbol": "KRITIKA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE753W01010",
+    "symbol": "SANGINITA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE382T01030",
+    "symbol": "GVPTECH"
+  },
+  {
+    "nseKey": "NSE_EQ|INF1J2R01064",
+    "symbol": "AONENIFTY"
+  },
+  {
+    "nseKey": "NSE_EQ|INF277KA1984",
+    "symbol": "TATSILV"
+  },
+  {
+    "nseKey": "NSE_EQ|INF666M01LB9",
+    "symbol": "GROWWLOVOL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE013901017",
+    "symbol": "SAHAJ"
+  },
+  {
+    "nseKey": "NSE_EQ|INF666M01KJ4",
+    "symbol": "GROWWMOM50"
+  },
+  {
+    "nseKey": "NSE_EQ|INF666M01JV1",
+    "symbol": "GROWWN200"
+  },
+  {
+    "nseKey": "NSE_EQ|INE087Z01024",
+    "symbol": "AAKASH"
+  },
+  {
+    "nseKey": "NSE_EQ|INF1J2R01015",
+    "symbol": "AONETOTAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE972X01022",
+    "symbol": "VAISHALI"
+  },
+  {
+    "nseKey": "NSE_EQ|INF846K01Z04",
+    "symbol": "AXISBPSETF"
+  },
+  {
+    "nseKey": "NSE_EQ|INE08S201019",
+    "symbol": "YCCL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QTE01018",
+    "symbol": "GAJANAND"
+  },
+  {
+    "nseKey": "NSE_EQ|INE360C01024",
+    "symbol": "DPSCLTD"
+  },
+  {
+    "nseKey": "NSE_EQ|INE908V01012",
+    "symbol": "LIBAS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00IK01029",
+    "symbol": "OSWALSEEDS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00Y801016",
+    "symbol": "AKG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE06IR01021",
+    "symbol": "OSIAHYPER"
+  },
+  {
+    "nseKey": "NSE_EQ|INE702Y01013",
+    "symbol": "SMVD"
+  },
+  {
+    "nseKey": "NSE_EQ|INE514Y01020",
+    "symbol": "MOKSH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0LA901015",
+    "symbol": "JFLLIFE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE203Y01012",
+    "symbol": "SILLYMONKS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0P1P01017",
+    "symbol": "MARINETRAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE933X01016",
+    "symbol": "SHANTI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE01Z401013",
+    "symbol": "SHUBHLAXMI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R9I01021",
+    "symbol": "ENSER"
+  },
+  {
+    "nseKey": "NSE_EQ|INF247L01CH6",
+    "symbol": "MOSMALL250"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QR801013",
+    "symbol": "SPPPOLY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE481Z01011",
+    "symbol": "UNIINFO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O0001013",
+    "symbol": "CELLPOINT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0LWY01029",
+    "symbol": "TRIDHYA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE368U01029",
+    "symbol": "UNITEDPOLY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0NDX01019",
+    "symbol": "INSPIRE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OB201016",
+    "symbol": "AATMAJ"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0J6L01013",
+    "symbol": "NIDAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INF174KA1IY5",
+    "symbol": "LOWVOL1"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0HKW01018",
+    "symbol": "PRECISION"
+  },
+  {
+    "nseKey": "NSE_EQ|INE262Z01023",
+    "symbol": "LATTEYS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SQH01013",
+    "symbol": "BIKEWO"
+  },
+  {
+    "nseKey": "NSE_EQ|INF174KA1VW2",
+    "symbol": "MID150"
+  },
+  {
+    "nseKey": "NSE_EQ|INE113X01015",
+    "symbol": "ACCORD"
+  },
+  {
+    "nseKey": "NSE_EQ|INF204KC1089",
+    "symbol": "PHARMABEES"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0BZQ01011",
+    "symbol": "RCDL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R3101011",
+    "symbol": "MIEL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0YAL01017",
+    "symbol": "PPSL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE586X01012",
+    "symbol": "GTECJAINX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PS301014",
+    "symbol": "INDIFRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INF247L01BU1",
+    "symbol": "MONIFTY500"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0FPO01018",
+    "symbol": "PHOGLOBAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PZK01014",
+    "symbol": "MICROPRO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OIP01012",
+    "symbol": "MONOPHARMA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE340Z01019",
+    "symbol": "CONTI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PZA01015",
+    "symbol": "SAIFL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE543V01017",
+    "symbol": "ACEINTEG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0N1401016",
+    "symbol": "NEELAM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE067901012",
+    "symbol": "UMA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R3T01013",
+    "symbol": "MANDEEP"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SI601032",
+    "symbol": "ANYA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE802W01023",
+    "symbol": "BOHRAIND"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SHE01019",
+    "symbol": "THESL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE760W01023",
+    "symbol": "RPPL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE801V01019",
+    "symbol": "LAXMICOT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE737W01013",
+    "symbol": "AKASH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0LF301013",
+    "symbol": "AGNI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0N6D01014",
+    "symbol": "MOXSH"
+  },
+  {
+    "nseKey": "NSE_EQ|INF767K01MV5",
+    "symbol": "LICNETFGSC"
+  },
+  {
+    "nseKey": "NSE_EQ|INF204KB1882",
+    "symbol": "LTGILTBEES"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0Q9Q01017",
+    "symbol": "SHANTHALA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE376Y01016",
+    "symbol": "MILTON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TP801012",
+    "symbol": "NMSTEEL"
+  },
+  {
+    "nseKey": "NSE_EQ|INF174KA1JF2",
+    "symbol": "MNC"
+  },
+  {
+    "nseKey": "NSE_EQ|INF666M01IH2",
+    "symbol": "GROWWEV"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0UYG01015",
+    "symbol": "ABHAPOWER"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0U0201016",
+    "symbol": "BALCO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE520H01022",
+    "symbol": "BEARDSELL"
+  },
+  {
+    "nseKey": "NSE_EQ|INF174KA1VD2",
+    "symbol": "MSCIINDIA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TTG01017",
+    "symbol": "ARUNAYA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PQK01013",
+    "symbol": "FALCONTECH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QG301017",
+    "symbol": "CANARYS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE09FA01019",
+    "symbol": "YUDIZ"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OXV01027",
+    "symbol": "TUNWAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE01YQ01013",
+    "symbol": "AUSL"
+  },
+  {
+    "nseKey": "NSE_EQ|INF247L01FC0",
+    "symbol": "MON50EQUAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0CDK01019",
+    "symbol": "MAKS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE976T01013",
+    "symbol": "SAGARDEEP"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0U6N01014",
+    "symbol": "SFML"
+  },
+  {
+    "nseKey": "NSE_EQ|INE500X01013",
+    "symbol": "LEXUS"
+  },
+  {
+    "nseKey": "NSE_EQ|INF174KA1UW4",
+    "symbol": "NIFTY100EW"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0S7801010",
+    "symbol": "ASPIRE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0KZF01015",
+    "symbol": "QVCEL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0DGC01025",
+    "symbol": "SWASTIK"
+  },
+  {
+    "nseKey": "NSE_EQ|INE642Y01029",
+    "symbol": "HINDCON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE124101010",
+    "symbol": "SAMAY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE740V01019",
+    "symbol": "AGROPHOS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PCL01011",
+    "symbol": "SAROJA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0S7C01019",
+    "symbol": "DECCANTRAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R7R01018",
+    "symbol": "ITALIANE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0ZI101018",
+    "symbol": "GANGABATH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE419A01022",
+    "symbol": "KOTARISUG"
+  },
+  {
+    "nseKey": "NSE_EQ|INF666M01JJ6",
+    "symbol": "GROWWRAIL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE15DO01012",
+    "symbol": "KEN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OMO01025",
+    "symbol": "CELLECOR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0JHH01011",
+    "symbol": "DOLLEX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0M1F01011",
+    "symbol": "PREMIUM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PW501021",
+    "symbol": "NEWJAISA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R0201012",
+    "symbol": "LAMOSAIC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QW501012",
+    "symbol": "BABAFP"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0M3I01029",
+    "symbol": "AMBEY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RXB01022",
+    "symbol": "JEYYAM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE105Y01019",
+    "symbol": "MPTODAY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TD101011",
+    "symbol": "IDENTICAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0T0L01014",
+    "symbol": "KALANA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE02OY01016",
+    "symbol": "RILINFRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0Q6001012",
+    "symbol": "PSFL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0B2801011",
+    "symbol": "UNILEX"
+  },
+  {
+    "nseKey": "NSE_EQ|INF174KA1GC5",
+    "symbol": "IT"
+  },
+  {
+    "nseKey": "NSE_EQ|INF204KB15V2",
+    "symbol": "ITBEES"
+  },
+  {
+    "nseKey": "NSE_EQ|INE104101014",
+    "symbol": "NRVANDANA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE11HG01018",
+    "symbol": "CHAMUNDA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE617I01024",
+    "symbol": "ASLIND"
+  },
+  {
+    "nseKey": "NSE_EQ|INE696V01013",
+    "symbol": "JAIPURKURT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QXL01015",
+    "symbol": "VLINFRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INF754K01TF1",
+    "symbol": "EMULTIMQ"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0J1E01027",
+    "symbol": "KCK"
+  },
+  {
+    "nseKey": "NSE_EQ|INE319Y01024",
+    "symbol": "TIRUPATIFL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OUW01013",
+    "symbol": "DURLAX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QP001012",
+    "symbol": "MARCO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PE401018",
+    "symbol": "MEDIORG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PDJ01013",
+    "symbol": "ROXHITECH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0NUL01018",
+    "symbol": "AUROIMPEX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE335X01014",
+    "symbol": "PULZ"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0BHK01012",
+    "symbol": "VISAMAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INF247L01EV3",
+    "symbol": "MOCAPITAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0V9V01010",
+    "symbol": "DHANLAXMI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0MLA01012",
+    "symbol": "AGARWALFT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OFK01019",
+    "symbol": "CRAYONS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0HPK01020",
+    "symbol": "DUGLOBAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0I3Y01014",
+    "symbol": "BMETRICS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O6N01012",
+    "symbol": "AGUL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00LM01029",
+    "symbol": "SONAMLTD"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0Q1W01012",
+    "symbol": "EFORCE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE618N01022",
+    "symbol": "BALAXI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE116G01013",
+    "symbol": "VARDHACRLC"
+  },
+  {
+    "nseKey": "NSE_EQ|INF174KA1IA5",
+    "symbol": "ALPHA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QNI01012",
+    "symbol": "BOSS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0NA501011",
+    "symbol": "DIVINEHIRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0JFJ01011",
+    "symbol": "BAWEJA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE840Y01029",
+    "symbol": "ONEPOINT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OGG01015",
+    "symbol": "DHTL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0WVU01018",
+    "symbol": "ONYX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00NH01017",
+    "symbol": "CLSL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QYI01019",
+    "symbol": "DIVYADHAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0G1D01014",
+    "symbol": "MEGAFLEX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0ECC01022",
+    "symbol": "MAXPOSURE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE01II01013",
+    "symbol": "SILGO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0MO401019",
+    "symbol": "VIAZ"
+  },
+  {
+    "nseKey": "NSE_EQ|INE04Q901010",
+    "symbol": "DCCL"
+  },
+  {
+    "nseKey": "NSE_EQ|INF247L01DK8",
+    "symbol": "MOMENTUM50"
+  },
+  {
+    "nseKey": "NSE_EQ|INE813V01022",
+    "symbol": "MCL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0BSN01013",
+    "symbol": "SATECH"
+  },
+  {
+    "nseKey": "NSE_EQ|INF754K01TE4",
+    "symbol": "EBANKNIFTY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE450S01011",
+    "symbol": "MHHL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE263W01010",
+    "symbol": "MAHESHWARI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0S2E01016",
+    "symbol": "VISHWAS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0DHF01018",
+    "symbol": "IPHL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00RQ01019",
+    "symbol": "MINDPOOL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O7P01015",
+    "symbol": "GREENCHEF"
+  },
+  {
+    "nseKey": "NSE_EQ|INE819L01012",
+    "symbol": "ELGIRUBCO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TG801013",
+    "symbol": "PARAMOUNT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE586O01011",
+    "symbol": "DEEM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TNX01015",
+    "symbol": "REFRACTORY"
+  },
+  {
+    "nseKey": "NSE_EQ|INF247L01FL1",
+    "symbol": "MOINFRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE738V01013",
+    "symbol": "ARTNIRMAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE555Z01020",
+    "symbol": "TARACHAND"
+  },
+  {
+    "nseKey": "NSE_EQ|INE01GN01025",
+    "symbol": "IRISDOREME"
+  },
+  {
+    "nseKey": "NSE_EQ|INE291W01037",
+    "symbol": "GLOBAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INF204KC1030",
+    "symbol": "GILT5YBEES"
+  },
+  {
+    "nseKey": "NSE_EQ|INE639X01027",
+    "symbol": "BEACON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O7401018",
+    "symbol": "IBLFL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0ORS01017",
+    "symbol": "PENTAGON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0IJY01014",
+    "symbol": "TIMESCAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE430U01019",
+    "symbol": "RADIOWALLA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE251C01025",
+    "symbol": "ABMINTLLTD"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0L4K01016",
+    "symbol": "VITAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QEI01011",
+    "symbol": "KONSTELEC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0P4T01013",
+    "symbol": "ARVINDPORT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0CAJ01017",
+    "symbol": "AILIMITED"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00MT01022",
+    "symbol": "SAJHOTELS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SWN01019",
+    "symbol": "TRUST"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QX401014",
+    "symbol": "BARFLEX"
+  },
+  {
+    "nseKey": "NSE_EQ|INF247L01FD8",
+    "symbol": "MONEXT50"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0S8401018",
+    "symbol": "DCG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0K4D01020",
+    "symbol": "QUICKTOUCH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0N4G01012",
+    "symbol": "PARAGON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00PV01013",
+    "symbol": "AHLADA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0I3H01019",
+    "symbol": "VELS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0LAA01017",
+    "symbol": "ASHALOG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QWN01013",
+    "symbol": "ZENITHDRUG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0T8T01010",
+    "symbol": "ACCPL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SMR01011",
+    "symbol": "UHTL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0GN101014",
+    "symbol": "DKEGL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SRI01019",
+    "symbol": "VERITAAS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE517M01028",
+    "symbol": "POLYSIL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE669X01024",
+    "symbol": "GEEKAYWIRE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0DEZ01013",
+    "symbol": "K2INFRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OVI01010",
+    "symbol": "SANGANI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE862Y01015",
+    "symbol": "BANKA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0XIL01012",
+    "symbol": "JAINIK"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0MTP01013",
+    "symbol": "AMIABLE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00C401011",
+    "symbol": "MAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0H4B01011",
+    "symbol": "LRRPL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R6C01012",
+    "symbol": "PURVFLEXI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0XRN01019",
+    "symbol": "DELTIC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE090Y01013",
+    "symbol": "CADSYS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0V0Q01019",
+    "symbol": "ATCENERGY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE715Y01031",
+    "symbol": "SHRADHA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0MJQ01020",
+    "symbol": "PRITIKA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RVQ01016",
+    "symbol": "MYMUDRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE786W01010",
+    "symbol": "RKEC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PCU01012",
+    "symbol": "RAJINDLTD"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O1M01015",
+    "symbol": "QFIL"
+  },
+  {
+    "nseKey": "NSE_EQ|INF204KA1MS3",
+    "symbol": "DIVOPPBEES"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0KZ301010",
+    "symbol": "KONTOR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE112X01017",
+    "symbol": "SIKKO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE070Y01023",
+    "symbol": "ITTL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0Q6H01012",
+    "symbol": "SONAMAC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE06ZX01015",
+    "symbol": "PARTYCRUS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0STM01017",
+    "symbol": "ALUWIND"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0NZW01014",
+    "symbol": "PATTECH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0JM501013",
+    "symbol": "NRL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0BTR01012",
+    "symbol": "SYNOPTICS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0Q4701019",
+    "symbol": "FONEBOX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TO601017",
+    "symbol": "YASHOPTICS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE828O01033",
+    "symbol": "MITCON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE241X01014",
+    "symbol": "VOLERCAR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0LS001014",
+    "symbol": "USHAFIN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0Q2V01012",
+    "symbol": "KLL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0VJG01014",
+    "symbol": "PRANIK"
+  },
+  {
+    "nseKey": "NSE_EQ|INE336X01012",
+    "symbol": "TOTAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TNW01017",
+    "symbol": "QUESTLAB"
+  },
+  {
+    "nseKey": "NSE_EQ|INE08NJ01024",
+    "symbol": "ARABIAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE08KD01015",
+    "symbol": "ASCOM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0FMW01018",
+    "symbol": "QMSMEDI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE113601012",
+    "symbol": "REXPRO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0MOT01016",
+    "symbol": "KANDARP"
+  },
+  {
+    "nseKey": "NSE_EQ|INF666M01IO8",
+    "symbol": "GROWWDEFNC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE1AII01014",
+    "symbol": "IWARE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RPM01017",
+    "symbol": "SATIPOLY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0U1T01012",
+    "symbol": "CHETANA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0L2Y01011",
+    "symbol": "ARHAM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OMF01015",
+    "symbol": "SHRITECH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE075Z01011",
+    "symbol": "CMRSL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0IGO01011",
+    "symbol": "DESTINY"
+  },
+  {
+    "nseKey": "NSE_EQ|INF247L01FP2",
+    "symbol": "MOTOUR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE974Z01015",
+    "symbol": "PRITI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE412C01023",
+    "symbol": "JMA"
+  },
+  {
+    "nseKey": "NSE_EQ|INF277KA1364",
+    "symbol": "TNIDETF"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0DTQ01028",
+    "symbol": "LLOYDS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE04LG01015",
+    "symbol": "PAR"
+  },
+  {
+    "nseKey": "NSE_EQ|INF247L01DJ0",
+    "symbol": "MODEFENCE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0FLF01015",
+    "symbol": "NIKITA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0YKW01013",
+    "symbol": "FORGEAUTO"
+  },
+  {
+    "nseKey": "NSE_EQ|INF666M01IW1",
+    "symbol": "GROWWGOLD"
+  },
+  {
+    "nseKey": "NSE_EQ|INE748Z01013",
+    "symbol": "SUMIT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0CFG01012",
+    "symbol": "PRLIND"
+  },
+  {
+    "nseKey": "NSE_EQ|INF754K01SE6",
+    "symbol": "EGOLD"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0ZOL01023",
+    "symbol": "EMAPARTNER"
+  },
+  {
+    "nseKey": "NSE_EQ|INF247L01FO5",
+    "symbol": "MOPSE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R1601012",
+    "symbol": "PRESSTONIC"
+  },
+  {
+    "nseKey": "NSE_EQ|INF247L01CI4",
+    "symbol": "MOREALTY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0YSH01017",
+    "symbol": "INTEGRITY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0STN01015",
+    "symbol": "SILKFLEX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O4M01019",
+    "symbol": "MCON"
+  },
+  {
+    "nseKey": "NSE_EQ|INF204KC1402",
+    "symbol": "SILVERBEES"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0K5H01010",
+    "symbol": "SADHAV"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QJL01014",
+    "symbol": "TCL"
+  },
+  {
+    "nseKey": "NSE_EQ|INF666M01IP5",
+    "symbol": "GROWWLIQID"
+  },
+  {
+    "nseKey": "NSE_EQ|INE10QL01011",
+    "symbol": "READYMIX"
+  },
+  {
+    "nseKey": "NSE_EQ|INF174KA1KU9",
+    "symbol": "SILVER1"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TFB01017",
+    "symbol": "AVIANSH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE338Y01016",
+    "symbol": "OMFURN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE548Z01017",
+    "symbol": "LAGNAM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PCY01014",
+    "symbol": "AKANKSHA"
+  },
+  {
+    "nseKey": "NSE_EQ|INF666M01LA1",
+    "symbol": "GROWWSLVR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PC901019",
+    "symbol": "BIRDYS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RJM01010",
+    "symbol": "NAMAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INF846K011K1",
+    "symbol": "AXISILVER"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SYV01018",
+    "symbol": "TROM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0P7201019",
+    "symbol": "DRONE"
+  },
+  {
+    "nseKey": "NSE_EQ|INF754K01SF3",
+    "symbol": "ESILVER"
+  },
+  {
+    "nseKey": "NSE_EQ|INE395H01011",
+    "symbol": "STEELCITY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE02S501018",
+    "symbol": "SHREEOSFM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0NLB01018",
+    "symbol": "VERTEXPLUS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SBP01018",
+    "symbol": "ESPRIT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE754X01016",
+    "symbol": "AARVI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE01ZJ01015",
+    "symbol": "SURANI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0KT901015",
+    "symbol": "AMEYA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RJH01010",
+    "symbol": "RBS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0U2501017",
+    "symbol": "FORCAS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE593W01028",
+    "symbol": "FOCUS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0LZO01015",
+    "symbol": "DUCOL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE801L01010",
+    "symbol": "AIROLAM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0P8X01016",
+    "symbol": "AGARWALTUF"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SVY01018",
+    "symbol": "KATARIA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RHD01013",
+    "symbol": "ETML"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SUH01015",
+    "symbol": "ENVIRO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE04VX01019",
+    "symbol": "SHEETAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RDE01010",
+    "symbol": "SIGNORIA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0N2D01013",
+    "symbol": "TBI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE486Y01013",
+    "symbol": "TOUCHWOOD"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0T4V01015",
+    "symbol": "APEXECO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE947T01014",
+    "symbol": "GICL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0XOW01017",
+    "symbol": "KKJEWELS"
+  },
+  {
+    "nseKey": "NSE_EQ|INF174KA1JE5",
+    "symbol": "CONS"
+  },
+  {
+    "nseKey": "NSE_EQ|INF200KA1X17",
+    "symbol": "SBIETFCON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SUN01013",
+    "symbol": "NEPHROCARE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0J6801010",
+    "symbol": "KORE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OWX01025",
+    "symbol": "KEL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0T7B01010",
+    "symbol": "SPCL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OO201011",
+    "symbol": "WOL3D"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PS501019",
+    "symbol": "GLOBALPET"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R9101015",
+    "symbol": "ELGNZ"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0K6601012",
+    "symbol": "TGL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PT101017",
+    "symbol": "CHAVDA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE129Z01016",
+    "symbol": "SINTERCOM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0NVI01020",
+    "symbol": "TRANSTEEL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0MYZ01012",
+    "symbol": "INFLUX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00D001018",
+    "symbol": "REXPIPES"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OL001018",
+    "symbol": "SPECTSTM"
+  },
+  {
+    "nseKey": "NSE_EQ|INF204KA1LD7",
+    "symbol": "CONSUMBEES"
+  },
+  {
+    "nseKey": "NSE_EQ|INF204KC1022",
+    "symbol": "SDL26BEES"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O2D01012",
+    "symbol": "SOTAC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0WL801011",
+    "symbol": "AERON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PPS01018",
+    "symbol": "ZEAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0JZA01018",
+    "symbol": "SONUINFRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SCO01019",
+    "symbol": "DPEL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TSF01011",
+    "symbol": "AESTHETIK"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R7301013",
+    "symbol": "RULKA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0X6F01017",
+    "symbol": "SDREAMS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O1S01012",
+    "symbol": "MAGSON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0JW501011",
+    "symbol": "SPRL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RDH01021",
+    "symbol": "LAWSIKHO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE032Z01020",
+    "symbol": "BSHSL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE08NZ01012",
+    "symbol": "NAMOEWASTE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0T9I01011",
+    "symbol": "IDEALTECHO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE623Y01011",
+    "symbol": "WTICAB"
+  },
+  {
+    "nseKey": "NSE_EQ|INE156901014",
+    "symbol": "NEPTUNE"
+  },
+  {
+    "nseKey": "NSE_EQ|INF247L01FK3",
+    "symbol": "MOMGF"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00ER01015",
+    "symbol": "ONDOOR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RRU01016",
+    "symbol": "IEML"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0EO401019",
+    "symbol": "ROYALARC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0DZ701010",
+    "symbol": "DYNAMIC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PQ601019",
+    "symbol": "BALAJIPHOS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE782X01033",
+    "symbol": "SERVOTECH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE196Y01018",
+    "symbol": "WORTH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0ON201012",
+    "symbol": "SSFL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE12E301017",
+    "symbol": "GCHOTELS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE448V01019",
+    "symbol": "AURDIS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SGC01015",
+    "symbol": "MVKAGRO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0P6701019",
+    "symbol": "MADHUSUDAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INF174K01Z71",
+    "symbol": "NV20"
+  },
+  {
+    "nseKey": "NSE_EQ|INF204KB18I3",
+    "symbol": "NV20BEES"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O0201019",
+    "symbol": "URBAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QA601016",
+    "symbol": "PRATHAM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0DM401012",
+    "symbol": "SHRIAHIMSA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0JRD01019",
+    "symbol": "DTL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0XUS01012",
+    "symbol": "PSRAJ"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0U2M01015",
+    "symbol": "VDEAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SK801018",
+    "symbol": "DELAPLEX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0JR301013",
+    "symbol": "MADHAVBAUG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QFE01017",
+    "symbol": "GOYALSALT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0VZS01015",
+    "symbol": "LAKSHYA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE06PV01010",
+    "symbol": "CMNL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE994V01012",
+    "symbol": "PROLIFE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0CBM01019",
+    "symbol": "USASEEDS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE839G01010",
+    "symbol": "JOCIL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE1ARD01016",
+    "symbol": "SACHEEROME"
+  },
+  {
+    "nseKey": "NSE_EQ|INE885F01015",
+    "symbol": "MASKINVEST"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SQY01018",
+    "symbol": "GSMFOILS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TR001017",
+    "symbol": "VIESL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE006Z01016",
+    "symbol": "ARVEE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE215F01023",
+    "symbol": "WIPL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0JYY01011",
+    "symbol": "MWL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TVT01024",
+    "symbol": "GANESHIN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0LQG01010",
+    "symbol": "APRAMEYA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PQ001012",
+    "symbol": "VISHNUINFR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0X3M01010",
+    "symbol": "BLUEWATER"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PSK01027",
+    "symbol": "SAAKSHI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SH001010",
+    "symbol": "MASON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0VRH01015",
+    "symbol": "VGINFOTECH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0HQI01014",
+    "symbol": "BEWLTD"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PRF01011",
+    "symbol": "UNIHEALTH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0KLO01025",
+    "symbol": "ACTIVEINFR"
+  },
+  {
+    "nseKey": "NSE_EQ|INF174KA1IB3",
+    "symbol": "MIDCAP"
+  },
+  {
+    "nseKey": "NSE_EQ|INE17GV01016",
+    "symbol": "PATILAUTOM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0U2N01013",
+    "symbol": "SUNLITE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE505V01016",
+    "symbol": "EUROBOND"
+  },
+  {
+    "nseKey": "NSE_EQ|INE364Z01019",
+    "symbol": "REPL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SFW01015",
+    "symbol": "FRESHARA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE558R01013",
+    "symbol": "HECPROJECT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O7A01017",
+    "symbol": "PRAMARA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE901X01013",
+    "symbol": "FELIX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE998U01015",
+    "symbol": "PCCL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE720A01015",
+    "symbol": "KOTHARIPET"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PTR01012",
+    "symbol": "ROCKINGDCE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE05DH01017",
+    "symbol": "ATMASTCO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R9401019",
+    "symbol": "AVPINFRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE491V01019",
+    "symbol": "CROWN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QJ901011",
+    "symbol": "DIGIKORE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE17WC01013",
+    "symbol": "TEJASCARGO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QX901013",
+    "symbol": "RAPIDFLEET"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QQM01017",
+    "symbol": "VR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0NB801022",
+    "symbol": "SATKARTAR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0S1D01010",
+    "symbol": "INNOMET"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0LQQ01019",
+    "symbol": "FIDEL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0S1L01013",
+    "symbol": "EMMIL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0B2N01016",
+    "symbol": "CHANDAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OK701014",
+    "symbol": "NIRMAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QRV01016",
+    "symbol": "ABSMARINE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RQZ01017",
+    "symbol": "ESCONET"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0VA601019",
+    "symbol": "HPTL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R7401011",
+    "symbol": "CGRAPHICS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OPS01011",
+    "symbol": "OLIL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SAK01011",
+    "symbol": "BLUEPEBBLE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE895W01019",
+    "symbol": "PANACHE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE025A01027",
+    "symbol": "CONSOFINVT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE439T01012",
+    "symbol": "NITIRAJ"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0JQS01019",
+    "symbol": "TECHERA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0GMR01016",
+    "symbol": "SWARAJ"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0KN801013",
+    "symbol": "PROPEQUITY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0S6S01017",
+    "symbol": "HOACFOODS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0V9N01017",
+    "symbol": "PRIZOR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0A1E01018",
+    "symbol": "SIDDHIKA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0S3D01016",
+    "symbol": "WINSOL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE10A501018",
+    "symbol": "MAXVOLT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE01JE01028",
+    "symbol": "MARINE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE546V01010",
+    "symbol": "EIFFL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PIC01017",
+    "symbol": "HIGREEN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE850E01012",
+    "symbol": "LFIC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0KZA01016",
+    "symbol": "SKP"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0KNW01016",
+    "symbol": "KNAGRI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QHG01026",
+    "symbol": "SUPREMEPWR"
+  },
+  {
+    "nseKey": "NSE_EQ|INF204KB1V68",
+    "symbol": "MID150BEES"
+  },
+  {
+    "nseKey": "NSE_EQ|INE332S01011",
+    "symbol": "EMKAYTOOLS"
+  },
+  {
+    "nseKey": "NSE_EQ|INF200KA1WX6",
+    "symbol": "SBIETFQLTY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0Q9601016",
+    "symbol": "WOMANCART"
+  },
+  {
+    "nseKey": "NSE_EQ|INE697V01011",
+    "symbol": "PANSARI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0Q5D01013",
+    "symbol": "ACCENTMIC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0KFF01017",
+    "symbol": "EFACTOR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SMY01017",
+    "symbol": "JAYBEE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0VHU01019",
+    "symbol": "RAJPUTANA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE06IJ01010",
+    "symbol": "UTSSAV"
+  },
+  {
+    "nseKey": "NSE_EQ|INE542Z01028",
+    "symbol": "KAPSTON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE597Z01014",
+    "symbol": "COMMITTED"
+  },
+  {
+    "nseKey": "NSE_EQ|INE11HF01010",
+    "symbol": "EEPL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0U9101019",
+    "symbol": "EFFWA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0KTW01013",
+    "symbol": "VEEKAYEM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE614Z01017",
+    "symbol": "GIRIRAJ"
+  },
+  {
+    "nseKey": "NSE_EQ|INF204KC1337",
+    "symbol": "AUTOBEES"
+  },
+  {
+    "nseKey": "NSE_EQ|INE562X01013",
+    "symbol": "UNIVASTU"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0S3X01014",
+    "symbol": "ENFUSE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE385O01018",
+    "symbol": "FROG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O7R01011",
+    "symbol": "SYSTANGO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SA001017",
+    "symbol": "RNFI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00QS24019",
+    "symbol": "IMC1"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0N7S01010",
+    "symbol": "MOS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00QS24035",
+    "symbol": "IMC1"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00QS24043",
+    "symbol": "IMC1"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00QS24027",
+    "symbol": "IMC1"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0MLZ01019",
+    "symbol": "PHANTOMFX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SMA01017",
+    "symbol": "SLONE"
+  },
+  {
+    "nseKey": "NSE_EQ|INF200KA1JT1",
+    "symbol": "SETF10GILT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PUC01020",
+    "symbol": "SARTELE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE1DV401010",
+    "symbol": "MONOLITH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE511Y01018",
+    "symbol": "MMP"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0P4701011",
+    "symbol": "SAHAJSOLAR"
+  },
+  {
+    "nseKey": "NSE_EQ|INF277K015R5",
+    "symbol": "NETF"
+  },
+  {
+    "nseKey": "NSE_EQ|INF194KA1U07",
+    "symbol": "IDFNIFTYET"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RMF01018",
+    "symbol": "OSELDEVICE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0PLQ01011",
+    "symbol": "MAITREYA"
+  },
+  {
+    "nseKey": "NSE_EQ|INF846K01W98",
+    "symbol": "AXISNIFTY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0MVO01012",
+    "symbol": "RAPPID"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0MGM01017",
+    "symbol": "ANNAPURNA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0NR701018",
+    "symbol": "KRISHCA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0N7F01017",
+    "symbol": "HOMESFY"
+  },
+  {
+    "nseKey": "NSE_EQ|INF200KA1S22",
+    "symbol": "SBIETFPB"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0G1L01017",
+    "symbol": "LEMERITE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0YHV01011",
+    "symbol": "OBSCP"
+  },
+  {
+    "nseKey": "NSE_EQ|INF277K010X4",
+    "symbol": "NPBET"
+  },
+  {
+    "nseKey": "NSE_EQ|INE991I01015",
+    "symbol": "ASPINWALL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O3O01017",
+    "symbol": "SEL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0MRE01011",
+    "symbol": "INFINIUM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RBQ01018",
+    "symbol": "SAHASRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE719F01016",
+    "symbol": "SHIVAUM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0GXK01018",
+    "symbol": "VMARCIND"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0Z7N01017",
+    "symbol": "TANKUP"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0J0B01017",
+    "symbol": "KOTYARK"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O4R01018",
+    "symbol": "KDL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0S3H01017",
+    "symbol": "POSITRON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0JWV01011",
+    "symbol": "DENEERS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0P5R01014",
+    "symbol": "PURPLEUTED"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OJM01017",
+    "symbol": "MASTER"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RCG01017",
+    "symbol": "KCEIL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00U801010",
+    "symbol": "PARIN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE531R01010",
+    "symbol": "MEGATHERM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE721Z01010",
+    "symbol": "AARON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE732S01012",
+    "symbol": "SAKAR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0S7E01015",
+    "symbol": "GPECO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0M2X01012",
+    "symbol": "ALLETEC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0UL701015",
+    "symbol": "SHUBHSHREE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OSJ01014",
+    "symbol": "VINSYS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RFP01011",
+    "symbol": "SSEGL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0VG601013",
+    "symbol": "PELATRO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0LVM01018",
+    "symbol": "GRCL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0LR101013",
+    "symbol": "ANLON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0J5801029",
+    "symbol": "JSLL"
+  },
+  {
+    "nseKey": "NSE_EQ|INF200KA1S14",
+    "symbol": "SBIETFIT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE08PH01015",
+    "symbol": "ABCOTS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OCC01013",
+    "symbol": "BASILIC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE900L01010",
+    "symbol": "MBAPL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0ITO01014",
+    "symbol": "ESFL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE458F01011",
+    "symbol": "UNITEDTEA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0F3301020",
+    "symbol": "SJLOGISTIC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0NA301016",
+    "symbol": "RBMINFRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0NNZ01013",
+    "symbol": "INFOLLION"
+  },
+  {
+    "nseKey": "NSE_EQ|INE238Y01018",
+    "symbol": "TIRUPATI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R8C01018",
+    "symbol": "GGBL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE869Y01010",
+    "symbol": "TEMBO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE506W01012",
+    "symbol": "KRISHANA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OPC01015",
+    "symbol": "INM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE202Z01029",
+    "symbol": "SUNDARMHLD"
+  },
+  {
+    "nseKey": "NSE_EQ|INE283A01014",
+    "symbol": "PRECOT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE219Y01018",
+    "symbol": "RMDRIP"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QD201012",
+    "symbol": "TECHLABS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0S4Y01010",
+    "symbol": "SHREEKARNI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0P0001010",
+    "symbol": "APS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0ISZ01012",
+    "symbol": "ZTECH"
+  },
+  {
+    "nseKey": "NSE_EQ|INF846K01X63",
+    "symbol": "AXISBNKETF"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0AZY01017",
+    "symbol": "VILAS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R8M01017",
+    "symbol": "OWAIS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE029Q01017",
+    "symbol": "BAHETI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0N5801013",
+    "symbol": "DENTALKART"
+  },
+  {
+    "nseKey": "NSE_EQ|INE239T01016",
+    "symbol": "KKVAPOW"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0RUV01018",
+    "symbol": "AIMTRON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0MGA01012",
+    "symbol": "KARNIKA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0U7V01015",
+    "symbol": "C2C"
+  },
+  {
+    "nseKey": "NSE_EQ|INE124Y01010",
+    "symbol": "PASHUPATI"
+  },
+  {
+    "nseKey": "NSE_EQ|INE258Y01016",
+    "symbol": "LGHL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE985W01018",
+    "symbol": "CREATIVE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE00CE01017",
+    "symbol": "SVLL"
+  },
+  {
+    "nseKey": "NSE_EQ|INF200KA1598",
+    "symbol": "SETFNN50"
+  },
+  {
+    "nseKey": "NSE_EQ|INE520Y01019",
+    "symbol": "ICEMAKE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE431F01018",
+    "symbol": "PKTEA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0QBU01012",
+    "symbol": "CPS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0HS001010",
+    "symbol": "COOLCAPS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0Q7P01013",
+    "symbol": "KODYTECH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0J5601015",
+    "symbol": "KRISHNADEF"
+  },
+  {
+    "nseKey": "NSE_EQ|INE358U01012",
+    "symbol": "ZOTA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TO501019",
+    "symbol": "HVAX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0SOY01013",
+    "symbol": "TAC"
+  },
+  {
+    "nseKey": "NSE_EQ|INF1J2R01056",
+    "symbol": "AONELIQUID"
+  },
+  {
+    "nseKey": "NSE_EQ|INE155Z01011",
+    "symbol": "MACPOWER"
+  },
+  {
+    "nseKey": "NSE_EQ|INF174KA1LV5",
+    "symbol": "LIQUID1"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0R4701017",
+    "symbol": "ALPEXSOLAR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0YU901016",
+    "symbol": "DANISH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE646C01018",
+    "symbol": "GROBTEA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0MEG01014",
+    "symbol": "VIVIANA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OLS01010",
+    "symbol": "VINYAS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE658T01017",
+    "symbol": "WEALTH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE880Y01017",
+    "symbol": "SOLEX"
+  },
+  {
+    "nseKey": "NSE_EQ|INE451F01024",
+    "symbol": "APOLSINHOT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0LEX01011",
+    "symbol": "SAHANA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE736A01011",
+    "symbol": "CDSL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE351Y01019",
+    "symbol": "BETA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE121N01019",
+    "symbol": "THEJO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE528A01020",
+    "symbol": "GKWLIMITED"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0O5T01011",
+    "symbol": "REMUS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0OUT01019",
+    "symbol": "ORIANA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE255Z01019",
+    "symbol": "E2E"
+  },
+  {
+    "nseKey": "NSE_EQ|INE118H01025",
+    "symbol": "BSE"
+  },
+  {
+    "nseKey": "NSE_EQ|INF205K01DA9",
+    "symbol": "IVZINNIFTY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE365I01020",
+    "symbol": "NBIFIN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE756C01015",
+    "symbol": "NDGL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE557F07199",
+    "symbol": "890NHB34"
+  },
+  {
+    "nseKey": "NSE_EQ|INE557F07132",
+    "symbol": "901NHB34"
+  },
+  {
+    "nseKey": "NSE_EQ|INE1C3207024",
+    "symbol": "935TSIIC33"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0TLC07036",
+    "symbol": "930APMD35"
+  }
+]
