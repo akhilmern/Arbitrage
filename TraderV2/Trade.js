@@ -279,7 +279,7 @@ async function scanArbitrageWithDepth() {
   
   try {
     // Read filtered instruments file
-    const filteredFile = path.join(__dirname, "FilteredInstruments_Above50.json");
+    const filteredFile = path.join(__dirname, "FilteredInstruments_Top500_Nifty.json");
     if (!fs.existsSync(filteredFile)) {
       console.error("❌ Filtered instruments file not found!");
       return;

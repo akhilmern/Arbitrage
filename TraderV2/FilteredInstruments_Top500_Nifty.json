@@ -1,0 +1,911 @@
+[
+  {
+    "nseKey": "NSE_EQ|INE002A01018",
+    "bseKey": "BSE_EQ|INE002A01018",
+    "symbol": "RELIANCE",
+    "niftyRank": 1,
+    "marketCap": 2000000,
+    "marketCapInCrores": 0.2,
+    "sector": "Oil & Gas"
+  },
+  {
+    "nseKey": "NSE_EQ|INE467B01029",
+    "bseKey": "BSE_EQ|INE467B01029",
+    "symbol": "TCS",
+    "niftyRank": 2,
+    "marketCap": 1500000,
+    "marketCapInCrores": 0.15,
+    "sector": "IT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE040A01034",
+    "bseKey": "BSE_EQ|INE040A01034",
+    "symbol": "HDFCBANK",
+    "niftyRank": 3,
+    "marketCap": 1200000,
+    "marketCapInCrores": 0.12,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE009A01021",
+    "bseKey": "BSE_EQ|INE009A01021",
+    "symbol": "INFY",
+    "niftyRank": 4,
+    "marketCap": 1100000,
+    "marketCapInCrores": 0.11,
+    "sector": "IT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE090A01021",
+    "bseKey": "BSE_EQ|INE090A01021",
+    "symbol": "ICICIBANK",
+    "niftyRank": 5,
+    "marketCap": 1000000,
+    "marketCapInCrores": 0.1,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE030A01027",
+    "bseKey": "BSE_EQ|INE030A01027",
+    "symbol": "HINDUNILVR",
+    "niftyRank": 6,
+    "marketCap": 900000,
+    "marketCapInCrores": 0.09,
+    "sector": "FMCG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE154A01025",
+    "bseKey": "BSE_EQ|INE154A01025",
+    "symbol": "ITC",
+    "niftyRank": 7,
+    "marketCap": 850000,
+    "marketCapInCrores": 0.085,
+    "sector": "FMCG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE062A01020",
+    "bseKey": "BSE_EQ|INE062A01020",
+    "symbol": "SBIN",
+    "niftyRank": 8,
+    "marketCap": 800000,
+    "marketCapInCrores": 0.08,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE397D01024",
+    "bseKey": "BSE_EQ|INE397D01024",
+    "symbol": "BHARTIARTL",
+    "niftyRank": 9,
+    "marketCap": 750000,
+    "marketCapInCrores": 0.075,
+    "sector": "Telecom"
+  },
+  {
+    "nseKey": "NSE_EQ|INE238A01034",
+    "bseKey": "BSE_EQ|INE238A01034",
+    "symbol": "AXISBANK",
+    "niftyRank": 10,
+    "marketCap": 700000,
+    "marketCapInCrores": 0.07,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE237A01028",
+    "bseKey": "BSE_EQ|INE237A01028",
+    "symbol": "KOTAKBANK",
+    "niftyRank": 11,
+    "marketCap": 650000,
+    "marketCapInCrores": 0.065,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE021A01026",
+    "bseKey": "BSE_EQ|INE021A01026",
+    "symbol": "ASIANPAINT",
+    "niftyRank": 12,
+    "marketCap": 600000,
+    "marketCapInCrores": 0.06,
+    "sector": "Chemicals"
+  },
+  {
+    "nseKey": "NSE_EQ|INE585B01010",
+    "bseKey": "BSE_EQ|INE585B01010",
+    "symbol": "MARUTI",
+    "niftyRank": 13,
+    "marketCap": 550000,
+    "marketCapInCrores": 0.055,
+    "sector": "Auto"
+  },
+  {
+    "nseKey": "NSE_EQ|INE481G01011",
+    "bseKey": "BSE_EQ|INE481G01011",
+    "symbol": "ULTRACEMCO",
+    "niftyRank": 14,
+    "marketCap": 500000,
+    "marketCapInCrores": 0.05,
+    "sector": "Cement"
+  },
+  {
+    "nseKey": "NSE_EQ|INE044A01036",
+    "bseKey": "BSE_EQ|INE044A01036",
+    "symbol": "SUNPHARMA",
+    "niftyRank": 15,
+    "marketCap": 450000,
+    "marketCapInCrores": 0.045,
+    "sector": "Pharma"
+  },
+  {
+    "nseKey": "NSE_EQ|INE155A01022",
+    "bseKey": "BSE_EQ|INE155A01022",
+    "symbol": "TATAMOTORS",
+    "niftyRank": 16,
+    "marketCap": 400000,
+    "marketCapInCrores": 0.04,
+    "sector": "Auto"
+  },
+  {
+    "nseKey": "NSE_EQ|INE075A01022",
+    "bseKey": "BSE_EQ|INE075A01022",
+    "symbol": "WIPRO",
+    "niftyRank": 17,
+    "marketCap": 380000,
+    "marketCapInCrores": 0.038,
+    "sector": "IT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE669C01036",
+    "bseKey": "BSE_EQ|INE669C01036",
+    "symbol": "TECHM",
+    "niftyRank": 18,
+    "marketCap": 350000,
+    "marketCapInCrores": 0.035,
+    "sector": "IT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE239A01024",
+    "bseKey": "BSE_EQ|INE239A01024",
+    "symbol": "NESTLEIND",
+    "niftyRank": 20,
+    "marketCap": 300000,
+    "marketCapInCrores": 0.03,
+    "sector": "FMCG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE280A01028",
+    "bseKey": "BSE_EQ|INE280A01028",
+    "symbol": "TITAN",
+    "niftyRank": 21,
+    "marketCap": 280000,
+    "marketCapInCrores": 0.028,
+    "sector": "Consumer Goods"
+  },
+  {
+    "nseKey": "NSE_EQ|INE296A01032",
+    "bseKey": "BSE_EQ|INE296A01032",
+    "symbol": "BAJFINANCE",
+    "niftyRank": 22,
+    "marketCap": 260000,
+    "marketCapInCrores": 0.026,
+    "sector": "NBFC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE860A01027",
+    "bseKey": "BSE_EQ|INE860A01027",
+    "symbol": "HCLTECH",
+    "niftyRank": 24,
+    "marketCap": 240000,
+    "marketCapInCrores": 0.024,
+    "sector": "IT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE213A01029",
+    "bseKey": "BSE_EQ|INE213A01029",
+    "symbol": "ONGC",
+    "niftyRank": 25,
+    "marketCap": 230000,
+    "marketCapInCrores": 0.023,
+    "sector": "Oil & Gas"
+  },
+  {
+    "nseKey": "NSE_EQ|INE522F01014",
+    "bseKey": "BSE_EQ|INE522F01014",
+    "symbol": "COALINDIA",
+    "niftyRank": 26,
+    "marketCap": 220000,
+    "marketCapInCrores": 0.022,
+    "sector": "Mining"
+  },
+  {
+    "nseKey": "NSE_EQ|INE019A01038",
+    "bseKey": "BSE_EQ|INE019A01038",
+    "symbol": "JSWSTEEL",
+    "niftyRank": 27,
+    "marketCap": 210000,
+    "marketCapInCrores": 0.021,
+    "sector": "Steel"
+  },
+  {
+    "nseKey": "NSE_EQ|INE081A01020",
+    "bseKey": "BSE_EQ|INE081A01020",
+    "symbol": "TATASTEEL",
+    "niftyRank": 28,
+    "marketCap": 200000,
+    "marketCapInCrores": 0.02,
+    "sector": "Steel"
+  },
+  {
+    "nseKey": "NSE_EQ|INE423A01024",
+    "bseKey": "BSE_EQ|INE423A01024",
+    "symbol": "ADANIENT",
+    "niftyRank": 29,
+    "marketCap": 190000,
+    "marketCapInCrores": 0.019,
+    "sector": "Diversified"
+  },
+  {
+    "nseKey": "NSE_EQ|INE038A01020",
+    "bseKey": "BSE_EQ|INE038A01020",
+    "symbol": "HINDALCO",
+    "niftyRank": 30,
+    "marketCap": 180000,
+    "marketCapInCrores": 0.018,
+    "sector": "Metals"
+  },
+  {
+    "nseKey": "NSE_EQ|INE089A01031",
+    "bseKey": "BSE_EQ|INE089A01031",
+    "symbol": "DRREDDY",
+    "niftyRank": 31,
+    "marketCap": 170000,
+    "marketCapInCrores": 0.017,
+    "sector": "Pharma"
+  },
+  {
+    "nseKey": "NSE_EQ|INE059A01026",
+    "bseKey": "BSE_EQ|INE059A01026",
+    "symbol": "CIPLA",
+    "niftyRank": 32,
+    "marketCap": 160000,
+    "marketCapInCrores": 0.016,
+    "sector": "Pharma"
+  },
+  {
+    "nseKey": "NSE_EQ|INE216A01030",
+    "bseKey": "BSE_EQ|INE216A01030",
+    "symbol": "BRITANNIA",
+    "niftyRank": 33,
+    "marketCap": 150000,
+    "marketCapInCrores": 0.015,
+    "sector": "FMCG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE066A01021",
+    "bseKey": "BSE_EQ|INE066A01021",
+    "symbol": "EICHERMOT",
+    "niftyRank": 34,
+    "marketCap": 140000,
+    "marketCapInCrores": 0.014,
+    "sector": "Auto"
+  },
+  {
+    "nseKey": "NSE_EQ|INE070A01015",
+    "bseKey": "BSE_EQ|INE070A01015",
+    "symbol": "SHREECEM",
+    "niftyRank": 35,
+    "marketCap": 130000,
+    "marketCapInCrores": 0.013,
+    "sector": "Cement"
+  },
+  {
+    "nseKey": "NSE_EQ|INE361B01024",
+    "bseKey": "BSE_EQ|INE361B01024",
+    "symbol": "DIVISLAB",
+    "niftyRank": 36,
+    "marketCap": 120000,
+    "marketCapInCrores": 0.012,
+    "sector": "Pharma"
+  },
+  {
+    "nseKey": "NSE_EQ|INE918I01026",
+    "bseKey": "BSE_EQ|INE918I01026",
+    "symbol": "BAJAJFINSV",
+    "niftyRank": 37,
+    "marketCap": 110000,
+    "marketCapInCrores": 0.011,
+    "sector": "NBFC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE047A01021",
+    "bseKey": "BSE_EQ|INE047A01021",
+    "symbol": "GRASIM",
+    "niftyRank": 38,
+    "marketCap": 100000,
+    "marketCapInCrores": 0.01,
+    "sector": "Cement"
+  },
+  {
+    "nseKey": "NSE_EQ|INE018A01030",
+    "bseKey": "BSE_EQ|INE018A01030",
+    "symbol": "LT",
+    "niftyRank": 39,
+    "marketCap": 95000,
+    "marketCapInCrores": 0.0095,
+    "sector": "Construction"
+  },
+  {
+    "nseKey": "NSE_EQ|INE123W01016",
+    "bseKey": "BSE_EQ|INE123W01016",
+    "symbol": "SBILIFE",
+    "niftyRank": 40,
+    "marketCap": 90000,
+    "marketCapInCrores": 0.009,
+    "sector": "Insurance"
+  },
+  {
+    "nseKey": "NSE_EQ|INE628A01036",
+    "bseKey": "BSE_EQ|INE628A01036",
+    "symbol": "UPL",
+    "niftyRank": 42,
+    "marketCap": 80000,
+    "marketCapInCrores": 0.008,
+    "sector": "Agro Chemicals"
+  },
+  {
+    "nseKey": "NSE_EQ|INE205A01025",
+    "bseKey": "BSE_EQ|INE205A01025",
+    "symbol": "VEDL",
+    "niftyRank": 43,
+    "marketCap": 75000,
+    "marketCapInCrores": 0.0075,
+    "sector": "Metals"
+  },
+  {
+    "nseKey": "NSE_EQ|INE158A01026",
+    "bseKey": "BSE_EQ|INE158A01026",
+    "symbol": "HEROMOTOCO",
+    "niftyRank": 44,
+    "marketCap": 70000,
+    "marketCapInCrores": 0.007,
+    "sector": "Auto"
+  },
+  {
+    "nseKey": "NSE_EQ|INE029A01011",
+    "bseKey": "BSE_EQ|INE029A01011",
+    "symbol": "BPCL",
+    "niftyRank": 45,
+    "marketCap": 65000,
+    "marketCapInCrores": 0.0065,
+    "sector": "Oil & Gas"
+  },
+  {
+    "nseKey": "NSE_EQ|INE242A01010",
+    "bseKey": "BSE_EQ|INE242A01010",
+    "symbol": "IOC",
+    "niftyRank": 46,
+    "marketCap": 60000,
+    "marketCapInCrores": 0.006,
+    "sector": "Oil & Gas"
+  },
+  {
+    "nseKey": "NSE_EQ|INE192A01025",
+    "bseKey": "BSE_EQ|INE192A01025",
+    "symbol": "TATACONSUM",
+    "niftyRank": 47,
+    "marketCap": 55000,
+    "marketCapInCrores": 0.0055,
+    "sector": "FMCG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE095A01012",
+    "bseKey": "BSE_EQ|INE095A01012",
+    "symbol": "INDUSINDBK",
+    "niftyRank": 48,
+    "marketCap": 50000,
+    "marketCapInCrores": 0.005,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE795G01014",
+    "bseKey": "BSE_EQ|INE795G01014",
+    "symbol": "HDFCLIFE",
+    "niftyRank": 51,
+    "marketCap": 35000,
+    "marketCapInCrores": 0.0035,
+    "sector": "Insurance"
+  },
+  {
+    "nseKey": "NSE_EQ|INE917I01010",
+    "bseKey": "BSE_EQ|INE917I01010",
+    "symbol": "BAJAJ-AUTO",
+    "niftyRank": 52,
+    "marketCap": 30000,
+    "marketCapInCrores": 0.003,
+    "sector": "Auto"
+  },
+  {
+    "nseKey": "NSE_EQ|INE437A01024",
+    "bseKey": "BSE_EQ|INE437A01024",
+    "symbol": "APOLLOHOSP",
+    "niftyRank": 54,
+    "marketCap": 20000,
+    "marketCapInCrores": 0.002,
+    "sector": "Healthcare"
+  },
+  {
+    "nseKey": "NSE_EQ|INE742F01042",
+    "bseKey": "BSE_EQ|INE742F01042",
+    "symbol": "ADANIPORTS",
+    "niftyRank": 55,
+    "marketCap": 15000,
+    "marketCapInCrores": 0.0015,
+    "sector": "Ports"
+  },
+  {
+    "nseKey": "NSE_EQ|INE531E01026",
+    "bseKey": "BSE_EQ|INE531E01026",
+    "symbol": "HINDCOPPER",
+    "niftyRank": 57,
+    "marketCap": 9500,
+    "marketCapInCrores": 0.00095,
+    "sector": "Metals"
+  },
+  {
+    "nseKey": "NSE_EQ|INE139A01034",
+    "bseKey": "BSE_EQ|INE139A01034",
+    "symbol": "NATIONALUM",
+    "niftyRank": 58,
+    "marketCap": 9000,
+    "marketCapInCrores": 0.0009,
+    "sector": "Metals"
+  },
+  {
+    "nseKey": "NSE_EQ|INE259A01022",
+    "bseKey": "BSE_EQ|INE259A01022",
+    "symbol": "COLPAL",
+    "niftyRank": 59,
+    "marketCap": 8500,
+    "marketCapInCrores": 0.00085,
+    "sector": "FMCG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE016A01026",
+    "bseKey": "BSE_EQ|INE016A01026",
+    "symbol": "DABUR",
+    "niftyRank": 60,
+    "marketCap": 8000,
+    "marketCapInCrores": 0.0008,
+    "sector": "FMCG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE196A01026",
+    "bseKey": "BSE_EQ|INE196A01026",
+    "symbol": "MARICO",
+    "niftyRank": 61,
+    "marketCap": 7500,
+    "marketCapInCrores": 0.00075,
+    "sector": "FMCG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE102D01028",
+    "bseKey": "BSE_EQ|INE102D01028",
+    "symbol": "GODREJCP",
+    "niftyRank": 62,
+    "marketCap": 7000,
+    "marketCapInCrores": 0.0007,
+    "sector": "FMCG"
+  },
+  {
+    "nseKey": "NSE_EQ|INE686F01025",
+    "bseKey": "BSE_EQ|INE686F01025",
+    "symbol": "UBL",
+    "niftyRank": 63,
+    "marketCap": 6500,
+    "marketCapInCrores": 0.00065,
+    "sector": "Beverages"
+  },
+  {
+    "nseKey": "NSE_EQ|INE463A01038",
+    "bseKey": "BSE_EQ|INE463A01038",
+    "symbol": "BERGEPAINT",
+    "niftyRank": 64,
+    "marketCap": 6000,
+    "marketCapInCrores": 0.0006,
+    "sector": "Chemicals"
+  },
+  {
+    "nseKey": "NSE_EQ|INE318A01026",
+    "bseKey": "BSE_EQ|INE318A01026",
+    "symbol": "PIDILITIND",
+    "niftyRank": 65,
+    "marketCap": 5500,
+    "marketCapInCrores": 0.00055,
+    "sector": "Chemicals"
+  },
+  {
+    "nseKey": "NSE_EQ|INE140A01024",
+    "bseKey": "BSE_EQ|INE140A01024",
+    "symbol": "PEL",
+    "niftyRank": 66,
+    "marketCap": 5000,
+    "marketCapInCrores": 0.0005,
+    "sector": "Consumer Electronics"
+  },
+  {
+    "nseKey": "NSE_EQ|INE176B01034",
+    "bseKey": "BSE_EQ|INE176B01034",
+    "symbol": "HAVELLS",
+    "niftyRank": 67,
+    "marketCap": 4500,
+    "marketCapInCrores": 0.00045,
+    "sector": "Consumer Electronics"
+  },
+  {
+    "nseKey": "NSE_EQ|INE299U01018",
+    "bseKey": "BSE_EQ|INE299U01018",
+    "symbol": "CROMPTON",
+    "niftyRank": 68,
+    "marketCap": 4000,
+    "marketCapInCrores": 0.0004,
+    "sector": "Consumer Electronics"
+  },
+  {
+    "nseKey": "NSE_EQ|INE226A01021",
+    "bseKey": "BSE_EQ|INE226A01021",
+    "symbol": "VOLTAS",
+    "niftyRank": 69,
+    "marketCap": 3500,
+    "marketCapInCrores": 0.00035,
+    "sector": "Consumer Electronics"
+  },
+  {
+    "nseKey": "NSE_EQ|INE472A01039",
+    "bseKey": "BSE_EQ|INE472A01039",
+    "symbol": "BLUESTARCO",
+    "niftyRank": 70,
+    "marketCap": 3000,
+    "marketCapInCrores": 0.0003,
+    "sector": "Consumer Electronics"
+  },
+  {
+    "nseKey": "NSE_EQ|INE012A01025",
+    "bseKey": "BSE_EQ|INE012A01025",
+    "symbol": "ACC",
+    "niftyRank": 71,
+    "marketCap": 2800,
+    "marketCapInCrores": 0.00028,
+    "sector": "Cement"
+  },
+  {
+    "nseKey": "NSE_EQ|INE079A01024",
+    "bseKey": "BSE_EQ|INE079A01024",
+    "symbol": "AMBUJACEM",
+    "niftyRank": 72,
+    "marketCap": 2600,
+    "marketCapInCrores": 0.00026,
+    "sector": "Cement"
+  },
+  {
+    "nseKey": "NSE_EQ|INE331A01037",
+    "bseKey": "BSE_EQ|INE331A01037",
+    "symbol": "RAMCOCEM",
+    "niftyRank": 73,
+    "marketCap": 2400,
+    "marketCapInCrores": 0.00024,
+    "sector": "Cement"
+  },
+  {
+    "nseKey": "NSE_EQ|INE578A01017",
+    "bseKey": "BSE_EQ|INE578A01017",
+    "symbol": "HEIDELBERG",
+    "niftyRank": 75,
+    "marketCap": 2000,
+    "marketCapInCrores": 0.0002,
+    "sector": "Cement"
+  },
+  {
+    "nseKey": "NSE_EQ|INE876N01018",
+    "bseKey": "BSE_EQ|INE876N01018",
+    "symbol": "ORIENTCEM",
+    "niftyRank": 76,
+    "marketCap": 1800,
+    "marketCapInCrores": 0.00018,
+    "sector": "Cement"
+  },
+  {
+    "nseKey": "NSE_EQ|INE340A01012",
+    "bseKey": "BSE_EQ|INE340A01012",
+    "symbol": "BIRLACORPN",
+    "niftyRank": 77,
+    "marketCap": 1600,
+    "marketCapInCrores": 0.00016,
+    "sector": "Cement"
+  },
+  {
+    "nseKey": "NSE_EQ|INE786A01032",
+    "bseKey": "BSE_EQ|INE786A01032",
+    "symbol": "JKLAKSHMI",
+    "niftyRank": 78,
+    "marketCap": 1400,
+    "marketCapInCrores": 0.00014,
+    "sector": "Cement"
+  },
+  {
+    "nseKey": "NSE_EQ|INE584F01014",
+    "bseKey": "BSE_EQ|INE584F01014",
+    "symbol": "MANGALAM",
+    "niftyRank": 79,
+    "marketCap": 1200,
+    "marketCapInCrores": 0.00012,
+    "sector": "Cement"
+  },
+  {
+    "nseKey": "NSE_EQ|INE171A01029",
+    "bseKey": "BSE_EQ|INE171A01029",
+    "symbol": "FEDERALBNK",
+    "niftyRank": 81,
+    "marketCap": 950,
+    "marketCapInCrores": 0.000095,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE092T01019",
+    "bseKey": "BSE_EQ|INE092T01019",
+    "symbol": "IDFCFIRSTB",
+    "niftyRank": 82,
+    "marketCap": 900,
+    "marketCapInCrores": 0.00009,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE028A01039",
+    "bseKey": "BSE_EQ|INE028A01039",
+    "symbol": "BANKBARODA",
+    "niftyRank": 83,
+    "marketCap": 850,
+    "marketCapInCrores": 0.000085,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE476A01022",
+    "bseKey": "BSE_EQ|INE476A01022",
+    "symbol": "CANBK",
+    "niftyRank": 84,
+    "marketCap": 800,
+    "marketCapInCrores": 0.00008,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE160A01022",
+    "bseKey": "BSE_EQ|INE160A01022",
+    "symbol": "PNB",
+    "niftyRank": 85,
+    "marketCap": 750,
+    "marketCapInCrores": 0.000075,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE692A01016",
+    "bseKey": "BSE_EQ|INE692A01016",
+    "symbol": "UNIONBANK",
+    "niftyRank": 86,
+    "marketCap": 700,
+    "marketCapInCrores": 0.00007,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE483A01010",
+    "bseKey": "BSE_EQ|INE483A01010",
+    "symbol": "CENTRALBK",
+    "niftyRank": 87,
+    "marketCap": 650,
+    "marketCapInCrores": 0.000065,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE691A01018",
+    "bseKey": "BSE_EQ|INE691A01018",
+    "symbol": "UCOBANK",
+    "niftyRank": 88,
+    "marketCap": 600,
+    "marketCapInCrores": 0.00006,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE562A01011",
+    "bseKey": "BSE_EQ|INE562A01011",
+    "symbol": "INDIANB",
+    "niftyRank": 89,
+    "marketCap": 550,
+    "marketCapInCrores": 0.000055,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE084A01016",
+    "bseKey": "BSE_EQ|INE084A01016",
+    "symbol": "BANKINDIA",
+    "niftyRank": 90,
+    "marketCap": 500,
+    "marketCapInCrores": 0.00005,
+    "sector": "Banking"
+  },
+  {
+    "nseKey": "NSE_EQ|INE356A01018",
+    "bseKey": "BSE_EQ|INE356A01018",
+    "symbol": "MPHASIS",
+    "niftyRank": 92,
+    "marketCap": 460,
+    "marketCapInCrores": 0.000046,
+    "sector": "IT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE262H01021",
+    "bseKey": "BSE_EQ|INE262H01021",
+    "symbol": "PERSISTENT",
+    "niftyRank": 94,
+    "marketCap": 420,
+    "marketCapInCrores": 0.000042,
+    "sector": "IT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE591G01025",
+    "bseKey": "BSE_EQ|INE591G01025",
+    "symbol": "COFORGE",
+    "niftyRank": 95,
+    "marketCap": 400,
+    "marketCapInCrores": 0.00004,
+    "sector": "IT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE520A01027",
+    "bseKey": "BSE_EQ|INE520A01027",
+    "symbol": "ZENSARTECH",
+    "niftyRank": 99,
+    "marketCap": 320,
+    "marketCapInCrores": 0.000032,
+    "sector": "IT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE269A01021",
+    "bseKey": "BSE_EQ|INE269A01021",
+    "symbol": "SONATSOFTW",
+    "niftyRank": 100,
+    "marketCap": 300,
+    "marketCapInCrores": 0.00003,
+    "sector": "IT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE376G01013",
+    "bseKey": "BSE_EQ|INE376G01013",
+    "symbol": "BIOCON",
+    "niftyRank": 101,
+    "marketCap": 280,
+    "marketCapInCrores": 0.000028,
+    "sector": "Pharma"
+  },
+  {
+    "nseKey": "NSE_EQ|INE438A01022",
+    "bseKey": "BSE_EQ|INE438A01022",
+    "symbol": "APOLLOTYRE",
+    "niftyRank": 102,
+    "marketCap": 260,
+    "marketCapInCrores": 0.000026,
+    "sector": "Auto Ancillaries"
+  },
+  {
+    "nseKey": "NSE_EQ|INE883A01011",
+    "bseKey": "BSE_EQ|INE883A01011",
+    "symbol": "MRF",
+    "niftyRank": 103,
+    "marketCap": 240,
+    "marketCapInCrores": 0.000024,
+    "sector": "Auto Ancillaries"
+  },
+  {
+    "nseKey": "NSE_EQ|INE573A01042",
+    "bseKey": "BSE_EQ|INE573A01042",
+    "symbol": "JKTYRE",
+    "niftyRank": 105,
+    "marketCap": 200,
+    "marketCapInCrores": 0.00002,
+    "sector": "Auto Ancillaries"
+  },
+  {
+    "nseKey": "NSE_EQ|INE421C01016",
+    "bseKey": "BSE_EQ|INE421C01016",
+    "symbol": "TVSSRICHAK",
+    "niftyRank": 106,
+    "marketCap": 180,
+    "marketCapInCrores": 0.000018,
+    "sector": "Auto Ancillaries"
+  },
+  {
+    "nseKey": "NSE_EQ|INE193E01025",
+    "bseKey": "BSE_EQ|INE193E01025",
+    "symbol": "BAJAJELEC",
+    "niftyRank": 107,
+    "marketCap": 160,
+    "marketCapInCrores": 0.000016,
+    "sector": "Auto Ancillaries"
+  },
+  {
+    "nseKey": "NSE_EQ|INE465A01025",
+    "bseKey": "BSE_EQ|INE465A01025",
+    "symbol": "BHARATFORG",
+    "niftyRank": 109,
+    "marketCap": 120,
+    "marketCapInCrores": 0.000012,
+    "sector": "Auto Ancillaries"
+  },
+  {
+    "nseKey": "NSE_EQ|INE245A01021",
+    "bseKey": "BSE_EQ|INE245A01021",
+    "symbol": "TATAPOWER",
+    "niftyRank": 111,
+    "marketCap": 95,
+    "marketCapInCrores": 0.0000095,
+    "sector": "Power"
+  },
+  {
+    "nseKey": "NSE_EQ|INE733E01010",
+    "bseKey": "BSE_EQ|INE733E01010",
+    "symbol": "NTPC",
+    "niftyRank": 112,
+    "marketCap": 90,
+    "marketCapInCrores": 0.000009,
+    "sector": "Power"
+  },
+  {
+    "nseKey": "NSE_EQ|INE752E01010",
+    "bseKey": "BSE_EQ|INE752E01010",
+    "symbol": "POWERGRID",
+    "niftyRank": 113,
+    "marketCap": 85,
+    "marketCapInCrores": 0.0000085,
+    "sector": "Power"
+  },
+  {
+    "nseKey": "NSE_EQ|INE814H01011",
+    "bseKey": "BSE_EQ|INE814H01011",
+    "symbol": "ADANIPOWER",
+    "niftyRank": 114,
+    "marketCap": 80,
+    "marketCapInCrores": 0.000008,
+    "sector": "Power"
+  },
+  {
+    "nseKey": "NSE_EQ|INE151A01013",
+    "bseKey": "BSE_EQ|INE151A01013",
+    "symbol": "TATACOMM",
+    "niftyRank": 115,
+    "marketCap": 75,
+    "marketCapInCrores": 0.0000075,
+    "sector": "Telecom"
+  },
+  {
+    "nseKey": "NSE_EQ|INE669E01016",
+    "bseKey": "BSE_EQ|INE669E01016",
+    "symbol": "IDEA",
+    "niftyRank": 116,
+    "marketCap": 70,
+    "marketCapInCrores": 0.000007,
+    "sector": "Telecom"
+  },
+  {
+    "nseKey": "NSE_EQ|INE153A01019",
+    "bseKey": "BSE_EQ|INE153A01019",
+    "symbol": "MTNL",
+    "niftyRank": 118,
+    "marketCap": 60,
+    "marketCapInCrores": 0.000006,
+    "sector": "Telecom"
+  },
+  {
+    "nseKey": "NSE_EQ|INE0DD101019",
+    "bseKey": "BSE_EQ|INE0DD101019",
+    "symbol": "RAILTEL",
+    "niftyRank": 120,
+    "marketCap": 50,
+    "marketCapInCrores": 0.000005,
+    "sector": "Telecom"
+  }
+]
