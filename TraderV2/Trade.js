@@ -6,7 +6,7 @@ var UpstoxClient = require("upstox-js-sdk");
 // === CONFIGURATION ===
 const API_VERSION = "2.0";
 const ACCESS_TOKEN = "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODYwZDI2OTk3MDljNDM3M2MyMTVmMDIiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTE3NTc4NSwiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUxMjM0NDAwfQ.Sjr4KaLkvxwc1rmohmKFW1gLT70A3I9Mq2QYWfHhIkQ";
-const ARB_THRESHOLD = 0.001; // 0.1% threshold for arbitrage
+const ARB_THRESHOLD = 0.01; // 0.1% threshold for arbitrage
 const MIN_LIQUIDITY = 1000; // Further reduced minimum liquidity (shares) - 1,000 shares
 const MAX_SPREAD_PCT = 1.0; // Maximum spread percentage - 1%
 

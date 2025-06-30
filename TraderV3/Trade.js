@@ -1,40 +1,203 @@
 // Import required modules
 const fs = require("fs");
 const path = require("path");
+const WebSocket = require("ws");
 var UpstoxClient = require("upstox-js-sdk");
 
 // === CONFIGURATION ===
 const API_VERSION = "2.0";
 const ACCESS_TOKEN = "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODYwZDI2OTk3MDljNDM3M2MyMTVmMDIiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTE3NTc4NSwiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUxMjM0NDAwfQ.Sjr4KaLkvxwc1rmohmKFW1gLT70A3I9Mq2QYWfHhIkQ";
-const ARB_THRESHOLD = 0.001; // 0.1% threshold for arbitrage
-const MIN_LIQUIDITY = 1000; // Further reduced minimum liquidity (shares) - 1,000 shares
+const ARB_THRESHOLD = 0.01; // 0.1% threshold for arbitrage
+const MIN_LIQUIDITY = 1000; // Minimum liquidity (shares) - 1,000 shares
 const MAX_SPREAD_PCT = 1.0; // Maximum spread percentage - 1%
+const BATCH_SIZE = 100; // Batch size for API calls
+const MAX_CONCURRENT_ORDERS = 5; // Maximum concurrent arbitrage orders
+const ORDER_TIMEOUT = 30000; // 30 seconds timeout for orders
+const SCAN_INTERVAL = 5000; // 5 seconds between scans
 
 // === Upstox SDK Setup ===
 let defaultClient = UpstoxClient.ApiClient.instance;
 let OAUTH2 = defaultClient.authentications["OAUTH2"];
 OAUTH2.accessToken = ACCESS_TOKEN;
 
-// === Helper: Fetch LTP for instruments ===
+// === Global State ===
+let portfolioStreamer = null;
+let marketDataStreamer = null;
+let activeOrders = new Map(); // orderId -> {buyOrder, sellOrder, opportunity, startTime}
+let orderStatus = new Map(); // orderId -> {buy_status, sell_status, both_filled}
+let isScanning = false;
+let lastScanTime = 0;
+
+// === WebSocket Setup ===
+async function setupWebSockets() {
+  try {
+    // Setup Portfolio Streamer for order updates
+    portfolioStreamer = new UpstoxClient.PortfolioDataStreamer(true, false, false, false);
+    
+    portfolioStreamer.on("open", () => {
+      console.log("✅ Portfolio WebSocket connected");
+    });
+    
+    portfolioStreamer.on("message", (data) => {
+      handleOrderUpdate(data);
+    });
+    
+    portfolioStreamer.on("error", (error) => {
+      console.error("❌ Portfolio WebSocket error:", error);
+    });
+    
+    portfolioStreamer.on("close", () => {
+      console.log("⚠️ Portfolio WebSocket disconnected, reconnecting...");
+      setTimeout(setupWebSockets, 5000);
+    });
+    
+    await portfolioStreamer.connect();
+    
+    // Setup Market Data Streamer for real-time prices
+    marketDataStreamer = new UpstoxClient.MarketDataStreamer();
+    
+    marketDataStreamer.on("open", () => {
+      console.log("✅ Market Data WebSocket connected");
+    });
+    
+    marketDataStreamer.on("message", (data) => {
+      handleMarketDataUpdate(data);
+    });
+    
+    marketDataStreamer.on("error", (error) => {
+      console.error("❌ Market Data WebSocket error:", error);
+    });
+    
+    marketDataStreamer.on("close", () => {
+      console.log("⚠️ Market Data WebSocket disconnected, reconnecting...");
+      setTimeout(setupWebSockets, 5000);
+    });
+    
+    await marketDataStreamer.connect();
+    
+  } catch (error) {
+    console.error("❌ Error setting up WebSockets:", error);
+    setTimeout(setupWebSockets, 10000);
+  }
+}
+
+// === Order Management ===
+function handleOrderUpdate(data) {
+  try {
+    const update = JSON.parse(data.toString());
+    
+    if (update.type === "order") {
+      const orderId = update.data.order_id;
+      const status = update.data.status;
+      
+      if (activeOrders.has(orderId)) {
+        const orderInfo = activeOrders.get(orderId);
+        const orderStatusInfo = orderStatus.get(orderId) || { buy_status: { filled: false }, sell_status: { filled: false }, both_filled: false };
+        
+        // Update order status based on transaction type
+        if (update.data.transaction_type === "BUY") {
+          orderStatusInfo.buy_status = { filled: status === "COMPLETE" };
+        } else if (update.data.transaction_type === "SELL") {
+          orderStatusInfo.sell_status = { filled: status === "COMPLETE" };
+        }
+        
+        // Check if both orders are filled
+        orderStatusInfo.both_filled = orderStatusInfo.buy_status.filled && orderStatusInfo.sell_status.filled;
+        
+        orderStatus.set(orderId, orderStatusInfo);
+        
+        console.log(`📊 Order Update - ID: ${orderId}, Status: ${status}, Buy: ${orderStatusInfo.buy_status.filled}, Sell: ${orderStatusInfo.sell_status.filled}`);
+        
+        // Handle order completion logic
+        handleOrderCompletion(orderId, orderStatusInfo);
+      }
+    }
+  } catch (error) {
+    console.error("❌ Error parsing order update:", error);
+  }
+}
+
+function handleOrderCompletion(orderId, orderStatusInfo) {
+  const orderInfo = activeOrders.get(orderId);
+  if (!orderInfo) return;
+  
+  const { buy_status, sell_status, both_filled } = orderStatusInfo;
+  
+  if (buy_status.filled && !sell_status.filled) {
+    console.log(`⚠️ Buy order filled but sell order pending for ${orderId}, cancelling sell order`);
+    cancelOrder(orderInfo.sellOrder.order_id);
+  } else if (sell_status.filled && !buy_status.filled) {
+    console.log(`⚠️ Sell order filled but buy order pending for ${orderId}, cancelling buy order`);
+    cancelOrder(orderInfo.buyOrder.order_id);
+  } else if (both_filled) {
+    console.log(`✅ Both orders completed successfully for ${orderId}`);
+    const profit = calculateProfit(orderInfo.opportunity, orderInfo.buyOrder, orderInfo.sellOrder);
+    console.log(`💰 Arbitrage Profit: ₹${profit.toFixed(2)}`);
+    
+    // Clean up completed order
+    activeOrders.delete(orderId);
+    orderStatus.delete(orderId);
+  }
+}
+
+function calculateProfit(opportunity, buyOrder, sellOrder) {
+  // Calculate actual profit based on executed prices
+  const buyPrice = buyOrder.average_price || buyOrder.price;
+  const sellPrice = sellOrder.average_price || sellOrder.price;
+  const quantity = Math.min(buyOrder.quantity, sellOrder.quantity);
+  
+  return (sellPrice - buyPrice) * quantity;
+}
+
+// === Market Data Handling ===
+function handleMarketDataUpdate(data) {
+  // Handle real-time market data updates
+  // This can be used for dynamic arbitrage detection
+}
+
+// === High-Performance LTP Fetching ===
+async function fetchLTPParallel(instrumentKeys) {
+  const batches = [];
+  for (let i = 0; i < instrumentKeys.length; i += BATCH_SIZE) {
+    batches.push(instrumentKeys.slice(i, i + BATCH_SIZE));
+  }
+  
+  const results = {};
+  
+  // Process batches in parallel with rate limiting
+  const batchPromises = batches.map(async (batch, index) => {
+    // Add small delay between batches to avoid rate limiting
+    if (index > 0) {
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    
+    try {
+      const batchData = await fetchLTP(batch);
+      Object.assign(results, batchData);
+    } catch (error) {
+      console.error(`❌ Error in batch ${index + 1}:`, error.message);
+    }
+  });
+  
+  await Promise.all(batchPromises);
+  return results;
+}
+
 async function fetchLTP(instrumentKeys) {
   return new Promise((resolve, reject) => {
     let apiInstance = new UpstoxClient.MarketQuoteApi();
     const symbols = instrumentKeys.join(',');
-    
-    console.log(`🔍 Fetching LTP for ${instrumentKeys.length} instruments...`);
     
     apiInstance.ltp(
       symbols,
       API_VERSION,
       (error, data, response) => {
         if (error) {
-          console.error("❌ LTP API Error:", error);
           return reject(error);
         }
         try {
           resolve(data.data);
         } catch (e) {
-          console.error("❌ LTP Parse Error:", e);
           reject(e);
         }
       }
@@ -42,26 +205,49 @@ async function fetchLTP(instrumentKeys) {
   });
 }
 
-// === Helper: Fetch full market quote (includes depth) ===
+// === High-Performance Full Quote Fetching ===
+async function fetchFullQuoteParallel(instrumentKeys) {
+  const batches = [];
+  for (let i = 0; i < instrumentKeys.length; i += BATCH_SIZE) {
+    batches.push(instrumentKeys.slice(i, i + BATCH_SIZE));
+  }
+  
+  const results = {};
+  
+  // Process batches in parallel with rate limiting
+  const batchPromises = batches.map(async (batch, index) => {
+    // Add delay between batches for full quote API
+    if (index > 0) {
+      await new Promise(resolve => setTimeout(resolve, 200));
+    }
+    
+    try {
+      const batchData = await fetchFullMarketQuote(batch);
+      Object.assign(results, batchData);
+    } catch (error) {
+      console.error(`❌ Error in full quote batch ${index + 1}:`, error.message);
+    }
+  });
+  
+  await Promise.all(batchPromises);
+  return results;
+}
+
 async function fetchFullMarketQuote(instrumentKeys) {
   return new Promise((resolve, reject) => {
     let apiInstance = new UpstoxClient.MarketQuoteApi();
     const symbols = instrumentKeys.join(',');
-    
-    console.log(`🔍 Fetching Full Market Quote for ${instrumentKeys.length} instruments...`);
     
     apiInstance.getFullMarketQuote(
       symbols,
       API_VERSION,
       (error, data, response) => {
         if (error) {
-          console.error("❌ Full Quote API Error:", error);
           return reject(error);
         }
         try {
           resolve(data.data);
         } catch (e) {
-          console.error("❌ Full Quote Parse Error:", e);
           reject(e);
         }
       }
@@ -69,61 +255,15 @@ async function fetchFullMarketQuote(instrumentKeys) {
   });
 }
 
-// === Helper: Process instruments in batches ===
-async function processBatch(instruments, batchSize = 100) {
-  const results = {};
-  
-  for (let i = 0; i < instruments.length; i += batchSize) {
-    const batch = instruments.slice(i, i + batchSize);
-    console.log(`📦 Processing batch ${Math.floor(i/batchSize) + 1}/${Math.ceil(instruments.length/batchSize)} (${batch.length} instruments)`);
-    
-    try {
-      const batchData = await fetchLTP(batch);
-      Object.assign(results, batchData);
-    } catch (error) {
-      console.error(`❌ Error in batch ${Math.floor(i/batchSize) + 1}:`, error.message);
-    }
-  }
-  
-  return results;
-}
-
-// === Helper: Process full market quotes in batches ===
-async function processFullQuoteBatch(instruments, batchSize = 100) {
-  const results = {};
-  
-  for (let i = 0; i < instruments.length; i += batchSize) {
-    const batch = instruments.slice(i, i + batchSize);
-    console.log(`📦 Processing full quote batch ${Math.floor(i/batchSize) + 1}/${Math.ceil(instruments.length/batchSize)} (${batch.length} instruments)`);
-    
-    try {
-      const batchData = await fetchFullMarketQuote(batch);
-      Object.assign(results, batchData);
-      
-      // Small delay for full market quote API
-      if (i + batchSize < instruments.length) {
-        await new Promise(resolve => setTimeout(resolve, 500));
-      }
-    } catch (error) {
-      console.error(`❌ Error in full quote batch ${Math.floor(i/batchSize) + 1}:`, error.message);
-    }
-  }
-  
-  return results;
-}
-
-// === Helper: Get LTP value from data ===
+// === Helper Functions (same as before) ===
 function getLTPValue(data, instrumentKey, symbol) {
-  if (!data) {
-    return null;
-  }
+  if (!data) return null;
   
-  // Try different key formats
   const possibleKeys = [
-    instrumentKey, // Original key
-    `${instrumentKey.split('|')[0]}:${symbol}`, // Format: "NSE_EQ:SANWARIA"
-    symbol, // Just symbol
-    instrumentKey.replace('|', ':') // Replace | with :
+    instrumentKey,
+    `${instrumentKey.split('|')[0]}:${symbol}`,
+    symbol,
+    instrumentKey.replace('|', ':')
   ];
   
   for (const key of possibleKeys) {
@@ -135,18 +275,14 @@ function getLTPValue(data, instrumentKey, symbol) {
   return null;
 }
 
-// === Helper: Get market depth from data ===
 function getMarketDepth(data, instrumentKey, symbol) {
-  if (!data) {
-    return null;
-  }
+  if (!data) return null;
   
-  // Try different key formats
   const possibleKeys = [
-    instrumentKey, // Original key
-    `${instrumentKey.split('|')[0]}:${symbol}`, // Format: "NSE_EQ:SANWARIA"
-    symbol, // Just symbol
-    instrumentKey.replace('|', ':') // Replace | with :
+    instrumentKey,
+    `${instrumentKey.split('|')[0]}:${symbol}`,
+    symbol,
+    instrumentKey.replace('|', ':')
   ];
   
   for (const key of possibleKeys) {
@@ -158,52 +294,27 @@ function getMarketDepth(data, instrumentKey, symbol) {
   return null;
 }
 
-// === Helper: Format market depth ===
-function formatMarketDepth(depth, maxLevels = 5) {
-  if (!depth || !depth.buy || !depth.sell) {
-    return null;
-  }
-  
-  const buyOrders = depth.buy.slice(0, maxLevels);
-  const sellOrders = depth.sell.slice(0, maxLevels);
-  
-  return {
-    buy: buyOrders.map(order => ({
-      price: order.price,
-      quantity: order.quantity,
-      orders: order.orders
-    })),
-    sell: sellOrders.map(order => ({
-      price: order.price,
-      quantity: order.quantity,
-      orders: order.orders
-    }))
-  };
-}
-
-// === Helper: Calculate depth-based metrics ===
 function calculateDepthMetrics(depth) {
   if (!depth) return null;
   
   const buyOrders = depth.buy || [];
   const sellOrders = depth.sell || [];
   
-  // Calculate total quantities
   const totalBuyQty = buyOrders.reduce((sum, order) => sum + order.quantity, 0);
   const totalSellQty = sellOrders.reduce((sum, order) => sum + order.quantity, 0);
   
-  // Calculate weighted average prices
   const buyValue = buyOrders.reduce((sum, order) => sum + (order.price * order.quantity), 0);
   const sellValue = sellOrders.reduce((sum, order) => sum + (order.price * order.quantity), 0);
   
   const avgBuyPrice = totalBuyQty > 0 ? buyValue / totalBuyQty : 0;
   const avgSellPrice = totalSellQty > 0 ? sellValue / totalSellQty : 0;
   
-  // Calculate spread
-  const spread = avgSellPrice - avgBuyPrice;
-  const spreadPct = avgBuyPrice > 0 ? (spread / avgBuyPrice) * 100 : 0;
+  // Calculate spread correctly: Best (lowest) Sell Price - Best (highest) Buy Price
+  const bestSellPrice = sellOrders.length > 0 ? Math.min(...sellOrders.map(order => order.price)) : 0;
+  const bestBuyPrice = buyOrders.length > 0 ? Math.max(...buyOrders.map(order => order.price)) : 0;
+  const spread = bestSellPrice > 0 && bestBuyPrice > 0 ? bestSellPrice - bestBuyPrice : 0;
+  const spreadPct = bestBuyPrice > 0 ? (spread / bestBuyPrice) * 100 : 0;
   
-  // Calculate liquidity score (higher is more liquid)
   const liquidity = Math.min(totalBuyQty, totalSellQty);
   
   return {
@@ -211,6 +322,8 @@ function calculateDepthMetrics(depth) {
     totalSellQty,
     avgBuyPrice,
     avgSellPrice,
+    bestBuyPrice,
+    bestSellPrice,
     spread,
     spreadPct,
     liquidity,
@@ -219,47 +332,31 @@ function calculateDepthMetrics(depth) {
   };
 }
 
-// === Helper: Check if opportunity meets quality criteria ===
 function meetsQualityCriteria(nseDepthMetrics, bseDepthMetrics, pct) {
-  // Check if we have depth data
-  if (!nseDepthMetrics || !bseDepthMetrics) {
-    return false;
-  }
+  if (!nseDepthMetrics || !bseDepthMetrics) return false;
   
-  // Check minimum liquidity for both exchanges
   const nseLiquidity = nseDepthMetrics.liquidity || 0;
   const bseLiquidity = bseDepthMetrics.liquidity || 0;
   
-  if (nseLiquidity < MIN_LIQUIDITY || bseLiquidity < MIN_LIQUIDITY) {
-    return false;
-  }
+  if (nseLiquidity < MIN_LIQUIDITY || bseLiquidity < MIN_LIQUIDITY) return false;
   
-  // Check maximum spread for both exchanges
   const nseSpreadPct = nseDepthMetrics.spreadPct || 0;
   const bseSpreadPct = bseDepthMetrics.spreadPct || 0;
   
-  if (nseSpreadPct > MAX_SPREAD_PCT || bseSpreadPct > MAX_SPREAD_PCT) {
-    return false;
-  }
+  if (nseSpreadPct > MAX_SPREAD_PCT || bseSpreadPct > MAX_SPREAD_PCT) return false;
   
   return true;
 }
 
-// === Helper: Calculate opportunity quality score ===
 function calculateQualityScore(nseDepthMetrics, bseDepthMetrics, pct) {
-  if (!nseDepthMetrics || !bseDepthMetrics) {
-    return 0;
-  }
+  if (!nseDepthMetrics || !bseDepthMetrics) return 0;
   
-  // Base score from arbitrage percentage
   let score = pct * 100;
   
-  // Bonus for higher liquidity (up to 20 points)
   const avgLiquidity = (nseDepthMetrics.liquidity + bseDepthMetrics.liquidity) / 2;
   const liquidityBonus = Math.min(20, (avgLiquidity / 100000) * 20);
   score += liquidityBonus;
   
-  // Bonus for lower spreads (up to 10 points)
   const avgSpreadPct = (nseDepthMetrics.spreadPct + bseDepthMetrics.spreadPct) / 2;
   const spreadBonus = Math.max(0, 10 - (avgSpreadPct * 2));
   score += spreadBonus;
@@ -267,15 +364,169 @@ function calculateQualityScore(nseDepthMetrics, bseDepthMetrics, pct) {
   return score;
 }
 
-// === Main Arbitrage Scanner with Depth ===
-async function scanArbitrageWithDepth() {
-  console.log("🚀 Starting Arbitrage Scanner with Quality Filters...\n");
-  
-  // Check if access token is set
-  if (ACCESS_TOKEN === "YOUR_ACCESS_TOKEN") {
-    console.error("❌ ERROR: Please set your access token!");
+// === Order Placement ===
+async function placeOrder(orderRequest) {
+  return new Promise((resolve, reject) => {
+    let apiInstance = new UpstoxClient.OrderApi();
+    
+    apiInstance.placeOrder(orderRequest, API_VERSION, (error, data, response) => {
+      if (error) {
+        reject(error);
+      } else {
+        resolve(data);
+      }
+    });
+  });
+}
+
+async function cancelOrder(orderId) {
+  return new Promise((resolve, reject) => {
+    let apiInstance = new UpstoxClient.OrderApi();
+    
+    apiInstance.cancelOrder(orderId, API_VERSION, (error, data, response) => {
+      if (error) {
+        reject(error);
+      } else {
+        resolve(data);
+      }
+    });
+  });
+}
+
+// === Arbitrage Execution ===
+async function executeArbitrage(opportunity) {
+  if (activeOrders.size >= MAX_CONCURRENT_ORDERS) {
+    console.log(`⚠️ Maximum concurrent orders reached (${MAX_CONCURRENT_ORDERS}), skipping opportunity`);
     return;
   }
+  
+  try {
+    const { symbol, nseKey, bseKey, direction, nseDepthMetrics, bseDepthMetrics } = opportunity;
+    
+    // Determine buy and sell sides
+    let buyExchange, sellExchange, buyInstrument, sellInstrument, buyPrice, sellPrice;
+    
+    if (direction === "Buy BSE, Sell NSE") {
+      buyExchange = "BSE";
+      sellExchange = "NSE";
+      buyInstrument = bseKey;
+      sellInstrument = nseKey;
+      buyPrice = bseDepthMetrics.bestSellPrice; // Best ask price
+      sellPrice = nseDepthMetrics.bestBuyPrice; // Best bid price
+    } else {
+      buyExchange = "NSE";
+      sellExchange = "BSE";
+      buyInstrument = nseKey;
+      sellInstrument = bseKey;
+      buyPrice = nseDepthMetrics.bestSellPrice; // Best ask price
+      sellPrice = bseDepthMetrics.bestBuyPrice; // Best bid price
+    }
+    
+    // Calculate quantity based on liquidity
+    const maxQuantity = Math.min(
+      nseDepthMetrics.liquidity,
+      bseDepthMetrics.liquidity,
+      1000 // Maximum quantity per order
+    );
+    
+    if (maxQuantity < 100) {
+      console.log(`⚠️ Insufficient liquidity for ${symbol}, skipping`);
+      return;
+    }
+    
+    // Place buy order
+    const buyOrderRequest = new UpstoxClient.PlaceOrderRequest(
+      maxQuantity,
+      UpstoxClient.PlaceOrderRequest.ProductEnum.D,
+      UpstoxClient.PlaceOrderRequest.ValidityEnum.DAY,
+      buyPrice,
+      buyInstrument,
+      UpstoxClient.PlaceOrderRequest.OrderTypeEnum.LIMIT,
+      UpstoxClient.PlaceOrderRequest.TransactionTypeEnum.BUY,
+      0,
+      0.0,
+      false
+    );
+    
+    // Place sell order
+    const sellOrderRequest = new UpstoxClient.PlaceOrderRequest(
+      maxQuantity,
+      UpstoxClient.PlaceOrderRequest.ProductEnum.D,
+      UpstoxClient.PlaceOrderRequest.ValidityEnum.DAY,
+      sellPrice,
+      sellInstrument,
+      UpstoxClient.PlaceOrderRequest.OrderTypeEnum.LIMIT,
+      UpstoxClient.PlaceOrderRequest.TransactionTypeEnum.SELL,
+      0,
+      0.0,
+      false
+    );
+    
+    console.log(`🚀 Executing arbitrage for ${symbol}: ${direction}`);
+    console.log(`   Buy: ${buyExchange} @ ₹${buyPrice.toFixed(2)} x ${maxQuantity}`);
+    console.log(`   Sell: ${sellExchange} @ ₹${sellPrice.toFixed(2)} x ${maxQuantity}`);
+    
+    // Place both orders simultaneously
+    const [buyOrder, sellOrder] = await Promise.all([
+      placeOrder(buyOrderRequest),
+      placeOrder(sellOrderRequest)
+    ]);
+    
+    // Generate unique order ID for this arbitrage pair
+    const arbitrageId = `arb_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    
+    // Track the orders
+    activeOrders.set(arbitrageId, {
+      buyOrder,
+      sellOrder,
+      opportunity,
+      startTime: Date.now()
+    });
+    
+    orderStatus.set(arbitrageId, {
+      buy_status: { filled: false },
+      sell_status: { filled: false },
+      both_filled: false
+    });
+    
+    console.log(`✅ Orders placed successfully for ${symbol}`);
+    console.log(`   Buy Order ID: ${buyOrder.order_id}`);
+    console.log(`   Sell Order ID: ${sellOrder.order_id}`);
+    console.log(`   Arbitrage ID: ${arbitrageId}`);
+    
+    // Set timeout to cancel orders if they don't fill
+    setTimeout(() => {
+      if (activeOrders.has(arbitrageId)) {
+        console.log(`⏰ Order timeout for ${arbitrageId}, cancelling orders`);
+        cancelOrder(buyOrder.order_id);
+        cancelOrder(sellOrder.order_id);
+        activeOrders.delete(arbitrageId);
+        orderStatus.delete(arbitrageId);
+      }
+    }, ORDER_TIMEOUT);
+    
+  } catch (error) {
+    console.error(`❌ Error executing arbitrage for ${opportunity.symbol}:`, error);
+  }
+}
+
+// === High-Performance Arbitrage Scanner ===
+async function scanArbitrageWithDepth() {
+  if (isScanning) {
+    console.log("⚠️ Scan already in progress, skipping...");
+    return;
+  }
+  
+  const now = Date.now();
+  if (now - lastScanTime < SCAN_INTERVAL) {
+    console.log("⚠️ Scan interval not met, skipping...");
+    return;
+  }
+  
+  isScanning = true;
+  lastScanTime = now;
+  
+  console.log("🚀 Starting High-Performance Arbitrage Scanner...\n");
   
   try {
     // Read filtered instruments file
@@ -299,11 +550,12 @@ async function scanArbitrageWithDepth() {
     console.log(`💧 Minimum liquidity: ${MIN_LIQUIDITY.toLocaleString()} shares`);
     console.log(`📈 Maximum spread: ${MAX_SPREAD_PCT.toFixed(1)}%\n`);
     
-    // Fetch LTP data for all instruments
-    const ltpData = await processBatch(allInstruments);
+    // Fetch LTP data for all instruments in parallel
+    console.log("🔍 Fetching LTP data in parallel...");
+    const ltpData = await fetchLTPParallel(allInstruments);
     console.log(`✅ Fetched LTP data for ${Object.keys(ltpData).length} instruments\n`);
     
-    // Fetch full market quote data for instruments with arbitrage potential
+    // Find instruments with arbitrage potential
     const potentialInstruments = [];
     filteredData.forEach((item) => {
       const nseLTP = getLTPValue(ltpData, item.nseKey, item.symbol);
@@ -321,8 +573,8 @@ async function scanArbitrageWithDepth() {
 
     console.log(`🔍 Found ${potentialInstruments.length} instruments with arbitrage potential, fetching depth data...\n`);
     
-    // Fetch full market quotes for potential arbitrage instruments
-    const fullQuoteData = await processFullQuoteBatch(potentialInstruments);
+    // Fetch full market quotes for potential arbitrage instruments in parallel
+    const fullQuoteData = await fetchFullQuoteParallel(potentialInstruments);
     console.log(`✅ Fetched depth data for ${Object.keys(fullQuoteData).length} instruments\n`);
     
     // Analyze arbitrage opportunities with quality filters
@@ -410,77 +662,21 @@ async function scanArbitrageWithDepth() {
     // Sort opportunities by quality score (highest first)
     opportunities.sort((a, b) => b.qualityScore - a.qualityScore);
     
-    // Display results
-    console.log("=".repeat(100));
-    console.log("🚀 HIGH-QUALITY ARBITRAGE OPPORTUNITIES");
-    console.log("=".repeat(100));
+    // Execute top opportunities
+    const topOpportunities = opportunities.slice(0, 3); // Execute top 3 opportunities
     
-    if (opportunities.length === 0) {
-      console.log(`❌ No high-quality arbitrage opportunities found.`);
-      console.log(`   Try relaxing the filters:`);
-      console.log(`   - Lower minimum liquidity (currently ${MIN_LIQUIDITY.toLocaleString()} shares)`);
-      console.log(`   - Increase maximum spread (currently ${MAX_SPREAD_PCT.toFixed(1)}%)`);
-      console.log(`   - Lower arbitrage threshold (currently ${(ARB_THRESHOLD * 100).toFixed(3)}%)`);
-    } else {
-      console.log(`✅ Found ${opportunities.length} high-quality arbitrage opportunities:\n`);
-      
-      opportunities.forEach((opp, index) => {
-        console.log(`${index + 1}. ${opp.symbol} (Quality Score: ${opp.qualityScore.toFixed(1)})`);
-        console.log("─".repeat(60));
-        
-        // Basic arbitrage info
-        console.log(`💰 ARBITRAGE OPPORTUNITY:`);
-        console.log(`   📊 NSE: ₹${opp.nseLTP.toFixed(2)} | BSE: ₹${opp.bseLTP.toFixed(2)}`);
-        console.log(`   💰 Difference: ₹${opp.diff.toFixed(2)} (${(opp.pct * 100).toFixed(3)}%)`);
-        console.log(`   🎯 Action: ${opp.direction}`);
-        console.log(`   📈 Potential Profit: ₹${opp.profit.toFixed(2)} per share`);
-        
-        // NSE Essential Metrics
-        if (opp.nseDepthMetrics) {
-          console.log(`\n📋 NSE ESSENTIAL METRICS:`);
-          console.log(`   📊 Total Buy Qty: ${opp.nseDepthMetrics.totalBuyQty?.toLocaleString() || 'N/A'}`);
-          console.log(`   📊 Total Sell Qty: ${opp.nseDepthMetrics.totalSellQty?.toLocaleString() || 'N/A'}`);
-          console.log(`   💰 Avg Buy Price: ₹${opp.nseDepthMetrics.avgBuyPrice?.toFixed(2) || 'N/A'}`);
-          console.log(`   💰 Avg Sell Price: ₹${opp.nseDepthMetrics.avgSellPrice?.toFixed(2) || 'N/A'}`);
-          console.log(`   📈 Spread: ₹${opp.nseDepthMetrics.spread?.toFixed(2) || 'N/A'} (${opp.nseDepthMetrics.spreadPct?.toFixed(2) || 'N/A'}%)`);
-          console.log(`   💧 Liquidity: ${opp.nseDepthMetrics.liquidity?.toLocaleString() || 'N/A'} shares`);
-        }
-        
-        // BSE Essential Metrics
-        if (opp.bseDepthMetrics) {
-          console.log(`\n📋 BSE ESSENTIAL METRICS:`);
-          console.log(`   📊 Total Buy Qty: ${opp.bseDepthMetrics.totalBuyQty?.toLocaleString() || 'N/A'}`);
-          console.log(`   📊 Total Sell Qty: ${opp.bseDepthMetrics.totalSellQty?.toLocaleString() || 'N/A'}`);
-          console.log(`   💰 Avg Buy Price: ₹${opp.bseDepthMetrics.avgBuyPrice?.toFixed(2) || 'N/A'}`);
-          console.log(`   💰 Avg Sell Price: ₹${opp.bseDepthMetrics.avgSellPrice?.toFixed(2) || 'N/A'}`);
-          console.log(`   📈 Spread: ₹${opp.bseDepthMetrics.spread?.toFixed(2) || 'N/A'} (${opp.bseDepthMetrics.spreadPct?.toFixed(2) || 'N/A'}%)`);
-          console.log(`   💧 Liquidity: ${opp.bseDepthMetrics.liquidity?.toLocaleString() || 'N/A'} shares`);
-        }
-        
-        console.log(`\n🔑 Instrument Keys:`);
-        console.log(`   NSE: ${opp.nseKey}`);
-        console.log(`   BSE: ${opp.bseKey}\n`);
-      });
-      
-      // Summary statistics
-      const avgDiff = opportunities.reduce((sum, opp) => sum + opp.pct, 0) / opportunities.length;
-      const totalProfit = opportunities.reduce((sum, opp) => sum + opp.profit, 0);
-      const avgQualityScore = opportunities.reduce((sum, opp) => sum + opp.qualityScore, 0) / opportunities.length;
-      
-      console.log("📊 SUMMARY:");
-      console.log(`   Total Opportunities: ${opportunities.length}`);
-      console.log(`   Average Difference: ${(avgDiff * 100).toFixed(3)}%`);
-      console.log(`   Average Quality Score: ${avgQualityScore.toFixed(1)}`);
-      console.log(`   Total Potential Profit: ₹${totalProfit.toFixed(2)} per share`);
-      console.log(`   Filters Applied:`);
-      console.log(`     - Arbitrage Threshold: ${(ARB_THRESHOLD * 100).toFixed(3)}%`);
-      console.log(`     - Minimum Liquidity: ${MIN_LIQUIDITY.toLocaleString()} shares`);
-      console.log(`     - Maximum Spread: ${MAX_SPREAD_PCT.toFixed(1)}%`);
+    if (topOpportunities.length > 0) {
+      console.log("🚀 Executing top arbitrage opportunities:");
+      for (const opportunity of topOpportunities) {
+        await executeArbitrage(opportunity);
+        // Small delay between executions
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      }
     }
     
-    // Save detailed results
+    // Save results
     const now = new Date();
-    const timestamp = now.toTimeString().split(' ')[0].replace(/:/g, '-'); // Format: HH-MM-SS
+    const timestamp = now.toTimeString().split(' ')[0].replace(/:/g, '-');
     const arbitrageFile = path.join(__dirname, `BestResults/arbitrage_${timestamp}.json`);
     
     const arbitrageData = {
@@ -497,6 +693,7 @@ async function scanArbitrageWithDepth() {
       rejectedByLiquidity: rejectedByLiquidity,
       rejectedBySpread: rejectedBySpread,
       opportunities: opportunities,
+      activeOrders: activeOrders.size,
       summary: {
         averageDifference: opportunities.length > 0 ? opportunities.reduce((sum, opp) => sum + opp.pct, 0) / opportunities.length : 0,
         averageQualityScore: opportunities.length > 0 ? opportunities.reduce((sum, opp) => sum + opp.qualityScore, 0) / opportunities.length : 0,
@@ -508,31 +705,54 @@ async function scanArbitrageWithDepth() {
     fs.writeFileSync(arbitrageFile, JSON.stringify(arbitrageData, null, 2));
     
     console.log("\n" + "=".repeat(100));
-    console.log("✅ HIGH-QUALITY ARBITRAGE SCAN COMPLETE");
+    console.log("✅ HIGH-PERFORMANCE ARBITRAGE SCAN COMPLETE");
     console.log("=".repeat(100));
-    console.log(`💾 Detailed results saved to: ${arbitrageFile}`);
+    console.log(`💾 Results saved to: ${arbitrageFile}`);
     console.log(`📊 Total pairs analyzed: ${filteredData.length}`);
     console.log(`📊 Valid pairs with data: ${validPairs}`);
+    console.log(`🚀 Active orders: ${activeOrders.size}`);
     console.log(`⏰ Scan completed at: ${now.toLocaleString()}`);
-    
-    // Save top opportunities to a separate file
-    if (opportunities.length > 0) {
-      const topOpportunitiesFile = path.join(__dirname, `top_arbitrage_${timestamp}.json`);
-      const top10 = opportunities.slice(0, 10);
-      fs.writeFileSync(topOpportunitiesFile, JSON.stringify(top10, null, 2));
-      console.log(`📋 Top 10 opportunities saved to: ${topOpportunitiesFile}`);
-    }
     
   } catch (error) {
     console.error("❌ Error during arbitrage scan:", error.message);
+  } finally {
+    isScanning = false;
   }
 }
 
-// === Function to set custom threshold ===
-function setThreshold(threshold) {
-  if (threshold && !isNaN(threshold)) {
-    ARB_THRESHOLD = parseFloat(threshold);
-    console.log(`🎯 Arbitrage threshold set to: ${(ARB_THRESHOLD * 100).toFixed(3)}%`);
+// === Main Execution ===
+async function main() {
+  try {
+    console.log("🚀 Starting High-Performance Arbitrage Trading System...\n");
+    
+    // Check if access token is set
+    if (ACCESS_TOKEN === "YOUR_ACCESS_TOKEN") {
+      console.error("❌ ERROR: Please set your access token!");
+      return;
+    }
+    
+    // Setup WebSockets
+    await setupWebSockets();
+    
+    // Start continuous scanning
+    console.log("🔄 Starting continuous arbitrage scanning...\n");
+    
+    // Initial scan
+    await scanArbitrageWithDepth();
+    
+    // Set up periodic scanning
+    setInterval(scanArbitrageWithDepth, SCAN_INTERVAL);
+    
+    // Keep the process running
+    process.on('SIGINT', () => {
+      console.log("\n🛑 Shutting down arbitrage trading system...");
+      if (portfolioStreamer) portfolioStreamer.disconnect();
+      if (marketDataStreamer) marketDataStreamer.disconnect();
+      process.exit(0);
+    });
+    
+  } catch (error) {
+    console.error("❌ Error in main execution:", error);
   }
 }
 
@@ -543,10 +763,11 @@ function setThreshold(threshold) {
     
     // Check for threshold argument
     if (args[0] && !isNaN(args[0])) {
-      setThreshold(args[0]);
+      ARB_THRESHOLD = parseFloat(args[0]);
+      console.log(`🎯 Arbitrage threshold set to: ${(ARB_THRESHOLD * 100).toFixed(3)}%`);
     }
     
-    await scanArbitrageWithDepth();
+    await main();
     
   } catch (error) {
     console.error("An error occurred:", error);
