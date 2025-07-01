@@ -1,0 +1,175 @@
+🚀 Starting High-Performance Arbitrage Trading System...
+
+🔌 Setting up WebSocket connections...
+✅ Portfolio WebSocket setup completed
+✅ Market Data WebSocket setup completed
+🔌 WebSocket setup completed
+🔄 Starting continuous arbitrage scanning...
+
+⏱️ Current scan interval: 30 seconds
+🎯 Arbitrage threshold: 0.100%
+🧪 Paper trading: ENABLED
+
+🚀 Running initial scan...
+🚀 Starting High-Performance Arbitrage Scanner...
+
+📁 Loaded 101 matching instruments from file
+
+📊 Total instruments to scan: 202 (101 pairs)
+🎯 Arbitrage threshold: 0.100%
+💧 Minimum liquidity: 1,000 shares
+📈 Maximum spread: 4.0%
+💰 Trading amount per opportunity: ₹100,000
+📦 Maximum quantity per order: 100,000 shares
+🚀 Top opportunities per scan: 1
+🧪 Paper trading mode: ENABLED
+🎭 Simulate order fills: ENABLED
+🔌 WebSockets: ENABLED
+
+⚠️ Market data WebSocket not connected, using REST API
+   This is normal for paper trading or when markets are closed
+🔍 Fetching LTP data (WebSocket + REST API)...
+📈 Got 0/202 LTP values from real-time WebSocket
+🔍 Fetching 202 missing LTP values via REST API
+✅ Fetched LTP data for 202 instruments
+
+potentialInstruments====== [
+  'NSE_EQ|INE216A01030', 'BSE_EQ|INE216A01030',
+  'NSE_EQ|INE070A01015', 'BSE_EQ|INE070A01015',
+  'NSE_EQ|INE361B01024', 'BSE_EQ|INE361B01024',
+  'NSE_EQ|INE917I01010', 'BSE_EQ|INE917I01010',
+  'NSE_EQ|INE226A01021', 'BSE_EQ|INE226A01021',
+  'NSE_EQ|INE876N01018', 'BSE_EQ|INE876N01018',
+  'NSE_EQ|INE584F01014', 'BSE_EQ|INE584F01014',
+  'NSE_EQ|INE591G01025', 'BSE_EQ|INE591G01025',
+  'NSE_EQ|INE883A01011', 'BSE_EQ|INE883A01011',
+  'NSE_EQ|INE421C01016', 'BSE_EQ|INE421C01016',
+  'NSE_EQ|INE193E01025', 'BSE_EQ|INE193E01025',
+  'NSE_EQ|INE153A01019', 'BSE_EQ|INE153A01019'
+]
+🔍 Found 24 instruments with arbitrage potential, fetching depth data...
+
+✅ Portfolio WebSocket connected
+✅ Market Data WebSocket connected
+✅ Fetched depth data for 24 instruments
+
+📈 Analyzed 100/101 pairs...
+📊 Analysis complete: 101 valid pairs out of 101 total pairs
+🔍 Quality filtering results:
+   ✅ Accepted opportunities: 1
+   ❌ Rejected by no depth data: 0
+   ❌ Rejected by low liquidity: 11
+   ❌ Rejected by high spread: 0
+
+🚀 Executing top arbitrage opportunities:
+🚀 Executing arbitrage for MTNL: Buy NSE, Sell BSE
+   Buy: NSE @ ₹52.44 x 1906 = ₹99950.64
+   Sell: BSE @ ₹52.39 x 1906 = ₹99855.34
+   Expected Profit: ₹-95.30
+📝 [PAPER TRADING MODE] Simulating order placement...
+📝 [PAPER TRADING] BUY order simulated: sim_1751257894185_ik5t5hea0
+   undefined 1906 shares @ ₹52.44
+📝 [PAPER TRADING] SELL order simulated: sim_1751257894198_jc82quryh
+   undefined 1906 shares @ ₹52.39
+✅ [PAPER TRADING] Simulated orders placed successfully for MTNL
+   Buy Order ID: sim_1751257894185_ik5t5hea0
+   Sell Order ID: sim_1751257894198_jc82quryh
+
+====================================================================================================
+✅ HIGH-PERFORMANCE ARBITRAGE SCAN COMPLETE
+====================================================================================================
+💾 Results saved to: /Users/akhil/Documents/akhilmern/Arbitrage/TraderV3/BestResults/arbitrage_10-01-35.json
+📊 Total pairs analyzed: 101
+📊 Valid pairs with data: 101
+🚀 Active orders: 1
+⏰ Scan completed at: 6/30/2025, 10:01:35 AM
+🔄 Next scan scheduled at: 10:02:05 AM
+⏱️ Scan interval: 30 seconds
+
+====================================================================================================
+🔄 Setting up continuous scanning every 30 seconds...
+✅ Continuous scanning started successfully!
+🔄 System will keep running until you press Ctrl+C
+
+✅ [PAPER TRADING] Both orders filled for arb_1751257894235_ewuj7979x
+✅ Both orders completed successfully for arb_1751257894235_ewuj7979x
+💰 Arbitrage Profit: ₹-95.30
+🚀 Starting High-Performance Arbitrage Scanner...
+
+📁 Loaded 101 matching instruments from file
+
+📊 Total instruments to scan: 202 (101 pairs)
+🎯 Arbitrage threshold: 0.100%
+💧 Minimum liquidity: 1,000 shares
+📈 Maximum spread: 4.0%
+💰 Trading amount per opportunity: ₹100,000
+📦 Maximum quantity per order: 100,000 shares
+🚀 Top opportunities per scan: 1
+🧪 Paper trading mode: ENABLED
+🎭 Simulate order fills: ENABLED
+🔌 WebSockets: ENABLED
+
+⚠️ Market data WebSocket not connected, using REST API
+   This is normal for paper trading or when markets are closed
+🔍 Fetching LTP data (WebSocket + REST API)...
+📈 Got 0/202 LTP values from real-time WebSocket
+🔍 Fetching 202 missing LTP values via REST API
+✅ Fetched LTP data for 202 instruments
+
+potentialInstruments====== [
+  'NSE_EQ|INE070A01015', 'BSE_EQ|INE070A01015',
+  'NSE_EQ|INE047A01021', 'BSE_EQ|INE047A01021',
+  'NSE_EQ|INE917I01010', 'BSE_EQ|INE917I01010',
+  'NSE_EQ|INE139A01034', 'BSE_EQ|INE139A01034',
+  'NSE_EQ|INE259A01022', 'BSE_EQ|INE259A01022',
+  'NSE_EQ|INE686F01025', 'BSE_EQ|INE686F01025',
+  'NSE_EQ|INE226A01021', 'BSE_EQ|INE226A01021',
+  'NSE_EQ|INE331A01037', 'BSE_EQ|INE331A01037',
+  'NSE_EQ|INE876N01018', 'BSE_EQ|INE876N01018',
+  'NSE_EQ|INE340A01012', 'BSE_EQ|INE340A01012',
+  'NSE_EQ|INE483A01010', 'BSE_EQ|INE483A01010',
+  'NSE_EQ|INE883A01011', 'BSE_EQ|INE883A01011',
+  'NSE_EQ|INE421C01016', 'BSE_EQ|INE421C01016',
+  'NSE_EQ|INE193E01025', 'BSE_EQ|INE193E01025',
+  'NSE_EQ|INE669E01016', 'BSE_EQ|INE669E01016'
+]
+🔍 Found 30 instruments with arbitrage potential, fetching depth data...
+
+✅ Fetched depth data for 30 instruments
+
+📈 Analyzed 100/101 pairs...
+📊 Analysis complete: 101 valid pairs out of 101 total pairs
+🔍 Quality filtering results:
+   ✅ Accepted opportunities: 3
+   ❌ Rejected by no depth data: 0
+   ❌ Rejected by low liquidity: 12
+   ❌ Rejected by high spread: 0
+
+🚀 Executing top arbitrage opportunities:
+🚀 Executing arbitrage for IDEA: Buy BSE, Sell NSE
+   Buy: BSE @ ₹7.33 x 13642 = ₹99995.86
+   Sell: NSE @ ₹7.32 x 13642 = ₹99859.44
+   Expected Profit: ₹-136.42
+📝 [PAPER TRADING MODE] Simulating order placement...
+📝 [PAPER TRADING] BUY order simulated: sim_1751257926465_47x0r4khk
+   undefined 13642 shares @ ₹7.33
+📝 [PAPER TRADING] SELL order simulated: sim_1751257926465_f6wdb64k9
+   undefined 13642 shares @ ₹7.32
+✅ [PAPER TRADING] Simulated orders placed successfully for IDEA
+   Buy Order ID: sim_1751257926465_47x0r4khk
+   Sell Order ID: sim_1751257926465_f6wdb64k9
+
+====================================================================================================
+✅ HIGH-PERFORMANCE ARBITRAGE SCAN COMPLETE
+====================================================================================================
+💾 Results saved to: /Users/akhil/Documents/akhilmern/Arbitrage/TraderV3/BestResults/arbitrage_10-02-07.json
+📊 Total pairs analyzed: 101
+📊 Valid pairs with data: 101
+🚀 Active orders: 1
+⏰ Scan completed at: 6/30/2025, 10:02:07 AM
+🔄 Next scan scheduled at: 10:02:37 AM
+⏱️ Scan interval: 30 seconds
+
+====================================================================================================
+✅ [PAPER TRADING] Buy order filled for arb_1751257926465_zmc3c70s1
+⚠️ Buy order filled but sell order pending for arb_1751257926465_zmc3c70s1, cancelling sell order

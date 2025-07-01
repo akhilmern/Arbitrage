@@ -1,0 +1,105 @@
+{
+  "timestamp": "2025-06-30T04:25:44.440Z",
+  "filters": {
+    "arbitrageThreshold": 0.001,
+    "minLiquidity": 1000,
+    "maxSpreadPct": 4,
+    "tradingAmount": 100000,
+    "maxQuantityPerOrder": 100000,
+    "topOpportunitiesPerScan": 1
+  },
+  "totalInstruments": 101,
+  "validPairs": 101,
+  "opportunitiesFound": 2,
+  "rejectedByNoDepth": 0,
+  "rejectedByLiquidity": 10,
+  "rejectedBySpread": 0,
+  "opportunities": [
+    {
+      "symbol": "CENTRALBK",
+      "nseKey": "NSE_EQ|INE483A01010",
+      "bseKey": "BSE_EQ|INE483A01010",
+      "nseLTP": 39.79,
+      "bseLTP": 39.84,
+      "diff": 0.05000000000000426,
+      "pct": 0.0012565971349586395,
+      "profit": 0.05000000000000426,
+      "direction": "Buy NSE, Sell BSE",
+      "nseDepthMetrics": {
+        "totalBuyQty": 157515,
+        "totalSellQty": 34317,
+        "avgBuyPrice": 39.75611471923309,
+        "avgSellPrice": 39.84169362123728,
+        "bestBuyPrice": 39.79,
+        "bestSellPrice": 39.81,
+        "spread": 0.020000000000003126,
+        "spreadPct": 0.05026388539834915,
+        "liquidity": 34317,
+        "buyOrdersCount": 5,
+        "sellOrdersCount": 5
+      },
+      "bseDepthMetrics": {
+        "totalBuyQty": 29771,
+        "totalSellQty": 16585,
+        "avgBuyPrice": 39.73209062510496,
+        "avgSellPrice": 39.854054265902924,
+        "bestBuyPrice": 39.76,
+        "bestSellPrice": 39.83,
+        "spread": 0.07000000000000028,
+        "spreadPct": 0.17605633802816972,
+        "liquidity": 16585,
+        "buyOrdersCount": 5,
+        "sellOrdersCount": 5
+      },
+      "qualityScore": 14.989539490069344,
+      "timestamp": "2025-06-30T04:25:42.934Z"
+    },
+    {
+      "symbol": "POWERGRID",
+      "nseKey": "NSE_EQ|INE752E01010",
+      "bseKey": "BSE_EQ|INE752E01010",
+      "nseLTP": 296.45,
+      "bseLTP": 296.75,
+      "diff": 0.30000000000001137,
+      "pct": 0.0010119750379491022,
+      "profit": 0.30000000000001137,
+      "direction": "Buy NSE, Sell BSE",
+      "nseDepthMetrics": {
+        "totalBuyQty": 15125,
+        "totalSellQty": 12078,
+        "avgBuyPrice": 296.3447867768595,
+        "avgSellPrice": 296.69408014571945,
+        "bestBuyPrice": 296.5,
+        "bestSellPrice": 296.55,
+        "spread": 0.05000000000001137,
+        "spreadPct": 0.01686340640809827,
+        "liquidity": 12078,
+        "buyOrdersCount": 5,
+        "sellOrdersCount": 5
+      },
+      "bseDepthMetrics": {
+        "totalBuyQty": 1443,
+        "totalSellQty": 5985,
+        "avgBuyPrice": 296.4339223839224,
+        "avgSellPrice": 296.78825396825397,
+        "bestBuyPrice": 296.55,
+        "bestSellPrice": 296.65,
+        "spread": 0.0999999999999659,
+        "spreadPct": 0.03372112628560644,
+        "liquidity": 1443,
+        "buyOrdersCount": 5,
+        "sellOrdersCount": 5
+      },
+      "qualityScore": 11.402712971101206,
+      "timestamp": "2025-06-30T04:25:42.934Z"
+    }
+  ],
+  "activeOrders": 1,
+  "summary": {
+    "averageDifference": 0.001134286086453871,
+    "averageQualityScore": 13.196126230585275,
+    "totalProfit": 0.35000000000001563,
+    "maxDifference": 0.0012565971349586395,
+    "totalTradingAmount": 200000
+  }
+}

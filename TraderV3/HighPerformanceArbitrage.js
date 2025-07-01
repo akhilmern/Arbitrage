@@ -6,21 +6,35 @@ var UpstoxClient = require("upstox-js-sdk");
 
 // === CONFIGURATION ===
 const API_VERSION = "2.0";
-const ACCESS_TOKEN = "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODYwZDI2OTk3MDljNDM3M2MyMTVmMDIiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTE3NTc4NSwiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUxMjM0NDAwfQ.Sjr4KaLkvxwc1rmohmKFW1gLT70A3I9Mq2QYWfHhIkQ";
-const ARB_THRESHOLD = 0.01; // 0.1% threshold for arbitrage
+const ACCESS_TOKEN = "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODYyMDNlNjFkZDVkYzRiZGY2YzkwZjQiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTI1Mzk5MCwiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUxMzIwODAwfQ.pVA9wjGbHsD6CEJL82hdMyNHA7yloJWXM08VKI1tHWc";
+let ARB_THRESHOLD = 0.001; // 0.1% threshold for arbitrage
 const MIN_LIQUIDITY = 1000; // Minimum liquidity (shares) - 1,000 shares
 const MAX_SPREAD_PCT = 1.0; // Maximum spread percentage - 1%
 const BATCH_SIZE = 100; // Batch size for API calls
 const MAX_CONCURRENT_ORDERS = 5; // Maximum concurrent arbitrage orders
+const TOP_OPPORTUNITIES_PER_SCAN = 1; // Number of top opportunities to execute per scan
 const ORDER_TIMEOUT = 30000; // 30 seconds timeout for orders
-const SCAN_INTERVAL = 1000; // 1 second between scans
-const TRADING_AMOUNT = 1000; // Amount to trade per arbitrage opportunity (₹1,000)
-const MAX_QUANTITY_PER_ORDER = 1000; // Maximum quantity per order (safety limit)
-const TOP_OPPORTUNITIES_PER_SCAN = 3; // Number of top opportunities to execute per scan
+const SCAN_INTERVAL_WEBSOCKET = 40000; // 30 seconds even when WebSockets are working
+const SCAN_INTERVAL_REST = 300000; // 30 seconds when using REST API only
+const TRADING_AMOUNT = 5000000; // Amount to trade per arbitrage opportunity (₹1,000)
+const MAX_QUANTITY_PER_ORDER = 5000000; // Maximum quantity per order (safety limit)
 const PAPER_TRADING = true; // Enable paper trading mode (no real orders)
 const SIMULATE_ORDER_FILLS = true; // Simulate order fills for testing
-const USE_WEBSOCKETS = true; // Disable WebSockets for testing (use REST API only)
+const USE_WEBSOCKETS = true; // Enable WebSockets for real-time data
 const SUNDAY_TESTING = false; // Enable Sunday testing mode (lower thresholds)
+const FILTERED_INSTRUMENTS_FILE = "FilteredInstruments_Above50.json"; // Filename for filtered instruments
+
+// === UPSTOX BROKERAGE & DEDUCTIONS ===
+const UPSTOX_BROKERAGE_RATE = 0.0005; // 0.05% brokerage per trade (₹20 or 0.05%, whichever is lower)
+const UPSTOX_MIN_BROKERAGE = 20; // Minimum brokerage ₹20 per trade
+const UPSTOX_MAX_BROKERAGE = 20; // Maximum brokerage ₹20 per trade
+const STT_RATE = 0.0005; // 0.05% STT (Securities Transaction Tax)
+const EXCHANGE_TRANSACTION_CHARGE = 0.000053; // 0.0053% exchange transaction charge
+const SEBI_CHARGE = 0.000001; // ₹10 per crore SEBI charge
+const GST_RATE = 0.18; // 18% GST on brokerage
+const STAMP_DUTY = 0.00015; // 0.015% stamp duty (varies by state)
+const DP_CHARGE = 15.93; // DP charges per trade
+const UPSTOX_AMC = 0; // No AMC charges for Upstox
 
 // === Upstox SDK Setup ===
 let defaultClient = UpstoxClient.ApiClient.instance;
@@ -34,8 +48,10 @@ let activeOrders = new Map(); // orderId -> {buyOrder, sellOrder, opportunity, s
 let orderStatus = new Map(); // orderId -> {buy_status, sell_status, both_filled}
 let isScanning = false;
 let lastScanTime = 0;
-let realTimeLTPData = new Map(); // instrumentKey -> {ltp, timestamp}
+let realTimeLTPData = new Map(); // instrufimentKey -> {ltp, timestamp}
 let subscribedInstruments = new Set(); // Track subscribed instruments
+let websocketsConnected = false; // Track WebSocket connection status
+let currentScanInterval = SCAN_INTERVAL_WEBSOCKET; // Dynamic scan interval
 
 // === WebSocket Setup ===
 async function setupWebSockets() {
@@ -47,6 +63,7 @@ async function setupWebSockets() {
     
     portfolioStreamer.on("open", () => {
       console.log("✅ Portfolio WebSocket connected");
+      updateWebSocketStatus();
     });
     
     portfolioStreamer.on("message", (data) => {
@@ -55,10 +72,12 @@ async function setupWebSockets() {
     
     portfolioStreamer.on("error", (error) => {
       console.error("❌ Portfolio WebSocket error:", error);
+      updateWebSocketStatus();
     });
     
     portfolioStreamer.on("close", () => {
       console.log("⚠️ Portfolio WebSocket disconnected, reconnecting...");
+      updateWebSocketStatus();
       setTimeout(setupWebSockets, 5000);
     });
     
@@ -77,6 +96,7 @@ async function setupWebSockets() {
     
     marketDataStreamer.on("open", () => {
       console.log("✅ Market Data WebSocket connected");
+      updateWebSocketStatus();
     });
     
     marketDataStreamer.on("message", (data) => {
@@ -85,10 +105,12 @@ async function setupWebSockets() {
     
     marketDataStreamer.on("error", (error) => {
       console.error("❌ Market Data WebSocket error:", error);
+      updateWebSocketStatus();
     });
     
     marketDataStreamer.on("close", () => {
       console.log("⚠️ Market Data WebSocket disconnected, reconnecting...");
+      updateWebSocketStatus();
       setTimeout(setupWebSockets, 5000);
     });
     
@@ -106,6 +128,25 @@ async function setupWebSockets() {
     console.error("❌ Error setting up WebSockets:", error.message);
     console.log("   System will continue with REST API only");
     setTimeout(setupWebSockets, 10000);
+  }
+}
+
+// === WebSocket Status Management ===
+function updateWebSocketStatus() {
+  const portfolioConnected = portfolioStreamer && portfolioStreamer.readyState === WebSocket.OPEN;
+  const marketDataConnected = marketDataStreamer && marketDataStreamer.readyState === WebSocket.OPEN;
+  
+  const wasConnected = websocketsConnected;
+  websocketsConnected = portfolioConnected && marketDataConnected;
+  
+  if (wasConnected !== websocketsConnected) {
+    if (websocketsConnected) {
+      console.log("🔌 WebSockets connected - switching to real-time mode with periodic scans");
+      currentScanInterval = SCAN_INTERVAL_WEBSOCKET;
+    } else {
+      console.log("🔌 WebSockets disconnected - switching to REST API mode with periodic scans");
+      currentScanInterval = SCAN_INTERVAL_REST;
+    }
   }
 }
 
@@ -174,7 +215,59 @@ function calculateProfit(opportunity, buyOrder, sellOrder) {
   const sellPrice = sellOrder.average_price || sellOrder.price;
   const quantity = Math.min(buyOrder.quantity, sellOrder.quantity);
   
-  return (sellPrice - buyPrice) * quantity;
+  // Calculate gross profit
+  const grossProfit = (sellPrice - buyPrice) * quantity;
+  
+  // Calculate Upstox brokerage and deductions
+  const buyAmount = buyPrice * quantity;
+  const sellAmount = sellPrice * quantity;
+  
+  // Upstox Brokerage (₹20 or 0.05%, whichever is lower)
+  const buyBrokerage = Math.min(UPSTOX_MAX_BROKERAGE, Math.max(UPSTOX_MIN_BROKERAGE, buyAmount * UPSTOX_BROKERAGE_RATE));
+  const sellBrokerage = Math.min(UPSTOX_MAX_BROKERAGE, Math.max(UPSTOX_MIN_BROKERAGE, sellAmount * UPSTOX_BROKERAGE_RATE));
+  const totalBrokerage = buyBrokerage + sellBrokerage;
+  
+  // STT (Securities Transaction Tax) - 0.05% on sell side only
+  const stt = sellAmount * STT_RATE;
+  
+  // Exchange Transaction Charge - 0.0053% on both sides
+  const buyExchangeCharge = buyAmount * EXCHANGE_TRANSACTION_CHARGE;
+  const sellExchangeCharge = sellAmount * EXCHANGE_TRANSACTION_CHARGE;
+  const totalExchangeCharge = buyExchangeCharge + sellExchangeCharge;
+  
+  // SEBI Charge - ₹10 per crore
+  const sebiCharge = ((buyAmount + sellAmount) / 10000000) * 10;
+  
+  // GST on brokerage - 18%
+  const gstOnBrokerage = totalBrokerage * GST_RATE;
+  
+  // Stamp Duty - 0.015% on buy side only
+  const stampDuty = buyAmount * STAMP_DUTY;
+  
+  // DP Charges - ₹15.93 per trade
+  const dpCharges = DP_CHARGE * 2; // Both buy and sell
+  
+  // Total deductions
+  const totalDeductions = totalBrokerage + stt + totalExchangeCharge + sebiCharge + gstOnBrokerage + stampDuty + dpCharges;
+  
+  // Net profit after all deductions
+  const netProfit = grossProfit - totalDeductions;
+  
+  // Log detailed breakdown
+  console.log(`💰 Profit Breakdown for ${opportunity.symbol}:`);
+  console.log(`   Gross Profit: ₹${grossProfit.toFixed(2)}`);
+  console.log(`   Buy Amount: ₹${buyAmount.toFixed(2)} | Sell Amount: ₹${sellAmount.toFixed(2)}`);
+  console.log(`   Brokerage: ₹${totalBrokerage.toFixed(2)} (Buy: ₹${buyBrokerage.toFixed(2)}, Sell: ₹${sellBrokerage.toFixed(2)})`);
+  console.log(`   STT: ₹${stt.toFixed(2)}`);
+  console.log(`   Exchange Charges: ₹${totalExchangeCharge.toFixed(2)}`);
+  console.log(`   SEBI Charge: ₹${sebiCharge.toFixed(2)}`);
+  console.log(`   GST on Brokerage: ₹${gstOnBrokerage.toFixed(2)}`);
+  console.log(`   Stamp Duty: ₹${stampDuty.toFixed(2)}`);
+  console.log(`   DP Charges: ₹${dpCharges.toFixed(2)}`);
+  console.log(`   Total Deductions: ₹${totalDeductions.toFixed(2)}`);
+  console.log(`   Net Profit: ₹${netProfit.toFixed(2)}`);
+  
+  return netProfit;
 }
 
 // === Market Data Handling ===
@@ -474,19 +567,37 @@ function calculateDepthMetrics(depth) {
 }
 
 function meetsQualityCriteria(nseDepthMetrics, bseDepthMetrics, pct) {
-  if (!nseDepthMetrics || !bseDepthMetrics) return false;
+  const reasons = [];
+  
+  if (!nseDepthMetrics || !bseDepthMetrics) {
+    reasons.push("Missing depth metrics data");
+    return { passed: false, reasons };
+  }
   
   const nseLiquidity = nseDepthMetrics.liquidity || 0;
   const bseLiquidity = bseDepthMetrics.liquidity || 0;
   
-  if (nseLiquidity < MIN_LIQUIDITY || bseLiquidity < MIN_LIQUIDITY) return false;
+  if (nseLiquidity < MIN_LIQUIDITY) {
+    reasons.push(`NSE liquidity ${nseLiquidity} below minimum ${MIN_LIQUIDITY}`);
+  }
+  if (bseLiquidity < MIN_LIQUIDITY) {
+    reasons.push(`BSE liquidity ${bseLiquidity} below minimum ${MIN_LIQUIDITY}`);
+  }
   
   const nseSpreadPct = nseDepthMetrics.spreadPct || 0;
   const bseSpreadPct = bseDepthMetrics.spreadPct || 0;
   
-  if (nseSpreadPct > MAX_SPREAD_PCT || bseSpreadPct > MAX_SPREAD_PCT) return false;
+  if (nseSpreadPct > MAX_SPREAD_PCT) {
+    reasons.push(`NSE spread ${(nseSpreadPct * 100).toFixed(2)}% above maximum ${(MAX_SPREAD_PCT * 100).toFixed(2)}%`);
+  }
+  if (bseSpreadPct > MAX_SPREAD_PCT) {
+    reasons.push(`BSE spread ${(bseSpreadPct * 100).toFixed(2)}% above maximum ${(MAX_SPREAD_PCT * 100).toFixed(2)}%`);
+  }
   
-  return true;
+  return {
+    passed: reasons.length === 0,
+    reasons: reasons
+  };
 }
 
 function calculateQualityScore(nseDepthMetrics, bseDepthMetrics, pct) {
@@ -548,6 +659,12 @@ async function placeOrder(orderRequest) {
 }
 
 async function cancelOrder(orderId) {
+  // Check if this is a simulated order (paper trading mode)
+  if (PAPER_TRADING && orderId.startsWith('sim')) {
+    console.log(`📝 [PAPER TRADING] Simulating order cancellation for: ${orderId}`);
+    return Promise.resolve({ status: "CANCELLED", order_id: orderId });
+  }
+  
   return new Promise((resolve, reject) => {
     let apiInstance = new UpstoxClient.OrderApi();
     
@@ -566,8 +683,11 @@ async function placeSimulatedOrder(orderRequest, orderType) {
   return new Promise((resolve) => {
     // Simulate API delay
     setTimeout(() => {
+      // Generate order ID with only alphanumeric characters and hyphens
+      const timestamp = Date.now();
+      const randomId = Math.random().toString(36).substr(2, 9).replace(/[^a-zA-Z0-9]/g, '');
       const simulatedOrder = {
-        order_id: `sim_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        order_id: `sim${timestamp}${randomId}`,
         status: "PENDING",
         transaction_type: orderRequest.transaction_type,
         quantity: orderRequest.quantity,
@@ -636,19 +756,19 @@ async function executeArbitrage(opportunity) {
     // Determine buy and sell sides
     let buyExchange, sellExchange, buyInstrument, sellInstrument, buyPrice, sellPrice;
     
-    if (direction === "Buy BSE, Sell NSE") {
-      buyExchange = "BSE";
-      sellExchange = "NSE";
-      buyInstrument = bseKey;
-      sellInstrument = nseKey;
-      buyPrice = bseDepthMetrics.bestSellPrice; // Best ask price
-      sellPrice = nseDepthMetrics.bestBuyPrice; // Best bid price
-    } else {
+    if (direction === "Buy NSE, Sell BSE") {
       buyExchange = "NSE";
       sellExchange = "BSE";
       buyInstrument = nseKey;
       sellInstrument = bseKey;
       buyPrice = nseDepthMetrics.bestSellPrice; // Best ask price
+      sellPrice = bseDepthMetrics.bestBuyPrice; // Best bid price
+    } else {
+      buyExchange = "BSE";
+      sellExchange = "NSE";
+      buyInstrument = bseKey;
+      sellInstrument = nseKey;
+      buyPrice = bseDepthMetrics.bestSellPrice; // Best ask price
       sellPrice = nseDepthMetrics.bestBuyPrice; // Best bid price
     }
     
@@ -681,28 +801,33 @@ async function executeArbitrage(opportunity) {
     console.log(`   Sell: ${sellExchange} @ ₹${sellPrice.toFixed(2)} x ${maxQuantity} = ₹${sellAmount.toFixed(2)}`);
     console.log(`   Expected Profit: ₹${((sellPrice - buyPrice) * maxQuantity).toFixed(2)}`);
     
-    // Place buy order
+    // Place buy order (MARKET for buy, LIMIT for sell)
+    const buyOrderType = UpstoxClient.PlaceOrderRequest.OrderTypeEnum.MARKET;
+    const sellOrderType = UpstoxClient.PlaceOrderRequest.OrderTypeEnum.MARKET;
+    const buyOrderPrice = (buyOrderType === UpstoxClient.PlaceOrderRequest.OrderTypeEnum.MARKET) ? null : buyPrice;
+    const sellOrderPrice = (sellOrderType === UpstoxClient.PlaceOrderRequest.OrderTypeEnum.MARKET) ? null : sellPrice;
+
+    console.log('============maxQuantity', maxQuantity);
     const buyOrderRequest = new UpstoxClient.PlaceOrderRequest(
       maxQuantity,
       UpstoxClient.PlaceOrderRequest.ProductEnum.D,
       UpstoxClient.PlaceOrderRequest.ValidityEnum.DAY,
-      buyPrice,
+      0.0,  // ✅ use 0.0 instead of null
       buyInstrument,
-      UpstoxClient.PlaceOrderRequest.OrderTypeEnum.LIMIT,
+      buyOrderType,
       UpstoxClient.PlaceOrderRequest.TransactionTypeEnum.BUY,
       0,
       0.0,
       false
     );
     
-    // Place sell order
     const sellOrderRequest = new UpstoxClient.PlaceOrderRequest(
       maxQuantity,
       UpstoxClient.PlaceOrderRequest.ProductEnum.D,
       UpstoxClient.PlaceOrderRequest.ValidityEnum.DAY,
-      sellPrice,
+      0.0,
       sellInstrument,
-      UpstoxClient.PlaceOrderRequest.OrderTypeEnum.LIMIT,
+      sellOrderType,
       UpstoxClient.PlaceOrderRequest.TransactionTypeEnum.SELL,
       0,
       0.0,
@@ -711,31 +836,40 @@ async function executeArbitrage(opportunity) {
     
     let buyOrder, sellOrder;
     
-    if (PAPER_TRADING) {
-      console.log(`📝 [PAPER TRADING MODE] Simulating order placement...`);
+    // if (PAPER_TRADING) {
+    //   console.log(`📝 [PAPER TRADING MODE] Simulating order placement...`);
       
-      // Place simulated orders
-      [buyOrder, sellOrder] = await Promise.all([
-        placeSimulatedOrder(buyOrderRequest, "BUY"),
-        placeSimulatedOrder(sellOrderRequest, "SELL")
-      ]);
+    //   // Place simulated orders
+    //   [buyOrder, sellOrder] = await Promise.all([
+    //     placeSimulatedOrder(buyOrderRequest, "BUY"),
+    //     placeSimulatedOrder(sellOrderRequest, "SELL")
+    //   ]);
       
-      console.log(`✅ [PAPER TRADING] Simulated orders placed successfully for ${symbol}`);
-    } else {
-      // Place real orders
-      [buyOrder, sellOrder] = await Promise.all([
-        placeOrder(buyOrderRequest),
-        placeOrder(sellOrderRequest)
-      ]);
+    //   console.log(`✅ [PAPER TRADING] Simulated orders placed successfully for ${symbol}`);
+    // } else {
+    //   // Place real orders
+    //   [buyOrder, sellOrder] = await Promise.all([
+    //     placeOrder(buyOrderRequest),
+    //     placeOrder(sellOrderRequest)
+    //   ]);
       
-      console.log(`✅ Real orders placed successfully for ${symbol}`);
-    }
+    //   console.log(`✅ Real orders placed successfully for ${symbol}`);
+    // }
     
+
+    if (PAPER_TRADING) {
+      buyOrder = await placeSimulatedOrder(buyOrderRequest, "BUY");
+      sellOrder = await placeSimulatedOrder(sellOrderRequest, "SELL");
+    } else {
+      buyOrder = await placeOrder(buyOrderRequest);
+      sellOrder = await placeOrder(sellOrderRequest);
+    }
+
     console.log(`   Buy Order ID: ${buyOrder.order_id}`);
     console.log(`   Sell Order ID: ${sellOrder.order_id}`);
     
     // Generate unique order ID for this arbitrage pair
-    const arbitrageId = `arb_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    const arbitrageId = `arb${Date.now()}${Math.random().toString(36).substr(2, 9).replace(/[^a-zA-Z0-9]/g, '')}`;
     
     // Track the orders
     activeOrders.set(arbitrageId, {
@@ -784,7 +918,7 @@ async function scanArbitrageWithDepth() {
   }
   
   const now = Date.now();
-  if (now - lastScanTime < SCAN_INTERVAL) {
+  if (currentScanInterval > 0 && now - lastScanTime < currentScanInterval) {
     console.log("⚠️ Scan interval not met, skipping...");
     return;
   }
@@ -796,7 +930,7 @@ async function scanArbitrageWithDepth() {
   
   try {
     // Read filtered instruments file
-    const filteredFile = path.join(__dirname, "FilteredInstruments_Top500_Nifty.json");
+    const filteredFile = path.join(__dirname, FILTERED_INSTRUMENTS_FILE);
     if (!fs.existsSync(filteredFile)) {
       console.error("❌ Filtered instruments file not found!");
       return;
@@ -845,6 +979,7 @@ async function scanArbitrageWithDepth() {
         }
       }
     });
+    console.log('potentialInstruments======',potentialInstruments);
 
     console.log(`🔍 Found ${potentialInstruments.length} instruments with arbitrage potential, fetching depth data...\n`);
     
@@ -854,11 +989,15 @@ async function scanArbitrageWithDepth() {
     
     // Analyze arbitrage opportunities with quality filters
     let opportunities = [];
+    let rejectedOpportunities = []; // Track rejected opportunities with details
     let analyzed = 0;
     let validPairs = 0;
     let rejectedByLiquidity = 0;
     let rejectedBySpread = 0;
     let rejectedByNoDepth = 0;
+    let rejectedByNoLTP = 0;
+    let rejectedByLowThreshold = 0;
+    let rejectedByNoProfit = 0;
     
     filteredData.forEach((item) => {
       const nseLTP = getLTPValue(ltpData, item.nseKey, item.symbol);
@@ -869,76 +1008,254 @@ async function scanArbitrageWithDepth() {
         console.log(`📈 Analyzed ${analyzed}/${filteredData.length} pairs...`);
       }
       
-      if (nseLTP && bseLTP) {
-        validPairs++;
-        const diff = Math.abs(nseLTP - bseLTP);
-        const pct = diff / Math.min(nseLTP, bseLTP);
-        
-        if (pct >= ARB_THRESHOLD) {
-          const direction = nseLTP > bseLTP ? "Buy BSE, Sell NSE" : "Buy NSE, Sell BSE";
-          const profit = diff;
-          
-          // Get market depth
-          const nseDepth = getMarketDepth(fullQuoteData, item.nseKey, item.symbol);
-          const bseDepth = getMarketDepth(fullQuoteData, item.bseKey, item.symbol);
-          
-          // Calculate essential depth metrics
-          const nseDepthMetrics = calculateDepthMetrics(nseDepth);
-          const bseDepthMetrics = calculateDepthMetrics(bseDepth);
-          
-          // Check quality criteria before adding to opportunities
-          if (meetsQualityCriteria(nseDepthMetrics, bseDepthMetrics, pct)) {
-            const qualityScore = calculateQualityScore(nseDepthMetrics, bseDepthMetrics, pct);
-            
-            opportunities.push({
-              symbol: item.symbol,
-              nseKey: item.nseKey,
-              bseKey: item.bseKey,
-              nseLTP: nseLTP,
-              bseLTP: bseLTP,
-              diff: diff,
-              pct: pct,
-              profit: profit,
-              direction: direction,
-              nseDepthMetrics: nseDepthMetrics,
-              bseDepthMetrics: bseDepthMetrics,
-              qualityScore: qualityScore,
-              timestamp: new Date().toISOString()
-            });
-          } else {
-            // Track rejection reasons for debugging
-            if (!nseDepthMetrics || !bseDepthMetrics) {
-              rejectedByNoDepth++;
-            } else {
-              const nseLiquidity = nseDepthMetrics.liquidity || 0;
-              const bseLiquidity = bseDepthMetrics.liquidity || 0;
-              const nseSpreadPct = nseDepthMetrics.spreadPct || 0;
-              const bseSpreadPct = bseDepthMetrics.spreadPct || 0;
-              
-              if (nseLiquidity < MIN_LIQUIDITY || bseLiquidity < MIN_LIQUIDITY) {
-                rejectedByLiquidity++;
-              }
-              if (nseSpreadPct > MAX_SPREAD_PCT || bseSpreadPct > MAX_SPREAD_PCT) {
-                rejectedBySpread++;
-              }
-            }
-          }
-        }
+      // Check if we have LTP data for both exchanges
+      if (!nseLTP || !bseLTP) {
+        rejectedByNoLTP++;
+        rejectedOpportunities.push({
+          symbol: item.symbol,
+          nseKey: item.nseKey,
+          bseKey: item.bseKey,
+          rejectionReason: "NO_LTP_DATA",
+          details: {
+            nseLTP: nseLTP,
+            bseLTP: bseLTP,
+            message: `Missing LTP data - NSE: ${nseLTP ? '✓' : '✗'}, BSE: ${bseLTP ? '✓' : '✗'}`
+          },
+          timestamp: new Date().toISOString()
+        });
+        return;
       }
+      
+      validPairs++;
+      const diff = Math.abs(nseLTP - bseLTP);
+      const pct = diff / Math.min(nseLTP, bseLTP);
+      
+      // Check if difference meets threshold
+      if (pct < ARB_THRESHOLD) {
+        rejectedByLowThreshold++;
+        rejectedOpportunities.push({
+          symbol: item.symbol,
+          nseKey: item.nseKey,
+          bseKey: item.bseKey,
+          rejectionReason: "LOW_THRESHOLD",
+          details: {
+            nseLTP: nseLTP,
+            bseLTP: bseLTP,
+            diff: diff,
+            pct: pct,
+            threshold: ARB_THRESHOLD,
+            message: `Price difference ${(pct * 100).toFixed(3)}% below threshold ${(ARB_THRESHOLD * 100).toFixed(3)}%`
+          },
+          timestamp: new Date().toISOString()
+        });
+        return;
+      }
+      
+      const direction = nseLTP < bseLTP ? "Buy NSE, Sell BSE" : "Buy BSE, Sell NSE";
+      
+      // Get market depth
+      const nseDepth = getMarketDepth(fullQuoteData, item.nseKey, item.symbol);
+      const bseDepth = getMarketDepth(fullQuoteData, item.bseKey, item.symbol);
+      
+      // Calculate essential depth metrics
+      const nseDepthMetrics = calculateDepthMetrics(nseDepth);
+      const bseDepthMetrics = calculateDepthMetrics(bseDepth);
+      
+      // Check if we have depth data
+      if (!nseDepthMetrics || !bseDepthMetrics) {
+        rejectedByNoDepth++;
+        rejectedOpportunities.push({
+          symbol: item.symbol,
+          nseKey: item.nseKey,
+          bseKey: item.bseKey,
+          rejectionReason: "NO_DEPTH_DATA",
+          details: {
+            nseLTP: nseLTP,
+            bseLTP: bseLTP,
+            pct: pct,
+            nseDepth: !!nseDepth,
+            bseDepth: !!bseDepth,
+            nseDepthMetrics: !!nseDepthMetrics,
+            bseDepthMetrics: !!bseDepthMetrics,
+            message: `Missing depth data - NSE: ${!!nseDepthMetrics ? '✓' : '✗'}, BSE: ${!!bseDepthMetrics ? '✓' : '✗'}`
+          },
+          timestamp: new Date().toISOString()
+        });
+        return;
+      }
+      
+      // Check quality criteria
+      const qualityCheck = meetsQualityCriteria(nseDepthMetrics, bseDepthMetrics, pct);
+      if (!qualityCheck.passed) {
+        // Determine specific rejection reason
+        let rejectionReason = "QUALITY_CHECK_FAILED";
+        let rejectionDetails = qualityCheck.reasons;
+        
+        if (nseDepthMetrics.liquidity < MIN_LIQUIDITY || bseDepthMetrics.liquidity < MIN_LIQUIDITY) {
+          rejectedByLiquidity++;
+          rejectionReason = "LOW_LIQUIDITY";
+        } else if (nseDepthMetrics.spreadPct > MAX_SPREAD_PCT || bseDepthMetrics.spreadPct > MAX_SPREAD_PCT) {
+          rejectedBySpread++;
+          rejectionReason = "HIGH_SPREAD";
+        }
+        
+        rejectedOpportunities.push({
+          symbol: item.symbol,
+          nseKey: item.nseKey,
+          bseKey: item.bseKey,
+          rejectionReason: rejectionReason,
+          details: {
+            nseLTP: nseLTP,
+            bseLTP: bseLTP,
+            pct: pct,
+            nseLiquidity: nseDepthMetrics.liquidity,
+            bseLiquidity: bseDepthMetrics.liquidity,
+            nseSpreadPct: nseDepthMetrics.spreadPct,
+            bseSpreadPct: bseDepthMetrics.spreadPct,
+            minLiquidityRequired: MIN_LIQUIDITY,
+            maxSpreadAllowed: MAX_SPREAD_PCT,
+            qualityCheckReasons: qualityCheck.reasons,
+            message: `Quality check failed: ${qualityCheck.reasons.join(', ')}`
+          },
+          timestamp: new Date().toISOString()
+        });
+        return;
+      }
+      
+      // Calculate actual profit using bid/ask prices instead of LTP
+      let actualProfit = 0;
+      let buyPrice = 0;
+      let sellPrice = 0;
+      
+      if (nseLTP < bseLTP) {
+        // Buy NSE, Sell BSE
+        buyPrice = nseDepthMetrics.bestSellPrice; // Ask price
+        sellPrice = bseDepthMetrics.bestBuyPrice; // Bid price
+      } else {
+        // Buy BSE, Sell NSE
+        buyPrice = bseDepthMetrics.bestSellPrice; // Ask price
+        sellPrice = nseDepthMetrics.bestBuyPrice; // Bid price
+      }
+      
+      actualProfit = sellPrice - buyPrice;
+      
+      // Calculate net profit after Upstox deductions
+      const quantity = calculateOrderQuantity(buyPrice);
+      const buyAmount = buyPrice * quantity;
+      const sellAmount = sellPrice * quantity;
+      
+      // Upstox Brokerage (₹20 or 0.05%, whichever is lower)
+      const buyBrokerage = Math.min(UPSTOX_MAX_BROKERAGE, Math.max(UPSTOX_MIN_BROKERAGE, buyAmount * UPSTOX_BROKERAGE_RATE));
+      const sellBrokerage = Math.min(UPSTOX_MAX_BROKERAGE, Math.max(UPSTOX_MIN_BROKERAGE, sellAmount * UPSTOX_BROKERAGE_RATE));
+      const totalBrokerage = buyBrokerage + sellBrokerage;
+      
+      // STT (Securities Transaction Tax) - 0.05% on sell side only
+      const stt = sellAmount * STT_RATE;
+      
+      // Exchange Transaction Charge - 0.0053% on both sides
+      const buyExchangeCharge = buyAmount * EXCHANGE_TRANSACTION_CHARGE;
+      const sellExchangeCharge = sellAmount * EXCHANGE_TRANSACTION_CHARGE;
+      const totalExchangeCharge = buyExchangeCharge + sellExchangeCharge;
+      
+      // SEBI Charge - ₹10 per crore
+      const sebiCharge = ((buyAmount + sellAmount) / 10000000) * 10;
+      
+      // GST on brokerage - 18%
+      const gstOnBrokerage = totalBrokerage * GST_RATE;
+      
+      // Stamp Duty - 0.015% on buy side only
+      const stampDuty = buyAmount * STAMP_DUTY;
+      
+      // DP Charges - ₹15.93 per trade
+      const dpCharges = DP_CHARGE * 2; // Both buy and sell
+      
+      // Total deductions
+      const totalDeductions = totalBrokerage + stt + totalExchangeCharge + sebiCharge + gstOnBrokerage + stampDuty + dpCharges;
+      
+      // Net profit after all deductions
+      const netProfit = actualProfit * quantity - totalDeductions;
+      
+      // Check if there's actual profit after all deductions
+      if (netProfit <= 0) {
+        rejectedByNoProfit++;
+        rejectedOpportunities.push({
+          symbol: item.symbol,
+          nseKey: item.nseKey,
+          bseKey: item.bseKey,
+          rejectionReason: "NO_PROFIT_AFTER_DEDUCTIONS",
+          details: {
+            nseLTP: nseLTP,
+            bseLTP: bseLTP,
+            pct: pct,
+            buyPrice: buyPrice,
+            sellPrice: sellPrice,
+            actualProfit: actualProfit,
+            quantity: quantity,
+            grossProfit: actualProfit * quantity,
+            totalDeductions: totalDeductions,
+            netProfit: netProfit,
+            deductions: {
+              totalBrokerage: totalBrokerage,
+              stt: stt,
+              totalExchangeCharge: totalExchangeCharge,
+              sebiCharge: sebiCharge,
+              gstOnBrokerage: gstOnBrokerage,
+              stampDuty: stampDuty,
+              dpCharges: dpCharges
+            },
+            message: `Net profit ₹${netProfit.toFixed(2)} after deductions ₹${totalDeductions.toFixed(2)}`
+          },
+          timestamp: new Date().toISOString()
+        });
+        return;
+      }
+      
+      // If we reach here, it's a valid opportunity
+      const qualityScore = calculateQualityScore(nseDepthMetrics, bseDepthMetrics, pct);
+      
+      opportunities.push({
+        symbol: item.symbol,
+        nseKey: item.nseKey,
+        bseKey: item.bseKey,
+        nseLTP: nseLTP,
+        bseLTP: bseLTP,
+        diff: diff,
+        pct: pct,
+        profit: netProfit, // Use net profit after all deductions
+        grossProfit: actualProfit * quantity, // Keep gross profit for reference
+        totalDeductions: totalDeductions, // Keep deductions for reference
+        direction: direction,
+        nseDepthMetrics: nseDepthMetrics,
+        bseDepthMetrics: bseDepthMetrics,
+        qualityScore: qualityScore,
+        timestamp: new Date().toISOString()
+      });
     });
     
     console.log(`📊 Analysis complete: ${validPairs} valid pairs out of ${filteredData.length} total pairs`);
     console.log(`🔍 Quality filtering results:`);
     console.log(`   ✅ Accepted opportunities: ${opportunities.length}`);
+    console.log(`   ❌ Rejected by no LTP data: ${rejectedByNoLTP}`);
+    console.log(`   ❌ Rejected by low threshold: ${rejectedByLowThreshold}`);
     console.log(`   ❌ Rejected by no depth data: ${rejectedByNoDepth}`);
     console.log(`   ❌ Rejected by low liquidity: ${rejectedByLiquidity}`);
-    console.log(`   ❌ Rejected by high spread: ${rejectedBySpread}\n`);
+    console.log(`   ❌ Rejected by high spread: ${rejectedBySpread}`);
+    console.log(`   ❌ Rejected by no profit after deductions: ${rejectedByNoProfit}\n`);
+    
+    // Log some example rejections for debugging
+    if (rejectedOpportunities.length > 0) {
+      console.log(`🔍 Sample rejection details (first 5):`);
+      rejectedOpportunities.slice(0, 5).forEach((rejection, index) => {
+        console.log(`   ${index + 1}. ${rejection.symbol}: ${rejection.rejectionReason} - ${rejection.details.message}`);
+      });
+      console.log('');
+    }
     
     // Sort opportunities by quality score (highest first)
     opportunities.sort((a, b) => b.qualityScore - a.qualityScore);
     
     // Execute top opportunities
-    const topOpportunities = opportunities.slice(0, TOP_OPPORTUNITIES_PER_SCAN); // Execute top 3 opportunities
+    const topOpportunities = opportunities.slice(0, TOP_OPPORTUNITIES_PER_SCAN);
     
     if (topOpportunities.length > 0) {
       console.log("🚀 Executing top arbitrage opportunities:");
@@ -967,9 +1284,13 @@ async function scanArbitrageWithDepth() {
       totalInstruments: filteredData.length,
       validPairs: validPairs,
       opportunitiesFound: opportunities.length,
+      rejectedByNoLTP: rejectedByNoLTP,
+      rejectedByLowThreshold: rejectedByLowThreshold,
       rejectedByNoDepth: rejectedByNoDepth,
       rejectedByLiquidity: rejectedByLiquidity,
       rejectedBySpread: rejectedBySpread,
+      rejectedByNoProfit: rejectedByNoProfit,
+      totalRejected: rejectedOpportunities.length,
       opportunities: opportunities,
       activeOrders: activeOrders.size,
       summary: {
@@ -978,7 +1299,8 @@ async function scanArbitrageWithDepth() {
         totalProfit: opportunities.reduce((sum, opp) => sum + opp.profit, 0),
         maxDifference: opportunities.length > 0 ? Math.max(...opportunities.map(opp => opp.pct)) : 0,
         totalTradingAmount: opportunities.length * TRADING_AMOUNT
-      }
+      },
+      rejectedOpportunities: rejectedOpportunities
     };
     
     fs.writeFileSync(arbitrageFile, JSON.stringify(arbitrageData, null, 2));
@@ -992,14 +1314,17 @@ async function scanArbitrageWithDepth() {
     console.log(`🚀 Active orders: ${activeOrders.size}`);
     console.log(`⏰ Scan completed at: ${now.toLocaleString()}`);
     
-    // Show next scan time
-    const nextScanTime = new Date(Date.now() + SCAN_INTERVAL);
-    console.log(`🔄 Next scan scheduled at: ${nextScanTime.toLocaleTimeString()}`);
-    console.log(`⏱️ Scan interval: ${SCAN_INTERVAL / 1000} seconds`);
+    // Show next scan time based on current mode
+    if (currentScanInterval > 0) {
+      const nextScanTime = new Date(Date.now() + currentScanInterval);
+      console.log(`🔄 Next scan scheduled at: ${nextScanTime.toLocaleTimeString()}`);
+      console.log(`⏱️ Scan interval: ${currentScanInterval / 1000} seconds`);
+    } else {
+      console.log(`🔌 Real-time mode: No periodic scans (WebSocket updates only)`);
+    }
     
     if (opportunities.length === 0) {
       console.log(`\n💡 No arbitrage opportunities found. Possible reasons:`);
-      console.log(`   • Market closed (Sunday/Holiday)`);
       console.log(`   • No significant price differences between NSE/BSE`);
       console.log(`   • Quality filters too strict (liquidity/spread)`);
       console.log(`   • Try lowering ARB_THRESHOLD to 0.005 (0.05%)`);
@@ -1030,11 +1355,12 @@ async function main() {
       await setupWebSockets();
     } else {
       console.log("🔌 WebSockets disabled - using REST API only");
+      currentScanInterval = SCAN_INTERVAL_REST;
     }
     
     // Start continuous scanning
     console.log("🔄 Starting continuous arbitrage scanning...\n");
-    console.log(`⏱️ Scan interval: ${SCAN_INTERVAL / 1000} seconds`);
+    console.log(`⏱️ Current scan interval: ${currentScanInterval / 1000} seconds`);
     console.log(`🎯 Arbitrage threshold: ${(ARB_THRESHOLD * 100).toFixed(3)}%`);
     console.log(`🧪 Paper trading: ${PAPER_TRADING ? 'ENABLED' : 'DISABLED'}\n`);
     
@@ -1042,24 +1368,28 @@ async function main() {
     console.log("🚀 Running initial scan...");
     await scanArbitrageWithDepth();
     
-    // Set up periodic scanning
-    console.log(`🔄 Setting up continuous scanning every ${SCAN_INTERVAL / 1000} seconds...`);
-    const scanInterval = setInterval(async () => {
-      try {
-        await scanArbitrageWithDepth();
-      } catch (error) {
-        console.error("❌ Error in periodic scan:", error.message);
-        console.log("🔄 Continuing with next scan...");
-      }
-    }, SCAN_INTERVAL);
+    // Set up periodic scanning only if interval > 0
+    if (currentScanInterval > 0) {
+      console.log(`🔄 Setting up continuous scanning every ${currentScanInterval / 1000} seconds...`);
+      const scanInterval = setInterval(async () => {
+        try {
+          await scanArbitrageWithDepth();
+        } catch (error) {
+          console.error("❌ Error in periodic scan:", error.message);
+          console.log("🔄 Continuing with next scan...");
+        }
+      }, currentScanInterval);
+      
+      console.log("✅ Continuous scanning started successfully!");
+    } else {
+      console.log("🔌 Real-time mode: Periodic scanning disabled (WebSocket updates only)");
+    }
     
-    console.log("✅ Continuous scanning started successfully!");
     console.log("🔄 System will keep running until you press Ctrl+C\n");
     
     // Keep the process running
     process.on('SIGINT', () => {
       console.log("\n🛑 Shutting down arbitrage trading system...");
-      clearInterval(scanInterval);
       if (portfolioStreamer) portfolioStreamer.disconnect();
       if (marketDataStreamer) marketDataStreamer.disconnect();
       process.exit(0);
@@ -1093,4 +1423,67 @@ async function main() {
   } catch (error) {
     console.error("An error occurred:", error);
   }
-})(); 
+})();
+
+// === Upstox Cost Calculator ===
+function calculateUpstoxCosts(buyAmount, sellAmount) {
+  // Upstox Brokerage (₹20 or 0.05%, whichever is lower)
+  const buyBrokerage = Math.min(UPSTOX_MAX_BROKERAGE, Math.max(UPSTOX_MIN_BROKERAGE, buyAmount * UPSTOX_BROKERAGE_RATE));
+  const sellBrokerage = Math.min(UPSTOX_MAX_BROKERAGE, Math.max(UPSTOX_MIN_BROKERAGE, sellAmount * UPSTOX_BROKERAGE_RATE));
+  const totalBrokerage = buyBrokerage + sellBrokerage;
+  
+  // STT (Securities Transaction Tax) - 0.05% on sell side only
+  const stt = sellAmount * STT_RATE;
+  
+  // Exchange Transaction Charge - 0.0053% on both sides
+  const buyExchangeCharge = buyAmount * EXCHANGE_TRANSACTION_CHARGE;
+  const sellExchangeCharge = sellAmount * EXCHANGE_TRANSACTION_CHARGE;
+  const totalExchangeCharge = buyExchangeCharge + sellExchangeCharge;
+  
+  // SEBI Charge - ₹10 per crore
+  const sebiCharge = ((buyAmount + sellAmount) / 10000000) * 10;
+  
+  // GST on brokerage - 18%
+  const gstOnBrokerage = totalBrokerage * GST_RATE;
+  
+  // Stamp Duty - 0.015% on buy side only
+  const stampDuty = buyAmount * STAMP_DUTY;
+  
+  // DP Charges - ₹15.93 per trade
+  const dpCharges = DP_CHARGE * 2; // Both buy and sell
+  
+  // Total deductions
+  const totalDeductions = totalBrokerage + stt + totalExchangeCharge + sebiCharge + gstOnBrokerage + stampDuty + dpCharges;
+  
+  return {
+    buyBrokerage,
+    sellBrokerage,
+    totalBrokerage,
+    stt,
+    buyExchangeCharge,
+    sellExchangeCharge,
+    totalExchangeCharge,
+    sebiCharge,
+    gstOnBrokerage,
+    stampDuty,
+    dpCharges,
+    totalDeductions
+  };
+}
+
+function displayUpstoxCostBreakdown(buyAmount, sellAmount, symbol = "Trade") {
+  const costs = calculateUpstoxCosts(buyAmount, sellAmount);
+  
+  console.log(`\n💰 Upstox Cost Breakdown for ${symbol}:`);
+  console.log(`   Buy Amount: ₹${buyAmount.toFixed(2)} | Sell Amount: ₹${sellAmount.toFixed(2)}`);
+  console.log(`   Brokerage: ₹${costs.totalBrokerage.toFixed(2)} (Buy: ₹${costs.buyBrokerage.toFixed(2)}, Sell: ₹${costs.sellBrokerage.toFixed(2)})`);
+  console.log(`   STT: ₹${costs.stt.toFixed(2)}`);
+  console.log(`   Exchange Charges: ₹${costs.totalExchangeCharge.toFixed(2)}`);
+  console.log(`   SEBI Charge: ₹${costs.sebiCharge.toFixed(2)}`);
+  console.log(`   GST on Brokerage: ₹${costs.gstOnBrokerage.toFixed(2)}`);
+  console.log(`   Stamp Duty: ₹${costs.stampDuty.toFixed(2)}`);
+  console.log(`   DP Charges: ₹${costs.dpCharges.toFixed(2)}`);
+  console.log(`   Total Costs: ₹${costs.totalDeductions.toFixed(2)}`);
+  
+  return costs;
+}

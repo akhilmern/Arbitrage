@@ -1,0 +1,197 @@
+[
+  {
+    "nseKey": "NSE_EQ|INE707C20018",
+    "bseKey": "BSE_EQ|INE707C20018",
+    "symbol": "CAPTRU-RE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE890C01046",
+    "bseKey": "BSE_EQ|INE890C01046",
+    "symbol": "SANWARIA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE278R01034",
+    "bseKey": "BSE_EQ|INE278R01034",
+    "symbol": "DHARAN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE965H01011",
+    "bseKey": "BSE_EQ|INE965H01011",
+    "symbol": "SITINET"
+  },
+  {
+    "nseKey": "NSE_EQ|INE185E01021",
+    "bseKey": "BSE_EQ|INE185E01021",
+    "symbol": "FILATFASH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE256Z01025",
+    "bseKey": "BSE_EQ|INE256Z01025",
+    "symbol": "AKSHAR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE623B01027",
+    "bseKey": "BSE_EQ|INE623B01027",
+    "symbol": "FEL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE065J01024",
+    "bseKey": "BSE_EQ|INE065J01024",
+    "symbol": "TPHQ"
+  },
+  {
+    "nseKey": "NSE_EQ|INE370E01029",
+    "bseKey": "BSE_EQ|INE370E01029",
+    "symbol": "VIVIDHA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE688J01023",
+    "bseKey": "BSE_EQ|INE688J01023",
+    "symbol": "EXCEL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE023M01027",
+    "bseKey": "BSE_EQ|INE023M01027",
+    "symbol": "SETUINFRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE516K01024",
+    "bseKey": "BSE_EQ|INE516K01024",
+    "symbol": "GOENKA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE224E01036",
+    "bseKey": "BSE_EQ|INE224E01036",
+    "symbol": "GATECHDVR"
+  },
+  {
+    "nseKey": "NSE_EQ|INE224E01028",
+    "bseKey": "BSE_EQ|INE224E01028",
+    "symbol": "GATECH"
+  },
+  {
+    "nseKey": "NSE_EQ|INE287Z01012",
+    "bseKey": "BSE_EQ|INE287Z01012",
+    "symbol": "GAYAHWS"
+  },
+  {
+    "nseKey": "NSE_EQ|INE01KI01027",
+    "bseKey": "BSE_EQ|INE01KI01027",
+    "symbol": "VINNY"
+  },
+  {
+    "nseKey": "NSE_EQ|INE878H01024",
+    "bseKey": "BSE_EQ|INE878H01024",
+    "symbol": "INVENTURE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE268H01044",
+    "bseKey": "BSE_EQ|INE268H01044",
+    "symbol": "NAVKARURB"
+  },
+  {
+    "nseKey": "NSE_EQ|INE452O01016",
+    "bseKey": "BSE_EQ|INE452O01016",
+    "symbol": "FLFL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE927A01040",
+    "bseKey": "BSE_EQ|INE927A01040",
+    "symbol": "ROLLT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE070C01037",
+    "bseKey": "BSE_EQ|INE070C01037",
+    "symbol": "COMPINFO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE221H01019",
+    "bseKey": "BSE_EQ|INE221H01019",
+    "symbol": "GTLINFRA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE106I01010",
+    "bseKey": "BSE_EQ|INE106I01010",
+    "symbol": "ANKITMETAL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE784B01035",
+    "bseKey": "BSE_EQ|INE784B01035",
+    "symbol": "WINSOME"
+  },
+  {
+    "nseKey": "NSE_EQ|INE108E01023",
+    "bseKey": "BSE_EQ|INE108E01023",
+    "symbol": "SUNDARAM"
+  },
+  {
+    "nseKey": "NSE_EQ|INE472M01018",
+    "bseKey": "BSE_EQ|INE472M01018",
+    "symbol": "MTEDUCARE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE879E01037",
+    "bseKey": "BSE_EQ|INE879E01037",
+    "symbol": "KANANIIND"
+  },
+  {
+    "nseKey": "NSE_EQ|INE418N01035",
+    "bseKey": "BSE_EQ|INE418N01035",
+    "symbol": "ESSENTIA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE935Q01015",
+    "bseKey": "BSE_EQ|INE935Q01015",
+    "symbol": "FSC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE776I01010",
+    "bseKey": "BSE_EQ|INE776I01010",
+    "symbol": "MEP"
+  },
+  {
+    "nseKey": "NSE_EQ|INE691G01015",
+    "bseKey": "BSE_EQ|INE691G01015",
+    "symbol": "IMPEXFERRO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE159N01027",
+    "bseKey": "BSE_EQ|INE159N01027",
+    "symbol": "VIJIFIN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE293B01029",
+    "bseKey": "BSE_EQ|INE293B01029",
+    "symbol": "HAVISHA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE806A01020",
+    "bseKey": "BSE_EQ|INE806A01020",
+    "symbol": "VIKASECO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE968D01022",
+    "bseKey": "BSE_EQ|INE968D01022",
+    "symbol": "ARSHIYA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE162C01024",
+    "bseKey": "BSE_EQ|INE162C01024",
+    "symbol": "PARASPETRO"
+  },
+  {
+    "nseKey": "NSE_EQ|INE161L01027",
+    "bseKey": "BSE_EQ|INE161L01027",
+    "symbol": "VIKASLIFE"
+  },
+  {
+    "nseKey": "NSE_EQ|INE512B01022",
+    "bseKey": "BSE_EQ|INE512B01022",
+    "symbol": "FCSSOFT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE215B01022",
+    "bseKey": "BSE_EQ|INE215B01022",
+    "symbol": "ORCHASP"
+  }
+]

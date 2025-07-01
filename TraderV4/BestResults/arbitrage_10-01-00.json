@@ -1,0 +1,4099 @@
+{
+  "timestamp": "2025-07-01T04:31:00.738Z",
+  "filters": {
+    "arbitrageThreshold": 0.0005,
+    "minLiquidity": 1000,
+    "maxSpreadPct": 100,
+    "tradingAmount": 5000000,
+    "maxQuantityPerOrder": 5000000,
+    "topOpportunitiesPerScan": 1
+  },
+  "totalInstruments": 222,
+  "validPairs": 222,
+  "opportunitiesFound": 0,
+  "rejectedByNoLTP": 0,
+  "rejectedByLowThreshold": 139,
+  "rejectedByNoDepth": 0,
+  "rejectedByLiquidity": 68,
+  "rejectedBySpread": 0,
+  "rejectedByNoProfit": 15,
+  "totalRejected": 222,
+  "opportunities": [],
+  "activeOrders": 0,
+  "summary": {
+    "averageDifference": 0,
+    "averageQualityScore": 0,
+    "totalProfit": 0,
+    "maxDifference": 0,
+    "totalTradingAmount": 0
+  },
+  "rejectedOpportunities": [
+    {
+      "symbol": "IDEA",
+      "nseKey": "NSE_EQ|INE669E01016",
+      "bseKey": "BSE_EQ|INE669E01016",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 7.48,
+        "bseLTP": 7.48,
+        "diff": 0,
+        "pct": 0,
+        "threshold": 0.0005,
+        "message": "Price difference 0.000% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.735Z"
+    },
+    {
+      "symbol": "YESBANK",
+      "nseKey": "NSE_EQ|INE528G01035",
+      "bseKey": "BSE_EQ|INE528G01035",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 20.32,
+        "bseLTP": 20.31,
+        "diff": 0.010000000000001563,
+        "pct": 0.0004923682914821056,
+        "threshold": 0.0005,
+        "message": "Price difference 0.049% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.736Z"
+    },
+    {
+      "symbol": "IRB",
+      "nseKey": "NSE_EQ|INE821I01022",
+      "bseKey": "BSE_EQ|INE821I01022",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 49.4,
+        "bseLTP": 49.41,
+        "diff": 0.00999999999999801,
+        "pct": 0.0002024291497975306,
+        "threshold": 0.0005,
+        "message": "Price difference 0.020% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.736Z"
+    },
+    {
+      "symbol": "NMDC",
+      "nseKey": "NSE_EQ|INE584A01023",
+      "bseKey": "BSE_EQ|INE584A01023",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 68.16,
+        "bseLTP": 68.19,
+        "diff": 0.030000000000001137,
+        "pct": 0.00044014084507043924,
+        "threshold": 0.0005,
+        "message": "Price difference 0.044% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.736Z"
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "nseKey": "NSE_EQ|INE092T01019",
+      "bseKey": "BSE_EQ|INE092T01019",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 74.9,
+        "bseLTP": 74.9,
+        "diff": 0,
+        "pct": 0,
+        "threshold": 0.0005,
+        "message": "Price difference 0.000% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.736Z"
+    },
+    {
+      "symbol": "ABFRL",
+      "nseKey": "NSE_EQ|INE647O01011",
+      "bseKey": "BSE_EQ|INE647O01011",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 74.09,
+        "bseLTP": 74.11,
+        "diff": 0.01999999999999602,
+        "pct": 0.0002699419624780135,
+        "threshold": 0.0005,
+        "message": "Price difference 0.027% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.736Z"
+    },
+    {
+      "symbol": "GMRAIRPORT",
+      "nseKey": "NSE_EQ|INE776C01039",
+      "bseKey": "BSE_EQ|INE776C01039",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 85.72,
+        "bseLTP": 85.75,
+        "diff": 0.030000000000001137,
+        "pct": 0.0003499766682221318,
+        "threshold": 0.0005,
+        "message": "Price difference 0.035% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.736Z"
+    },
+    {
+      "symbol": "NHPC",
+      "nseKey": "NSE_EQ|INE848E01016",
+      "bseKey": "BSE_EQ|INE848E01016",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 85.64,
+        "bseLTP": 85.65,
+        "diff": 0.010000000000005116,
+        "pct": 0.0001167678654834787,
+        "threshold": 0.0005,
+        "message": "Price difference 0.012% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.736Z"
+    },
+    {
+      "symbol": "HFCL",
+      "nseKey": "NSE_EQ|INE548A01028",
+      "bseKey": "BSE_EQ|INE548A01028",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 86.19,
+        "bseLTP": 86.3,
+        "pct": 0.001276250145028419,
+        "buyPrice": 86.19,
+        "sellPrice": 86.13,
+        "actualProfit": -0.060000000000002274,
+        "quantity": 58011,
+        "grossProfit": -3480.6600000001317,
+        "totalDeductions": 3867.1075265799996,
+        "netProfit": -7347.767526580132,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2498.243715,
+          "totalExchangeCharge": 529.81214256,
+          "sebiCharge": 9.99645552,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.9952134999999,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-7347.77 after deductions ₹3867.11"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "SJVN",
+      "nseKey": "NSE_EQ|INE002L01015",
+      "bseKey": "BSE_EQ|INE002L01015",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 100.16,
+        "bseLTP": 100.1,
+        "pct": 0.0005994005994006222,
+        "buyPrice": 100.2,
+        "sellPrice": 100.12,
+        "actualProfit": -0.0799999999999983,
+        "quantity": 49900,
+        "grossProfit": -3991.999999999915,
+        "totalDeductions": 3866.833272,
+        "netProfit": -7858.833271999914,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2497.994,
+          "totalExchangeCharge": 529.786304,
+          "sebiCharge": 9.995968,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.997,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-7858.83 after deductions ₹3866.83"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "PNB",
+      "nseKey": "NSE_EQ|INE160A01022",
+      "bseKey": "BSE_EQ|INE160A01022",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 109.9,
+        "bseLTP": 109.85,
+        "diff": 0.05000000000001137,
+        "pct": 0.0004551661356396119,
+        "threshold": 0.0005,
+        "message": "Price difference 0.046% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "CANBK",
+      "nseKey": "NSE_EQ|INE476A01022",
+      "bseKey": "BSE_EQ|INE476A01022",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 113.17,
+        "bseLTP": 113.15,
+        "diff": 0.01999999999999602,
+        "pct": 0.00017675651789656225,
+        "threshold": 0.0005,
+        "message": "Price difference 0.018% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "BANKINDIA",
+      "nseKey": "NSE_EQ|INE084A01016",
+      "bseKey": "BSE_EQ|INE084A01016",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 118.1,
+        "bseLTP": 118.1,
+        "diff": 0,
+        "pct": 0,
+        "threshold": 0.0005,
+        "message": "Price difference 0.000% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "NBCC",
+      "nseKey": "NSE_EQ|INE095N01031",
+      "bseKey": "BSE_EQ|INE095N01031",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 122.09,
+        "bseLTP": 121.9,
+        "pct": 0.0015586546349466589,
+        "buyPrice": 122.1,
+        "sellPrice": 122.02,
+        "actualProfit": -0.0799999999999983,
+        "quantity": 40950,
+        "grossProfit": -3275.99999999993,
+        "totalDeductions": 3867.2413059999994,
+        "netProfit": -7143.241305999929,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2498.3595,
+          "totalExchangeCharge": 529.825842,
+          "sebiCharge": 9.996714,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.99925,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-7143.24 after deductions ₹3867.24"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "SAIL",
+      "nseKey": "NSE_EQ|INE114A01011",
+      "bseKey": "BSE_EQ|INE114A01011",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 131.51,
+        "bseLTP": 131.65,
+        "pct": 0.0010645578283021426,
+        "buyPrice": 131.56,
+        "sellPrice": 131.45,
+        "actualProfit": -0.11000000000001364,
+        "quantity": 38005,
+        "grossProfit": -4180.550000000519,
+        "totalDeductions": 3866.6968277,
+        "netProfit": -8047.246827700519,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2497.878625,
+          "totalExchangeCharge": 529.77183765,
+          "sebiCharge": 9.99569505,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.9906699999999,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-8047.25 after deductions ₹3866.70"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "IRFC",
+      "nseKey": "NSE_EQ|INE053F01010",
+      "bseKey": "BSE_EQ|INE053F01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 141.99,
+        "bseLTP": 142,
+        "diff": 0.009999999999990905,
+        "pct": 0.00007042749489394257,
+        "threshold": 0.0005,
+        "message": "Price difference 0.007% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "IOC",
+      "nseKey": "NSE_EQ|INE242A01010",
+      "bseKey": "BSE_EQ|INE242A01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 147.62,
+        "bseLTP": 147.65,
+        "diff": 0.030000000000001137,
+        "pct": 0.0002032244953258443,
+        "threshold": 0.0005,
+        "message": "Price difference 0.020% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "UNIONBANK",
+      "nseKey": "NSE_EQ|INE692A01016",
+      "bseKey": "BSE_EQ|INE692A01016",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 151.31,
+        "bseLTP": 151.35,
+        "diff": 0.03999999999999204,
+        "pct": 0.0002643579406515897,
+        "threshold": 0.0005,
+        "message": "Price difference 0.026% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "MOTHERSON",
+      "nseKey": "NSE_EQ|INE775A01035",
+      "bseKey": "BSE_EQ|INE775A01035",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 154.35,
+        "bseLTP": 154.3,
+        "diff": 0.04999999999998295,
+        "pct": 0.0003240440699934086,
+        "threshold": 0.0005,
+        "message": "Price difference 0.032% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "TATASTEEL",
+      "nseKey": "NSE_EQ|INE081A01020",
+      "bseKey": "BSE_EQ|INE081A01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 158.78,
+        "bseLTP": 158.75,
+        "diff": 0.030000000000001137,
+        "pct": 0.00018897637795276307,
+        "threshold": 0.0005,
+        "message": "Price difference 0.019% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "IREDA",
+      "nseKey": "NSE_EQ|INE202E01016",
+      "bseKey": "BSE_EQ|INE202E01016",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 171.1,
+        "bseLTP": 171.1,
+        "diff": 0,
+        "pct": 0,
+        "threshold": 0.0005,
+        "message": "Price difference 0.000% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "CESC",
+      "nseKey": "NSE_EQ|INE486A01021",
+      "bseKey": "BSE_EQ|INE486A01021",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 174.89,
+        "bseLTP": 174.75,
+        "pct": 0.0008011444921315385,
+        "buyPrice": 174.9,
+        "sellPrice": 174.8,
+        "actualProfit": -0.09999999999999432,
+        "quantity": 28587,
+        "grossProfit": -2858.6999999998375,
+        "totalDeductions": 3867.3749356000008,
+        "netProfit": -6726.074935599838,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2498.5038000000004,
+          "totalExchangeCharge": 529.8343167,
+          "sebiCharge": 9.9968739,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.9799449999999,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-6726.07 after deductions ₹3867.37"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "INOXWIND",
+      "nseKey": "NSE_EQ|INE066P01011",
+      "bseKey": "BSE_EQ|INE066P01011",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 173.62,
+        "bseLTP": 173.65,
+        "diff": 0.030000000000001137,
+        "pct": 0.00017279115309296817,
+        "threshold": 0.0005,
+        "message": "Price difference 0.017% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "BANDHANBNK",
+      "nseKey": "NSE_EQ|INE545U01014",
+      "bseKey": "BSE_EQ|INE545U01014",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 187.21,
+        "bseLTP": 187.5,
+        "pct": 0.0015490625500774106,
+        "buyPrice": 187.4,
+        "sellPrice": 187.15,
+        "actualProfit": -0.25,
+        "quantity": 26680,
+        "grossProfit": -6670,
+        "totalDeductions": 3865.2374760000002,
+        "netProfit": -10535.237476,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2496.581,
+          "totalExchangeCharge": 529.628682,
+          "sebiCharge": 9.992994,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.9748,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-10535.24 after deductions ₹3865.24"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "GAIL",
+      "nseKey": "NSE_EQ|INE129A01019",
+      "bseKey": "BSE_EQ|INE129A01019",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 189.37,
+        "bseLTP": 189.4,
+        "diff": 0.030000000000001137,
+        "pct": 0.00015842002429107638,
+        "threshold": 0.0005,
+        "message": "Price difference 0.016% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "IEX",
+      "nseKey": "NSE_EQ|INE022Q01020",
+      "bseKey": "BSE_EQ|INE022Q01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 193.24,
+        "bseLTP": 193.25,
+        "diff": 0.009999999999990905,
+        "pct": 0.000051749120264908426,
+        "threshold": 0.0005,
+        "message": "Price difference 0.005% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "NATIONALUM",
+      "nseKey": "NSE_EQ|INE139A01034",
+      "bseKey": "BSE_EQ|INE139A01034",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 189.75,
+        "bseLTP": 189.75,
+        "diff": 0,
+        "pct": 0,
+        "threshold": 0.0005,
+        "message": "Price difference 0.000% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "PPLPHARMA",
+      "nseKey": "NSE_EQ|INE0DK501011",
+      "bseKey": "BSE_EQ|INE0DK501011",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 204.07,
+        "bseLTP": 204.2,
+        "pct": 0.0006370363110697087,
+        "nseLiquidity": 470,
+        "bseLiquidity": 5092,
+        "nseSpreadPct": 0.009801519235472584,
+        "bseSpreadPct": 0.12260912211868563,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 470 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 470 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "LTF",
+      "nseKey": "NSE_EQ|INE498L01015",
+      "bseKey": "BSE_EQ|INE498L01015",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 205.28,
+        "bseLTP": 205.4,
+        "pct": 0.0005845674201091414,
+        "nseLiquidity": 626,
+        "bseLiquidity": 5869,
+        "nseSpreadPct": 0.01949127765324629,
+        "bseSpreadPct": 0.07313505607021242,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 626 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 626 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "NYKAA",
+      "nseKey": "NSE_EQ|INE388Y01029",
+      "bseKey": "BSE_EQ|INE388Y01029",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 208.3,
+        "bseLTP": 208.3,
+        "diff": 0,
+        "pct": 0,
+        "threshold": 0.0005,
+        "message": "Price difference 0.000% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "IGL",
+      "nseKey": "NSE_EQ|INE203G01027",
+      "bseKey": "BSE_EQ|INE203G01027",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 216.4,
+        "bseLTP": 216.25,
+        "pct": 0.0006936416184971362,
+        "nseLiquidity": 572,
+        "bseLiquidity": 4246,
+        "nseSpreadPct": 0.036985668053621856,
+        "bseSpreadPct": 0.09248554913294271,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 572 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 572 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "nseKey": "NSE_EQ|INE171A01029",
+      "bseKey": "BSE_EQ|INE171A01029",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 212.5,
+        "bseLTP": 212.6,
+        "diff": 0.09999999999999432,
+        "pct": 0.0004705882352940909,
+        "threshold": 0.0005,
+        "message": "Price difference 0.047% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "NCC",
+      "nseKey": "NSE_EQ|INE868B01028",
+      "bseKey": "BSE_EQ|INE868B01028",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 230.6,
+        "bseLTP": 230.55,
+        "diff": 0.04999999999998295,
+        "pct": 0.0002168726957275339,
+        "threshold": 0.0005,
+        "message": "Price difference 0.022% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "RBLBANK",
+      "nseKey": "NSE_EQ|INE976G01028",
+      "bseKey": "BSE_EQ|INE976G01028",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 251.01,
+        "bseLTP": 251,
+        "diff": 0.009999999999990905,
+        "pct": 0.000039840637450162965,
+        "threshold": 0.0005,
+        "message": "Price difference 0.004% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "BANKBARODA",
+      "nseKey": "NSE_EQ|INE028A01039",
+      "bseKey": "BSE_EQ|INE028A01039",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 245.64,
+        "bseLTP": 245.65,
+        "diff": 0.010000000000019327,
+        "pct": 0.000040709982087686564,
+        "threshold": 0.0005,
+        "message": "Price difference 0.004% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "HUDCO",
+      "nseKey": "NSE_EQ|INE031A01017",
+      "bseKey": "BSE_EQ|INE031A01017",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 238.56,
+        "bseLTP": 238.5,
+        "diff": 0.060000000000002274,
+        "pct": 0.0002515723270440347,
+        "threshold": 0.0005,
+        "message": "Price difference 0.025% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ONGC",
+      "nseKey": "NSE_EQ|INE213A01029",
+      "bseKey": "BSE_EQ|INE213A01029",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 243.79,
+        "bseLTP": 243.85,
+        "diff": 0.060000000000002274,
+        "pct": 0.0002461134583042876,
+        "threshold": 0.0005,
+        "message": "Price difference 0.025% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ASHOKLEY",
+      "nseKey": "NSE_EQ|INE208A01029",
+      "bseKey": "BSE_EQ|INE208A01029",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 250.7,
+        "bseLTP": 250.85,
+        "pct": 0.0005983246908655991,
+        "buyPrice": 250.7,
+        "sellPrice": 250.65,
+        "actualProfit": -0.04999999999998295,
+        "quantity": 19944,
+        "grossProfit": -997.1999999996599,
+        "totalDeductions": 3868.4778376000004,
+        "netProfit": -4865.67783759966,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2499.4818000000005,
+          "totalExchangeCharge": 529.9429932,
+          "sebiCharge": 9.9989244,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.99412,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-4865.68 after deductions ₹3868.48"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "BHEL",
+      "nseKey": "NSE_EQ|INE257A01026",
+      "bseKey": "BSE_EQ|INE257A01026",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 265,
+        "bseLTP": 265.05,
+        "diff": 0.05000000000001137,
+        "pct": 0.00018867924528306177,
+        "threshold": 0.0005,
+        "message": "Price difference 0.019% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ETERNAL",
+      "nseKey": "NSE_EQ|INE758T01015",
+      "bseKey": "BSE_EQ|INE758T01015",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 262.55,
+        "bseLTP": 262.45,
+        "diff": 0.10000000000002274,
+        "pct": 0.000381024957134779,
+        "threshold": 0.0005,
+        "message": "Price difference 0.038% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "WIPRO",
+      "nseKey": "NSE_EQ|INE075A01022",
+      "bseKey": "BSE_EQ|INE075A01022",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 266.25,
+        "bseLTP": 266.3,
+        "diff": 0.05000000000001137,
+        "pct": 0.00018779342723008964,
+        "threshold": 0.0005,
+        "message": "Price difference 0.019% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "M&MFIN",
+      "nseKey": "NSE_EQ|INE774D01024",
+      "bseKey": "BSE_EQ|INE774D01024",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 2190,
+        "bseLTP": 269.2,
+        "pct": 7.135215453194651,
+        "nseLiquidity": 111,
+        "bseLiquidity": 1655,
+        "nseSpreadPct": 1.3421296296296195,
+        "bseSpreadPct": 0.07429420505200172,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 111 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 111 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "HINDCOPPER",
+      "nseKey": "NSE_EQ|INE531E01026",
+      "bseKey": "BSE_EQ|INE531E01026",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 277.8,
+        "bseLTP": 277.65,
+        "pct": 0.0005402485143167085,
+        "buyPrice": 277.85,
+        "sellPrice": 277.65,
+        "actualProfit": -0.20000000000004547,
+        "quantity": 17995,
+        "grossProfit": -3599.0000000008185,
+        "totalDeductions": 3866.9985024999996,
+        "netProfit": -7465.998502500818,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2498.155875,
+          "totalExchangeCharge": 529.7997925,
+          "sebiCharge": 9.9962225,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.9866125,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-7466.00 after deductions ₹3867.00"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "MANAPPURAM",
+      "nseKey": "NSE_EQ|INE522D01027",
+      "bseKey": "BSE_EQ|INE522D01027",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 275.55,
+        "bseLTP": 275.25,
+        "pct": 0.0010899182561308314,
+        "buyPrice": 275.65,
+        "sellPrice": 275.35,
+        "actualProfit": -0.2999999999999545,
+        "quantity": 18138,
+        "grossProfit": -5441.399999999176,
+        "totalDeductions": 3865.848157,
+        "netProfit": -9307.248156999176,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2497.1491500000006,
+          "totalExchangeCharge": 529.6840139999999,
+          "sebiCharge": 9.994038,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.9609549999998,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-9307.25 after deductions ₹3865.85"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ABCAPITAL",
+      "nseKey": "NSE_EQ|INE674K01013",
+      "bseKey": "BSE_EQ|INE674K01013",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 278.2,
+        "bseLTP": 278.1,
+        "diff": 0.0999999999999659,
+        "pct": 0.0003595828838546058,
+        "threshold": 0.0005,
+        "message": "Price difference 0.036% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "POWERGRID",
+      "nseKey": "NSE_EQ|INE752E01010",
+      "bseKey": "BSE_EQ|INE752E01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 300.15,
+        "bseLTP": 300,
+        "diff": 0.14999999999997726,
+        "pct": 0.0004999999999999242,
+        "threshold": 0.0005,
+        "message": "Price difference 0.050% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "PETRONET",
+      "nseKey": "NSE_EQ|INE347G01014",
+      "bseKey": "BSE_EQ|INE347G01014",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 303.25,
+        "bseLTP": 302.95,
+        "pct": 0.000990262419541216,
+        "buyPrice": 303.4,
+        "sellPrice": 303.2,
+        "actualProfit": -0.19999999999998863,
+        "quantity": 16479,
+        "grossProfit": -3295.799999999813,
+        "totalDeductions": 3867.028405599999,
+        "netProfit": -7162.828405599812,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2498.2164,
+          "totalExchangeCharge": 529.7965542,
+          "sebiCharge": 9.996161399999998,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.9592899999999,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-7162.83 after deductions ₹3867.03"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "JIOFIN",
+      "nseKey": "NSE_EQ|INE758E01017",
+      "bseKey": "BSE_EQ|INE758E01017",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 329.15,
+        "bseLTP": 329.25,
+        "diff": 0.10000000000002274,
+        "pct": 0.0003038128512836784,
+        "threshold": 0.0005,
+        "message": "Price difference 0.030% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "BPCL",
+      "nseKey": "NSE_EQ|INE029A01011",
+      "bseKey": "BSE_EQ|INE029A01011",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 334.5,
+        "bseLTP": 334.55,
+        "diff": 0.05000000000001137,
+        "pct": 0.00014947683109121487,
+        "threshold": 0.0005,
+        "message": "Price difference 0.015% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "NTPC",
+      "nseKey": "NSE_EQ|INE733E01010",
+      "bseKey": "BSE_EQ|INE733E01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 333.75,
+        "bseLTP": 333.9,
+        "diff": 0.14999999999997726,
+        "pct": 0.0004494382022471229,
+        "threshold": 0.0005,
+        "message": "Price difference 0.045% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "BIOCON",
+      "nseKey": "NSE_EQ|INE376G01013",
+      "bseKey": "BSE_EQ|INE376G01013",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 358.25,
+        "bseLTP": 358.25,
+        "diff": 0,
+        "pct": 0,
+        "threshold": 0.0005,
+        "message": "Price difference 0.000% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "CROMPTON",
+      "nseKey": "NSE_EQ|INE299U01018",
+      "bseKey": "BSE_EQ|INE299U01018",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 355.55,
+        "bseLTP": 355.65,
+        "diff": 0.0999999999999659,
+        "pct": 0.0002812543945998197,
+        "threshold": 0.0005,
+        "message": "Price difference 0.028% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "DELHIVERY",
+      "nseKey": "NSE_EQ|INE148O01028",
+      "bseKey": "BSE_EQ|INE148O01028",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 382.7,
+        "bseLTP": 382.2,
+        "pct": 0.0013082155939298796,
+        "buyPrice": 382.8,
+        "sellPrice": 382.5,
+        "actualProfit": -0.30000000000001137,
+        "quantity": 13061,
+        "grossProfit": -3918.3000000001484,
+        "totalDeductions": 3866.7003682,
+        "netProfit": -7785.000368200148,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2497.91625,
+          "totalExchangeCharge": 529.7659149000001,
+          "sebiCharge": 9.9955833,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.9626199999999,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-7785.00 after deductions ₹3866.70"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "EXIDEIND",
+      "nseKey": "NSE_EQ|INE302A01020",
+      "bseKey": "BSE_EQ|INE302A01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 388.8,
+        "bseLTP": 388.9,
+        "diff": 0.0999999999999659,
+        "pct": 0.00025720164609044724,
+        "threshold": 0.0005,
+        "message": "Price difference 0.026% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "COALINDIA",
+      "nseKey": "NSE_EQ|INE522F01014",
+      "bseKey": "BSE_EQ|INE522F01014",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 392.7,
+        "bseLTP": 392.75,
+        "diff": 0.05000000000001137,
+        "pct": 0.0001273236567354504,
+        "threshold": 0.0005,
+        "message": "Price difference 0.013% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "RVNL",
+      "nseKey": "NSE_EQ|INE415G01027",
+      "bseKey": "BSE_EQ|INE415G01027",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 397.1,
+        "bseLTP": 397.1,
+        "diff": 0,
+        "pct": 0,
+        "threshold": 0.0005,
+        "message": "Price difference 0.000% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "RECLTD",
+      "nseKey": "NSE_EQ|INE020B01018",
+      "bseKey": "BSE_EQ|INE020B01018",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 400.5,
+        "bseLTP": 400.25,
+        "pct": 0.0006246096189881324,
+        "buyPrice": 400.5,
+        "sellPrice": 400.4,
+        "actualProfit": -0.10000000000002274,
+        "quantity": 12484,
+        "grossProfit": -1248.4000000002839,
+        "totalDeductions": 3868.2486224,
+        "netProfit": -5116.648622400284,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2499.2968,
+          "totalExchangeCharge": 529.9170868,
+          "sebiCharge": 9.9984356,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.9762999999999,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-5116.65 after deductions ₹3868.25"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "TATAPOWER",
+      "nseKey": "NSE_EQ|INE245A01021",
+      "bseKey": "BSE_EQ|INE245A01021",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 405.3,
+        "bseLTP": 405,
+        "pct": 0.0007407407407407688,
+        "buyPrice": 405.25,
+        "sellPrice": 405.2,
+        "actualProfit": -0.05000000000001137,
+        "quantity": 12338,
+        "grossProfit": -616.9000000001403,
+        "totalDeductions": 3868.6989083999997,
+        "netProfit": -4485.59890840014,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2499.6787999999997,
+          "totalExchangeCharge": 529.9646012999999,
+          "sebiCharge": 9.9993321,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.9961749999999,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-4485.60 after deductions ₹3868.70"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "BEL",
+      "nseKey": "NSE_EQ|INE263A01024",
+      "bseKey": "BSE_EQ|INE263A01024",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 434.55,
+        "bseLTP": 434.5,
+        "diff": 0.05000000000001137,
+        "pct": 0.00011507479861912858,
+        "threshold": 0.0005,
+        "message": "Price difference 0.012% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "INDUSTOWER",
+      "nseKey": "NSE_EQ|INE121J01017",
+      "bseKey": "BSE_EQ|INE121J01017",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 424.95,
+        "bseLTP": 424.85,
+        "diff": 0.0999999999999659,
+        "pct": 0.00023537719195001976,
+        "threshold": 0.0005,
+        "message": "Price difference 0.024% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "PFC",
+      "nseKey": "NSE_EQ|INE134E01011",
+      "bseKey": "BSE_EQ|INE134E01011",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 425,
+        "bseLTP": 425,
+        "diff": 0,
+        "pct": 0,
+        "threshold": 0.0005,
+        "message": "Price difference 0.000% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "HINDPETRO",
+      "nseKey": "NSE_EQ|INE094A01015",
+      "bseKey": "BSE_EQ|INE094A01015",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 439.85,
+        "bseLTP": 439.65,
+        "diff": 0.20000000000004547,
+        "pct": 0.00045490731263515404,
+        "threshold": 0.0005,
+        "message": "Price difference 0.045% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ITC",
+      "nseKey": "NSE_EQ|INE154A01025",
+      "bseKey": "BSE_EQ|INE154A01025",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 416.6,
+        "bseLTP": 416.7,
+        "diff": 0.0999999999999659,
+        "pct": 0.00024003840614490133,
+        "threshold": 0.0005,
+        "message": "Price difference 0.024% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "BSOFT",
+      "nseKey": "NSE_EQ|INE836A01035",
+      "bseKey": "BSE_EQ|INE836A01035",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 434.65,
+        "bseLTP": 434.15,
+        "pct": 0.0011516756881262238,
+        "nseLiquidity": 1531,
+        "bseLiquidity": 790,
+        "nseSpreadPct": 0.023012311586691037,
+        "bseSpreadPct": 0.12662599286288811,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "BSE liquidity 790 below minimum 1000"
+        ],
+        "message": "Quality check failed: BSE liquidity 790 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "OIL",
+      "nseKey": "NSE_EQ|INE274J01014",
+      "bseKey": "BSE_EQ|INE274J01014",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 435.65,
+        "bseLTP": 436.1,
+        "pct": 0.0010329392861242867,
+        "buyPrice": 435.8,
+        "sellPrice": 435.5,
+        "actualProfit": -0.30000000000001137,
+        "quantity": 11473,
+        "grossProfit": -3441.9000000001306,
+        "totalDeductions": 3867.1027046,
+        "netProfit": -7309.0027046001305,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2498.24575,
+          "totalExchangeCharge": 529.8105197,
+          "sebiCharge": 9.996424900000001,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.99001,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-7309.00 after deductions ₹3867.10"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "HINDZINC",
+      "nseKey": "NSE_EQ|INE267A01025",
+      "bseKey": "BSE_EQ|INE267A01025",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 448.9,
+        "bseLTP": 448.95,
+        "diff": 0.05000000000001137,
+        "pct": 0.0001113833815994907,
+        "threshold": 0.0005,
+        "message": "Price difference 0.011% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "POONAWALLA",
+      "nseKey": "NSE_EQ|INE511C01022",
+      "bseKey": "BSE_EQ|INE511C01022",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 463.8,
+        "bseLTP": 464,
+        "diff": 0.19999999999998863,
+        "pct": 0.0004312203536006654,
+        "threshold": 0.0005,
+        "message": "Price difference 0.043% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "VEDL",
+      "nseKey": "NSE_EQ|INE205A01025",
+      "bseKey": "BSE_EQ|INE205A01025",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 458.7,
+        "bseLTP": 458.8,
+        "diff": 0.10000000000002274,
+        "pct": 0.00021800741225206613,
+        "threshold": 0.0005,
+        "message": "Price difference 0.022% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "VBL",
+      "nseKey": "NSE_EQ|INE200M01039",
+      "bseKey": "BSE_EQ|INE200M01039",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 455.7,
+        "bseLTP": 455.85,
+        "diff": 0.1500000000000341,
+        "pct": 0.00032916392363404457,
+        "threshold": 0.0005,
+        "message": "Price difference 0.033% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "AARTIIND",
+      "nseKey": "NSE_EQ|INE769A01020",
+      "bseKey": "BSE_EQ|INE769A01020",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 481.3,
+        "bseLTP": 481.6,
+        "pct": 0.0006233118637024961,
+        "nseLiquidity": 1221,
+        "bseLiquidity": 495,
+        "nseSpreadPct": 0.041567078873541614,
+        "bseSpreadPct": 0.12477903712175645,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "BSE liquidity 495 below minimum 1000"
+        ],
+        "message": "Quality check failed: BSE liquidity 495 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "IIFL",
+      "nseKey": "NSE_EQ|INE530B01024",
+      "bseKey": "BSE_EQ|INE530B01024",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 470.85,
+        "bseLTP": 470.1,
+        "pct": 0.0015954052329291638,
+        "nseLiquidity": 609,
+        "bseLiquidity": 617,
+        "nseSpreadPct": 0.053101104502973666,
+        "bseSpreadPct": 0.1593879502709595,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 609 below minimum 1000",
+          "BSE liquidity 617 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 609 below minimum 1000, BSE liquidity 617 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "SONACOMS",
+      "nseKey": "NSE_EQ|INE073K01018",
+      "bseKey": "BSE_EQ|INE073K01018",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 480.55,
+        "bseLTP": 480.3,
+        "pct": 0.0005205080158234437,
+        "nseLiquidity": 1050,
+        "bseLiquidity": 99,
+        "nseSpreadPct": 0.020818153429783676,
+        "bseSpreadPct": 0.052050801582344375,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "BSE liquidity 99 below minimum 1000"
+        ],
+        "message": "Quality check failed: BSE liquidity 99 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "DABUR",
+      "nseKey": "NSE_EQ|INE016A01026",
+      "bseKey": "BSE_EQ|INE016A01026",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 486.3,
+        "bseLTP": 486.6,
+        "pct": 0.000616903146206069,
+        "nseLiquidity": 2422,
+        "bseLiquidity": 355,
+        "nseSpreadPct": 0.010281719103436431,
+        "bseSpreadPct": 0.061696658097688706,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "BSE liquidity 355 below minimum 1000"
+        ],
+        "message": "Quality check failed: BSE liquidity 355 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "GRANULES",
+      "nseKey": "NSE_EQ|INE101D01020",
+      "bseKey": "BSE_EQ|INE101D01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 489.6,
+        "bseLTP": 489.5,
+        "diff": 0.10000000000002274,
+        "pct": 0.00020429009193058783,
+        "threshold": 0.0005,
+        "message": "Price difference 0.020% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "JSWENERGY",
+      "nseKey": "NSE_EQ|INE121E01018",
+      "bseKey": "BSE_EQ|INE121E01018",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 522.3,
+        "bseLTP": 522.95,
+        "pct": 0.001244495500670287,
+        "nseLiquidity": 1414,
+        "bseLiquidity": 660,
+        "nseSpreadPct": 0.01915708812260972,
+        "bseSpreadPct": 0.0861656294878019,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "BSE liquidity 660 below minimum 1000"
+        ],
+        "message": "Quality check failed: BSE liquidity 660 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "KALYANKJIL",
+      "nseKey": "NSE_EQ|INE303R01014",
+      "bseKey": "BSE_EQ|INE303R01014",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 558.65,
+        "bseLTP": 559.35,
+        "pct": 0.0012530206748412164,
+        "nseLiquidity": 1360,
+        "bseLiquidity": 847,
+        "nseSpreadPct": 0.04475073838718339,
+        "bseSpreadPct": 0.08058017727637778,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "BSE liquidity 847 below minimum 1000"
+        ],
+        "message": "Quality check failed: BSE liquidity 847 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "CHAMBLFERT",
+      "nseKey": "NSE_EQ|INE085A01013",
+      "bseKey": "BSE_EQ|INE085A01013",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 564.3,
+        "bseLTP": 563.95,
+        "pct": 0.0006206223956022857,
+        "nseLiquidity": 1839,
+        "bseLiquidity": 378,
+        "nseSpreadPct": 0.035457849481437015,
+        "bseSpreadPct": 0.07979430800601679,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "BSE liquidity 378 below minimum 1000"
+        ],
+        "message": "Quality check failed: BSE liquidity 378 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "AMBUJACEM",
+      "nseKey": "NSE_EQ|INE079A01024",
+      "bseKey": "BSE_EQ|INE079A01024",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 580.65,
+        "bseLTP": 580.6,
+        "diff": 0.049999999999954525,
+        "pct": 0.00008611780916285657,
+        "threshold": 0.0005,
+        "message": "Price difference 0.009% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "nseKey": "NSE_EQ|INE115A01026",
+      "bseKey": "BSE_EQ|INE115A01026",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 612.5,
+        "bseLTP": 613.25,
+        "pct": 0.0012244897959183673,
+        "nseLiquidity": 958,
+        "bseLiquidity": 250,
+        "nseSpreadPct": 0.024489795918363633,
+        "bseSpreadPct": 0.08163931749530573,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 958 below minimum 1000",
+          "BSE liquidity 250 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 958 below minimum 1000, BSE liquidity 250 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "INDIANB",
+      "nseKey": "NSE_EQ|INE562A01011",
+      "bseKey": "BSE_EQ|INE562A01011",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 642,
+        "bseLTP": 641.9,
+        "diff": 0.10000000000002274,
+        "pct": 0.0001557875058420669,
+        "threshold": 0.0005,
+        "message": "Price difference 0.016% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "UPL",
+      "nseKey": "NSE_EQ|INE628A01036",
+      "bseKey": "BSE_EQ|INE628A01036",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 661.15,
+        "bseLTP": 661,
+        "diff": 0.14999999999997726,
+        "pct": 0.00022692889561267362,
+        "threshold": 0.0005,
+        "message": "Price difference 0.023% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ATGL",
+      "nseKey": "NSE_EQ|INE399L01023",
+      "bseKey": "BSE_EQ|INE399L01023",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 679,
+        "bseLTP": 679.45,
+        "pct": 0.0006627393225332039,
+        "nseLiquidity": 934,
+        "bseLiquidity": 447,
+        "nseSpreadPct": 0.044202151171350304,
+        "bseSpreadPct": 0.06631788372265059,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 934 below minimum 1000",
+          "BSE liquidity 447 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 934 below minimum 1000, BSE liquidity 447 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "SYNGENE",
+      "nseKey": "NSE_EQ|INE398R01022",
+      "bseKey": "BSE_EQ|INE398R01022",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 635.5,
+        "bseLTP": 636.4,
+        "pct": 0.0014162077104641656,
+        "nseLiquidity": 715,
+        "bseLiquidity": 215,
+        "nseSpreadPct": 0.015735641227383593,
+        "bseSpreadPct": 0.1259346713892097,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 715 below minimum 1000",
+          "BSE liquidity 215 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 715 below minimum 1000, BSE liquidity 215 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ICICIPRULI",
+      "nseKey": "NSE_EQ|INE726G01019",
+      "bseKey": "BSE_EQ|INE726G01019",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 663.45,
+        "bseLTP": 663.25,
+        "diff": 0.20000000000004547,
+        "pct": 0.0003015454202789981,
+        "threshold": 0.0005,
+        "message": "Price difference 0.030% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "CGPOWER",
+      "nseKey": "NSE_EQ|INE067A01029",
+      "bseKey": "BSE_EQ|INE067A01029",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 681.55,
+        "bseLTP": 681.5,
+        "diff": 0.049999999999954525,
+        "pct": 0.00007336757153331552,
+        "threshold": 0.0005,
+        "message": "Price difference 0.007% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "nseKey": "NSE_EQ|INE947Q01028",
+      "bseKey": "BSE_EQ|INE947Q01028",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 732.45,
+        "bseLTP": 732.8,
+        "diff": 0.34999999999990905,
+        "pct": 0.00047784831729115847,
+        "threshold": 0.0005,
+        "message": "Price difference 0.048% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "TATAMOTORS",
+      "nseKey": "NSE_EQ|INE155A01022",
+      "bseKey": "BSE_EQ|INE155A01022",
+      "rejectionReason": "NO_PROFIT_AFTER_DEDUCTIONS",
+      "details": {
+        "nseLTP": 693.5,
+        "bseLTP": 693.05,
+        "pct": 0.0006493038020345509,
+        "buyPrice": 693.4,
+        "sellPrice": 693.3,
+        "actualProfit": -0.10000000000002274,
+        "quantity": 7210,
+        "grossProfit": -721.0000000001639,
+        "totalDeductions": 3868.216378,
+        "netProfit": -4589.216378000164,
+        "deductions": {
+          "totalBrokerage": 40,
+          "stt": 2499.3465,
+          "totalExchangeCharge": 529.899671,
+          "sebiCharge": 9.998107000000001,
+          "gstOnBrokerage": 7.199999999999999,
+          "stampDuty": 749.9120999999999,
+          "dpCharges": 31.86
+        },
+        "message": "Net profit ₹-4589.22 after deductions ₹3868.22"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "HINDALCO",
+      "nseKey": "NSE_EQ|INE038A01020",
+      "bseKey": "BSE_EQ|INE038A01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 687.3,
+        "bseLTP": 687.4,
+        "diff": 0.10000000000002274,
+        "pct": 0.00014549687181728902,
+        "threshold": 0.0005,
+        "message": "Price difference 0.015% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "JSL",
+      "nseKey": "NSE_EQ|INE220G01021",
+      "bseKey": "BSE_EQ|INE220G01021",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 704.05,
+        "bseLTP": 703.8,
+        "diff": 0.25,
+        "pct": 0.0003552145495879511,
+        "threshold": 0.0005,
+        "message": "Price difference 0.036% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "nseKey": "NSE_EQ|INE721A01047",
+      "bseKey": "BSE_EQ|INE721A01047",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 703.8,
+        "bseLTP": 704.2,
+        "pct": 0.000568343279340851,
+        "nseLiquidity": 858,
+        "bseLiquidity": 532,
+        "nseSpreadPct": 0.035521454958795114,
+        "bseSpreadPct": 0.09238203524729637,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 858 below minimum 1000",
+          "BSE liquidity 532 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 858 below minimum 1000, BSE liquidity 532 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "TATATECH",
+      "nseKey": "NSE_EQ|INE142M01025",
+      "bseKey": "BSE_EQ|INE142M01025",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 714.45,
+        "bseLTP": 714.05,
+        "pct": 0.0005601848610042588,
+        "nseLiquidity": 1524,
+        "bseLiquidity": 600,
+        "nseSpreadPct": 0.00699888017918088,
+        "bseSpreadPct": 0.09103003991318409,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "BSE liquidity 600 below minimum 1000"
+        ],
+        "message": "Quality check failed: BSE liquidity 600 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "JUBLFOOD",
+      "nseKey": "NSE_EQ|INE797F01020",
+      "bseKey": "BSE_EQ|INE797F01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 717.25,
+        "bseLTP": 717.35,
+        "diff": 0.10000000000002274,
+        "pct": 0.00013942140118511362,
+        "threshold": 0.0005,
+        "message": "Price difference 0.014% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "MARICO",
+      "nseKey": "NSE_EQ|INE196A01026",
+      "bseKey": "BSE_EQ|INE196A01026",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 725,
+        "bseLTP": 724.5,
+        "pct": 0.0006901311249137336,
+        "nseLiquidity": 282,
+        "bseLiquidity": 190,
+        "nseSpreadPct": 0.034482758620689655,
+        "bseSpreadPct": 0.10348395998620215,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 282 below minimum 1000",
+          "BSE liquidity 190 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 282 below minimum 1000, BSE liquidity 190 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "PGEL",
+      "nseKey": "NSE_EQ|INE457L01029",
+      "bseKey": "BSE_EQ|INE457L01029",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 744.1,
+        "bseLTP": 744,
+        "diff": 0.10000000000002274,
+        "pct": 0.0001344086021505682,
+        "threshold": 0.0005,
+        "message": "Price difference 0.013% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "CONCOR",
+      "nseKey": "NSE_EQ|INE111A01025",
+      "bseKey": "BSE_EQ|INE111A01025",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 753.3,
+        "bseLTP": 754.1,
+        "pct": 0.0010619938935352029,
+        "nseLiquidity": 465,
+        "bseLiquidity": 366,
+        "nseSpreadPct": 0.006637461834603507,
+        "bseSpreadPct": 0.07965482907401564,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 465 below minimum 1000",
+          "BSE liquidity 366 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 465 below minimum 1000, BSE liquidity 366 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "IRCTC",
+      "nseKey": "NSE_EQ|INE335Y01020",
+      "bseKey": "BSE_EQ|INE335Y01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 777.15,
+        "bseLTP": 777.2,
+        "diff": 0.05000000000006821,
+        "pct": 0.00006433764395556612,
+        "threshold": 0.0005,
+        "message": "Price difference 0.006% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "INDHOTEL",
+      "nseKey": "NSE_EQ|INE053A01029",
+      "bseKey": "BSE_EQ|INE053A01029",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 762.6,
+        "bseLTP": 762.15,
+        "pct": 0.0005904349537493216,
+        "nseLiquidity": 1633,
+        "bseLiquidity": 488,
+        "nseSpreadPct": 0.02623294858342674,
+        "bseSpreadPct": 0.065603883749918,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "BSE liquidity 488 below minimum 1000"
+        ],
+        "message": "Quality check failed: BSE liquidity 488 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "FORTIS",
+      "nseKey": "NSE_EQ|INE061F01013",
+      "bseKey": "BSE_EQ|INE061F01013",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 784.35,
+        "bseLTP": 785.2,
+        "pct": 0.0010836998788806306,
+        "nseLiquidity": 316,
+        "bseLiquidity": 212,
+        "nseSpreadPct": 0.025498820679534875,
+        "bseSpreadPct": 0.13392003061030142,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 316 below minimum 1000",
+          "BSE liquidity 212 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 316 below minimum 1000, BSE liquidity 212 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "SBIN",
+      "nseKey": "NSE_EQ|INE062A01020",
+      "bseKey": "BSE_EQ|INE062A01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 817.4,
+        "bseLTP": 817.5,
+        "diff": 0.10000000000002274,
+        "pct": 0.00012233912405189962,
+        "threshold": 0.0005,
+        "message": "Price difference 0.012% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "nseKey": "NSE_EQ|INE795G01014",
+      "bseKey": "BSE_EQ|INE795G01014",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 816.4,
+        "bseLTP": 816.35,
+        "diff": 0.049999999999954525,
+        "pct": 0.00006124823911306979,
+        "threshold": 0.0005,
+        "message": "Price difference 0.006% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "AUBANK",
+      "nseKey": "NSE_EQ|INE949L01017",
+      "bseKey": "BSE_EQ|INE949L01017",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 829.6,
+        "bseLTP": 829.4,
+        "diff": 0.20000000000004547,
+        "pct": 0.00024113817217270977,
+        "threshold": 0.0005,
+        "message": "Price difference 0.024% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "nseKey": "NSE_EQ|INE095A01012",
+      "bseKey": "BSE_EQ|INE095A01012",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 877.05,
+        "bseLTP": 876.85,
+        "diff": 0.1999999999999318,
+        "pct": 0.00022808918287042456,
+        "threshold": 0.0005,
+        "message": "Price difference 0.023% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "DLF",
+      "nseKey": "NSE_EQ|INE271C01023",
+      "bseKey": "BSE_EQ|INE271C01023",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 848.5,
+        "bseLTP": 848,
+        "pct": 0.0005896226415094339,
+        "nseLiquidity": 1085,
+        "bseLiquidity": 567,
+        "nseSpreadPct": 0.011786892975014467,
+        "bseSpreadPct": 0.10022403018512237,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "BSE liquidity 567 below minimum 1000"
+        ],
+        "message": "Quality check failed: BSE liquidity 567 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ADANIENSOL",
+      "nseKey": "NSE_EQ|INE931S01010",
+      "bseKey": "BSE_EQ|INE931S01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 881.7,
+        "bseLTP": 882,
+        "diff": 0.2999999999999545,
+        "pct": 0.00034025178632182657,
+        "threshold": 0.0005,
+        "message": "Price difference 0.034% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "PAYTM",
+      "nseKey": "NSE_EQ|INE982J01020",
+      "bseKey": "BSE_EQ|INE982J01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 925.05,
+        "bseLTP": 925.4,
+        "diff": 0.35000000000002274,
+        "pct": 0.0003783579265985868,
+        "threshold": 0.0005,
+        "message": "Price difference 0.038% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "TATACHEM",
+      "nseKey": "NSE_EQ|INE092A01019",
+      "bseKey": "BSE_EQ|INE092A01019",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 936.2,
+        "bseLTP": 936.95,
+        "pct": 0.0008011108737449263,
+        "nseLiquidity": 340,
+        "bseLiquidity": 237,
+        "nseSpreadPct": 0.037385174108086845,
+        "bseSpreadPct": 0.05341880341880342,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 340 below minimum 1000",
+          "BSE liquidity 237 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 340 below minimum 1000, BSE liquidity 237 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "TITAGARH",
+      "nseKey": "NSE_EQ|INE615H01020",
+      "bseKey": "BSE_EQ|INE615H01020",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 953.95,
+        "bseLTP": 953.2,
+        "pct": 0.0007868233319345363,
+        "nseLiquidity": 351,
+        "bseLiquidity": 266,
+        "nseSpreadPct": 0.041961709939677655,
+        "bseSpreadPct": 0.08392341987935531,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 351 below minimum 1000",
+          "BSE liquidity 266 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 351 below minimum 1000, BSE liquidity 266 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "nseKey": "NSE_EQ|INE296A01032",
+      "bseKey": "BSE_EQ|INE296A01032",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 934.85,
+        "bseLTP": 934.55,
+        "diff": 0.3000000000000682,
+        "pct": 0.0003210101118185953,
+        "threshold": 0.0005,
+        "message": "Price difference 0.032% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "JINDALSTEL",
+      "nseKey": "NSE_EQ|INE749A01030",
+      "bseKey": "BSE_EQ|INE749A01030",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 941.5,
+        "bseLTP": 940.35,
+        "pct": 0.0012229489020045485,
+        "nseLiquidity": 257,
+        "bseLiquidity": 399,
+        "nseSpreadPct": 0.03719052172989297,
+        "bseSpreadPct": 0.14882534282980517,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 257 below minimum 1000",
+          "BSE liquidity 399 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 257 below minimum 1000, BSE liquidity 399 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "LICI",
+      "nseKey": "NSE_EQ|INE0J1Y01017",
+      "bseKey": "BSE_EQ|INE0J1Y01017",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 973.35,
+        "bseLTP": 973.7,
+        "diff": 0.35000000000002274,
+        "pct": 0.00035958288385475187,
+        "threshold": 0.0005,
+        "message": "Price difference 0.036% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "SBICARD",
+      "nseKey": "NSE_EQ|INE018E01016",
+      "bseKey": "BSE_EQ|INE018E01016",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 936.55,
+        "bseLTP": 936.85,
+        "diff": 0.3000000000000682,
+        "pct": 0.00032032459559027093,
+        "threshold": 0.0005,
+        "message": "Price difference 0.032% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "nseKey": "NSE_EQ|INE010B01027",
+      "bseKey": "BSE_EQ|INE010B01027",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 988.65,
+        "bseLTP": 988.2,
+        "diff": 0.4499999999999318,
+        "pct": 0.00045537340619300926,
+        "threshold": 0.0005,
+        "message": "Price difference 0.046% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ADANIGREEN",
+      "nseKey": "NSE_EQ|INE364U01010",
+      "bseKey": "BSE_EQ|INE364U01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1027.6,
+        "bseLTP": 1027.5,
+        "diff": 0.09999999999990905,
+        "pct": 0.0000973236009731475,
+        "threshold": 0.0005,
+        "message": "Price difference 0.010% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "nseKey": "NSE_EQ|INE019A01038",
+      "bseKey": "BSE_EQ|INE019A01038",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1022.1,
+        "bseLTP": 1022,
+        "diff": 0.10000000000002274,
+        "pct": 0.00009784735812135297,
+        "threshold": 0.0005,
+        "message": "Price difference 0.010% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "UNOMINDA",
+      "nseKey": "NSE_EQ|INE405E01023",
+      "bseKey": "BSE_EQ|INE405E01023",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1091.4,
+        "bseLTP": 1091.8,
+        "diff": 0.3999999999998636,
+        "pct": 0.00036650174088314415,
+        "threshold": 0.0005,
+        "message": "Price difference 0.037% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "PNBHOUSING",
+      "nseKey": "NSE_EQ|INE572E01012",
+      "bseKey": "BSE_EQ|INE572E01012",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1105.2,
+        "bseLTP": 1105.65,
+        "diff": 0.4500000000000455,
+        "pct": 0.00040716612377854274,
+        "threshold": 0.0005,
+        "message": "Price difference 0.041% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "nseKey": "NSE_EQ|INE406A01037",
+      "bseKey": "BSE_EQ|INE406A01037",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1120.6,
+        "bseLTP": 1121,
+        "diff": 0.40000000000009095,
+        "pct": 0.0003569516330538024,
+        "threshold": 0.0005,
+        "message": "Price difference 0.036% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "TATACONSUM",
+      "nseKey": "NSE_EQ|INE192A01025",
+      "bseKey": "BSE_EQ|INE192A01025",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1094.9,
+        "bseLTP": 1095.45,
+        "pct": 0.0005023289798154667,
+        "nseLiquidity": 705,
+        "bseLiquidity": 257,
+        "nseSpreadPct": 0.018268176835955927,
+        "bseSpreadPct": 0.10509001187974878,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 705 below minimum 1000",
+          "BSE liquidity 257 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 705 below minimum 1000, BSE liquidity 257 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "PEL",
+      "nseKey": "NSE_EQ|INE140A01024",
+      "bseKey": "BSE_EQ|INE140A01024",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1158.3,
+        "bseLTP": 1157.7,
+        "pct": 0.0005182689816013726,
+        "nseLiquidity": 360,
+        "bseLiquidity": 67,
+        "nseSpreadPct": 0.043166709833376504,
+        "bseSpreadPct": 0.15979270136038948,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 360 below minimum 1000",
+          "BSE liquidity 67 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 360 below minimum 1000, BSE liquidity 67 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "GODREJCP",
+      "nseKey": "NSE_EQ|INE102D01028",
+      "bseKey": "BSE_EQ|INE102D01028",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1174.2,
+        "bseLTP": 1174.9,
+        "pct": 0.0005961505706012991,
+        "nseLiquidity": 546,
+        "bseLiquidity": 48,
+        "nseSpreadPct": 0.025549310168621574,
+        "bseSpreadPct": 0.1150257742938618,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 546 below minimum 1000",
+          "BSE liquidity 48 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 546 below minimum 1000, BSE liquidity 48 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "AXISBANK",
+      "nseKey": "NSE_EQ|INE238A01034",
+      "bseKey": "BSE_EQ|INE238A01034",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1179.6,
+        "bseLTP": 1180.05,
+        "diff": 0.4500000000000455,
+        "pct": 0.0003814852492370681,
+        "threshold": 0.0005,
+        "message": "Price difference 0.038% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "nseKey": "NSE_EQ|INE027H01010",
+      "bseKey": "BSE_EQ|INE027H01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1295,
+        "bseLTP": 1294.5,
+        "diff": 0.5,
+        "pct": 0.0003862495171881035,
+        "threshold": 0.0005,
+        "message": "Price difference 0.039% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "KPITTECH",
+      "nseKey": "NSE_EQ|INE04I401011",
+      "bseKey": "BSE_EQ|INE04I401011",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1250,
+        "bseLTP": 1250.7,
+        "pct": 0.0005600000000000364,
+        "nseLiquidity": 1013,
+        "bseLiquidity": 118,
+        "nseSpreadPct": 0.016002560409669186,
+        "bseSpreadPct": 0.05600000000000364,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "BSE liquidity 118 below minimum 1000"
+        ],
+        "message": "Quality check failed: BSE liquidity 118 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "BHARATFORG",
+      "nseKey": "NSE_EQ|INE465A01025",
+      "bseKey": "BSE_EQ|INE465A01025",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1305.7,
+        "bseLTP": 1304.6,
+        "pct": 0.0008431703204048263,
+        "nseLiquidity": 730,
+        "bseLiquidity": 71,
+        "nseSpreadPct": 0.04597348862157202,
+        "bseSpreadPct": 0.10345620354049422,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 730 below minimum 1000",
+          "BSE liquidity 71 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 730 below minimum 1000, BSE liquidity 71 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "CYIENT",
+      "nseKey": "NSE_EQ|INE136B01020",
+      "bseKey": "BSE_EQ|INE136B01020",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1293,
+        "bseLTP": 1293.65,
+        "pct": 0.0005027068832173944,
+        "nseLiquidity": 230,
+        "bseLiquidity": 120,
+        "nseSpreadPct": 0.023207240659082116,
+        "bseSpreadPct": 0.11608559377781216,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 230 below minimum 1000",
+          "BSE liquidity 120 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 230 below minimum 1000, BSE liquidity 120 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "VOLTAS",
+      "nseKey": "NSE_EQ|INE226A01021",
+      "bseKey": "BSE_EQ|INE226A01021",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1322.4,
+        "bseLTP": 1321.1,
+        "pct": 0.0009840284611310134,
+        "nseLiquidity": 676,
+        "bseLiquidity": 166,
+        "nseSpreadPct": 0.030257186081701283,
+        "bseSpreadPct": 0.0378343611668117,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 676 below minimum 1000",
+          "BSE liquidity 166 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 676 below minimum 1000, BSE liquidity 166 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "DRREDDY",
+      "nseKey": "NSE_EQ|INE089A01031",
+      "bseKey": "BSE_EQ|INE089A01031",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1281.7,
+        "bseLTP": 1282.75,
+        "pct": 0.0008192244675040607,
+        "nseLiquidity": 1046,
+        "bseLiquidity": 33,
+        "nseSpreadPct": 0.03901068892876648,
+        "bseSpreadPct": 0.05850234009360375,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "BSE liquidity 33 below minimum 1000"
+        ],
+        "message": "Quality check failed: BSE liquidity 33 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "KFINTECH",
+      "nseKey": "NSE_EQ|INE138Y01010",
+      "bseKey": "BSE_EQ|INE138Y01010",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1338.2,
+        "bseLTP": 1339.45,
+        "pct": 0.000934090569421611,
+        "nseLiquidity": 775,
+        "bseLiquidity": 320,
+        "nseSpreadPct": 0.04483634733223053,
+        "bseSpreadPct": 0.15702695629417404,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 775 below minimum 1000",
+          "BSE liquidity 320 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 775 below minimum 1000, BSE liquidity 320 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "nseKey": "NSE_EQ|INE742F01042",
+      "bseKey": "BSE_EQ|INE742F01042",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1450,
+        "bseLTP": 1449.5,
+        "diff": 0.5,
+        "pct": 0.00034494653328734045,
+        "threshold": 0.0005,
+        "message": "Price difference 0.034% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "nseKey": "NSE_EQ|INE090A01021",
+      "bseKey": "BSE_EQ|INE090A01021",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1443,
+        "bseLTP": 1443.4,
+        "diff": 0.40000000000009095,
+        "pct": 0.0002772002772003402,
+        "threshold": 0.0005,
+        "message": "Price difference 0.028% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "LODHA",
+      "nseKey": "NSE_EQ|INE670K01029",
+      "bseKey": "BSE_EQ|INE670K01029",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1378,
+        "bseLTP": 1379.2,
+        "pct": 0.0008708272859216585,
+        "nseLiquidity": 418,
+        "bseLiquidity": 29,
+        "nseSpreadPct": 0.029027576197394118,
+        "bseSpreadPct": 0.10887711403063077,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 418 below minimum 1000",
+          "BSE liquidity 29 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 418 below minimum 1000, BSE liquidity 29 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "UNITDSPR",
+      "nseKey": "NSE_EQ|INE854D01024",
+      "bseKey": "BSE_EQ|INE854D01024",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1416.2,
+        "bseLTP": 1417.25,
+        "pct": 0.0007414207032904635,
+        "nseLiquidity": 798,
+        "bseLiquidity": 141,
+        "nseSpreadPct": 0.04236689733087904,
+        "bseSpreadPct": 0.028232636928295526,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 798 below minimum 1000",
+          "BSE liquidity 141 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 798 below minimum 1000, BSE liquidity 141 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "MGL",
+      "nseKey": "NSE_EQ|INE002S01010",
+      "bseKey": "BSE_EQ|INE002S01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1480.3,
+        "bseLTP": 1480.6,
+        "diff": 0.2999999999999545,
+        "pct": 0.00020266162264402792,
+        "threshold": 0.0005,
+        "message": "Price difference 0.020% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "TORNTPOWER",
+      "nseKey": "NSE_EQ|INE813H01021",
+      "bseKey": "BSE_EQ|INE813H01021",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1458.2,
+        "bseLTP": 1459.65,
+        "pct": 0.0009943766287203713,
+        "nseLiquidity": 315,
+        "bseLiquidity": 33,
+        "nseSpreadPct": 0.041146619119456114,
+        "bseSpreadPct": 0.09943766287203713,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 315 below minimum 1000",
+          "BSE liquidity 33 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 315 below minimum 1000, BSE liquidity 33 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "RELIANCE",
+      "nseKey": "NSE_EQ|INE002A01018",
+      "bseKey": "BSE_EQ|INE002A01018",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1513.7,
+        "bseLTP": 1513.75,
+        "diff": 0.049999999999954525,
+        "pct": 0.00003303164431522397,
+        "threshold": 0.0005,
+        "message": "Price difference 0.003% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "CIPLA",
+      "nseKey": "NSE_EQ|INE059A01026",
+      "bseKey": "BSE_EQ|INE059A01026",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1499.6,
+        "bseLTP": 1500.5,
+        "pct": 0.0006001600426781082,
+        "nseLiquidity": 435,
+        "bseLiquidity": 49,
+        "nseSpreadPct": 0.006668889629870561,
+        "bseSpreadPct": 0.04334778259420413,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 435 below minimum 1000",
+          "BSE liquidity 49 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 435 below minimum 1000, BSE liquidity 49 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "NAUKRI",
+      "nseKey": "NSE_EQ|INE663F01032",
+      "bseKey": "BSE_EQ|INE663F01032",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1479,
+        "bseLTP": 1479.05,
+        "diff": 0.049999999999954525,
+        "pct": 0.000033806626098684604,
+        "threshold": 0.0005,
+        "message": "Price difference 0.003% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "ASTRAL",
+      "nseKey": "NSE_EQ|INE006I01046",
+      "bseKey": "BSE_EQ|INE006I01046",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1502.3,
+        "bseLTP": 1501.95,
+        "diff": 0.34999999999990905,
+        "pct": 0.000233030393821305,
+        "threshold": 0.0005,
+        "message": "Price difference 0.023% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "HAVELLS",
+      "nseKey": "NSE_EQ|INE176B01034",
+      "bseKey": "BSE_EQ|INE176B01034",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1558.1,
+        "bseLTP": 1558.5,
+        "diff": 0.40000000000009095,
+        "pct": 0.00025672293177593926,
+        "threshold": 0.0005,
+        "message": "Price difference 0.026% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "INFY",
+      "nseKey": "NSE_EQ|INE009A01021",
+      "bseKey": "BSE_EQ|INE009A01021",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1607.7,
+        "bseLTP": 1607.35,
+        "diff": 0.3500000000001364,
+        "pct": 0.00021774971225939368,
+        "threshold": 0.0005,
+        "message": "Price difference 0.022% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "CHOLAFIN",
+      "nseKey": "NSE_EQ|INE121A01024",
+      "bseKey": "BSE_EQ|INE121A01024",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1595.9,
+        "bseLTP": 1596,
+        "diff": 0.09999999999990905,
+        "pct": 0.00006266056770468642,
+        "threshold": 0.0005,
+        "message": "Price difference 0.006% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "PHOENIXLTD",
+      "nseKey": "NSE_EQ|INE211B01039",
+      "bseKey": "BSE_EQ|INE211B01039",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1549.3,
+        "bseLTP": 1548.4,
+        "pct": 0.0005812451562902761,
+        "nseLiquidity": 161,
+        "bseLiquidity": 80,
+        "nseSpreadPct": 0.01936733376371559,
+        "bseSpreadPct": 0.11947431302269423,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 161 below minimum 1000",
+          "BSE liquidity 80 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 161 below minimum 1000, BSE liquidity 80 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "MFSL",
+      "nseKey": "NSE_EQ|INE180A01020",
+      "bseKey": "BSE_EQ|INE180A01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1662.1,
+        "bseLTP": 1662.9,
+        "diff": 0.8000000000001819,
+        "pct": 0.00048131881354923406,
+        "threshold": 0.0005,
+        "message": "Price difference 0.048% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "PATANJALI",
+      "nseKey": "NSE_EQ|INE619A01035",
+      "bseKey": "BSE_EQ|INE619A01035",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1645,
+        "bseLTP": 1645,
+        "diff": 0,
+        "pct": 0,
+        "threshold": 0.0005,
+        "message": "Price difference 0.000% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "BLUESTARCO",
+      "nseKey": "NSE_EQ|INE472A01039",
+      "bseKey": "BSE_EQ|INE472A01039",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1655.2,
+        "bseLTP": 1655.4,
+        "diff": 0.20000000000004547,
+        "pct": 0.00012083131947803617,
+        "threshold": 0.0005,
+        "message": "Price difference 0.012% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "nseKey": "NSE_EQ|INE044A01036",
+      "bseKey": "BSE_EQ|INE044A01036",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1663.7,
+        "bseLTP": 1663.85,
+        "diff": 0.14999999999986358,
+        "pct": 0.00009016048566440078,
+        "threshold": 0.0005,
+        "message": "Price difference 0.009% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.737Z"
+    },
+    {
+      "symbol": "TATACOMM",
+      "nseKey": "NSE_EQ|INE151A01013",
+      "bseKey": "BSE_EQ|INE151A01013",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1703.2,
+        "bseLTP": 1701.6,
+        "pct": 0.0009402914903620924,
+        "nseLiquidity": 436,
+        "bseLiquidity": 62,
+        "nseSpreadPct": 0.029356505401596993,
+        "bseSpreadPct": 0.09986488868002383,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 436 below minimum 1000",
+          "BSE liquidity 62 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 436 below minimum 1000, BSE liquidity 62 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "TECHM",
+      "nseKey": "NSE_EQ|INE669C01036",
+      "bseKey": "BSE_EQ|INE669C01036",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1680.7,
+        "bseLTP": 1680.85,
+        "diff": 0.14999999999986358,
+        "pct": 0.00008924852739921674,
+        "threshold": 0.0005,
+        "message": "Price difference 0.009% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "PRESTIGE",
+      "nseKey": "NSE_EQ|INE811K01011",
+      "bseKey": "BSE_EQ|INE811K01011",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1655,
+        "bseLTP": 1654.4,
+        "diff": 0.599999999999909,
+        "pct": 0.00036266924564791404,
+        "threshold": 0.0005,
+        "message": "Price difference 0.036% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "HCLTECH",
+      "nseKey": "NSE_EQ|INE860A01027",
+      "bseKey": "BSE_EQ|INE860A01027",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1733.2,
+        "bseLTP": 1733.8,
+        "diff": 0.599999999999909,
+        "pct": 0.00034618047542113374,
+        "threshold": 0.0005,
+        "message": "Price difference 0.035% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "GLENMARK",
+      "nseKey": "NSE_EQ|INE935A01035",
+      "bseKey": "BSE_EQ|INE935A01035",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1747.8,
+        "bseLTP": 1745.95,
+        "pct": 0.001059595062859709,
+        "nseLiquidity": 133,
+        "bseLiquidity": 22,
+        "nseSpreadPct": 0.03434065934065413,
+        "bseSpreadPct": 0.08304220835003984,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 133 below minimum 1000",
+          "BSE liquidity 22 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 133 below minimum 1000, BSE liquidity 22 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "APLAPOLLO",
+      "nseKey": "NSE_EQ|INE702C01027",
+      "bseKey": "BSE_EQ|INE702C01027",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1725.2,
+        "bseLTP": 1726,
+        "diff": 0.7999999999999545,
+        "pct": 0.0004637143519591668,
+        "threshold": 0.0005,
+        "message": "Price difference 0.046% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "BDL",
+      "nseKey": "NSE_EQ|INE171Z01026",
+      "bseKey": "BSE_EQ|INE171Z01026",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1997.4,
+        "bseLTP": 1996.85,
+        "diff": 0.5500000000001819,
+        "pct": 0.0002754338082480817,
+        "threshold": 0.0005,
+        "message": "Price difference 0.028% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "POLICYBZR",
+      "nseKey": "NSE_EQ|INE417T01026",
+      "bseKey": "BSE_EQ|INE417T01026",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1808.5,
+        "bseLTP": 1808.85,
+        "diff": 0.34999999999990905,
+        "pct": 0.00019353055017965666,
+        "threshold": 0.0005,
+        "message": "Price difference 0.019% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "SBILIFE",
+      "nseKey": "NSE_EQ|INE123W01016",
+      "bseKey": "BSE_EQ|INE123W01016",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1850.7,
+        "bseLTP": 1851.75,
+        "pct": 0.0005673528934997322,
+        "nseLiquidity": 102,
+        "bseLiquidity": 49,
+        "nseSpreadPct": 0.027009507346585995,
+        "bseSpreadPct": 0.11080182687889925,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 102 below minimum 1000",
+          "BSE liquidity 49 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 102 below minimum 1000, BSE liquidity 49 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "ACC",
+      "nseKey": "NSE_EQ|INE012A01025",
+      "bseKey": "BSE_EQ|INE012A01025",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 1924,
+        "bseLTP": 1922.6,
+        "pct": 0.0007281805887860663,
+        "nseLiquidity": 77,
+        "bseLiquidity": 93,
+        "nseSpreadPct": 0.04680187207488772,
+        "bseSpreadPct": 0.1248666788064874,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 77 below minimum 1000",
+          "BSE liquidity 93 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 77 below minimum 1000, BSE liquidity 93 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "COFORGE",
+      "nseKey": "NSE_EQ|INE591G01025",
+      "bseKey": "BSE_EQ|INE591G01025",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1925.6,
+        "bseLTP": 1926.2,
+        "diff": 0.6000000000001364,
+        "pct": 0.0003115911923557003,
+        "threshold": 0.0005,
+        "message": "Price difference 0.031% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "LUPIN",
+      "nseKey": "NSE_EQ|INE326A01037",
+      "bseKey": "BSE_EQ|INE326A01037",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1927.7,
+        "bseLTP": 1927.6,
+        "diff": 0.10000000000013642,
+        "pct": 0.000051877982984092356,
+        "threshold": 0.0005,
+        "message": "Price difference 0.005% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "OBEROIRLTY",
+      "nseKey": "NSE_EQ|INE093I01010",
+      "bseKey": "BSE_EQ|INE093I01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 1932.1,
+        "bseLTP": 1932.75,
+        "diff": 0.650000000000091,
+        "pct": 0.00033642151027384244,
+        "threshold": 0.0005,
+        "message": "Price difference 0.034% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "nseKey": "NSE_EQ|INE397D01024",
+      "bseKey": "BSE_EQ|INE397D01024",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 2025.1,
+        "bseLTP": 2024.85,
+        "diff": 0.25,
+        "pct": 0.00012346593574832703,
+        "threshold": 0.0005,
+        "message": "Price difference 0.012% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "ICICIGI",
+      "nseKey": "NSE_EQ|INE765G01017",
+      "bseKey": "BSE_EQ|INE765G01017",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 2050.7,
+        "bseLTP": 2051.6,
+        "diff": 0.900000000000091,
+        "pct": 0.0004388745306481158,
+        "threshold": 0.0005,
+        "message": "Price difference 0.044% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "nseKey": "NSE_EQ|INE040A01034",
+      "bseKey": "BSE_EQ|INE040A01034",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 2006.2,
+        "bseLTP": 2006,
+        "diff": 0.20000000000004547,
+        "pct": 0.00009970089730809844,
+        "threshold": 0.0005,
+        "message": "Price difference 0.010% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "BAJAJFINSV",
+      "nseKey": "NSE_EQ|INE918I01026",
+      "bseKey": "BSE_EQ|INE918I01026",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 2062.8,
+        "bseLTP": 2063.55,
+        "diff": 0.75,
+        "pct": 0.0003635834787667248,
+        "threshold": 0.0005,
+        "message": "Price difference 0.036% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "M&MFIN",
+      "nseKey": "NSE_EQ|INE774D08MG3",
+      "bseKey": "BSE_EQ|INE774D08MG3",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 2190,
+        "bseLTP": 269.2,
+        "pct": 7.135215453194651,
+        "nseLiquidity": 111,
+        "bseLiquidity": 1655,
+        "nseSpreadPct": 1.3421296296296195,
+        "bseSpreadPct": 0.07429420505200172,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 111 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 111 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "DALBHARAT",
+      "nseKey": "NSE_EQ|INE00R701025",
+      "bseKey": "BSE_EQ|INE00R701025",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 2208.3,
+        "bseLTP": 2209.85,
+        "pct": 0.0007018973871302482,
+        "nseLiquidity": 65,
+        "bseLiquidity": 46,
+        "nseSpreadPct": 0.0407719488991615,
+        "bseSpreadPct": 0.16090286905677953,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 65 below minimum 1000",
+          "BSE liquidity 46 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 65 below minimum 1000, BSE liquidity 46 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "nseKey": "NSE_EQ|INE237A01028",
+      "bseKey": "BSE_EQ|INE237A01028",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 2172.3,
+        "bseLTP": 2173,
+        "diff": 0.6999999999998181,
+        "pct": 0.00032223910141316486,
+        "threshold": 0.0005,
+        "message": "Price difference 0.032% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "nseKey": "NSE_EQ|INE030A01027",
+      "bseKey": "BSE_EQ|INE030A01027",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 2300.2,
+        "bseLTP": 2300,
+        "diff": 0.1999999999998181,
+        "pct": 0.00008695652173905135,
+        "threshold": 0.0005,
+        "message": "Price difference 0.009% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "nseKey": "NSE_EQ|INE021A01026",
+      "bseKey": "BSE_EQ|INE021A01026",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 2371.3,
+        "bseLTP": 2372,
+        "diff": 0.6999999999998181,
+        "pct": 0.00029519672753334375,
+        "threshold": 0.0005,
+        "message": "Price difference 0.030% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "MANKIND",
+      "nseKey": "NSE_EQ|INE634S01028",
+      "bseKey": "BSE_EQ|INE634S01028",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 2299.1,
+        "bseLTP": 2299,
+        "diff": 0.09999999999990905,
+        "pct": 0.000043497172683736,
+        "threshold": 0.0005,
+        "message": "Price difference 0.004% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "COLPAL",
+      "nseKey": "NSE_EQ|INE259A01022",
+      "bseKey": "BSE_EQ|INE259A01022",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 2415.6,
+        "bseLTP": 2415.05,
+        "diff": 0.5499999999997272,
+        "pct": 0.0002277385561374411,
+        "threshold": 0.0005,
+        "message": "Price difference 0.023% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "GODREJPROP",
+      "nseKey": "NSE_EQ|INE484J01027",
+      "bseKey": "BSE_EQ|INE484J01027",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 2349.4,
+        "bseLTP": 2350.75,
+        "pct": 0.0005746147952668379,
+        "nseLiquidity": 116,
+        "bseLiquidity": 94,
+        "nseSpreadPct": 0.03831580739921201,
+        "bseSpreadPct": 0.1363152289669784,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 116 below minimum 1000",
+          "BSE liquidity 94 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 116 below minimum 1000, BSE liquidity 94 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "NESTLEIND",
+      "nseKey": "NSE_EQ|INE239A01024",
+      "bseKey": "BSE_EQ|INE239A01024",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 2463.4,
+        "bseLTP": 2464.7,
+        "pct": 0.0005277259072825068,
+        "nseLiquidity": 190,
+        "bseLiquidity": 94,
+        "nseSpreadPct": 0.04465191800283779,
+        "bseSpreadPct": 0.07105156313438896,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 190 below minimum 1000",
+          "BSE liquidity 94 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 190 below minimum 1000, BSE liquidity 94 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "BALKRISIND",
+      "nseKey": "NSE_EQ|INE787D01026",
+      "bseKey": "BSE_EQ|INE787D01026",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 2447.1,
+        "bseLTP": 2445.6,
+        "pct": 0.0006133464180569186,
+        "nseLiquidity": 116,
+        "bseLiquidity": 62,
+        "nseSpreadPct": 0.0367947669664796,
+        "bseSpreadPct": 0.15137567761071158,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 116 below minimum 1000",
+          "BSE liquidity 62 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 116 below minimum 1000, BSE liquidity 62 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "MUTHOOTFIN",
+      "nseKey": "NSE_EQ|INE414G01012",
+      "bseKey": "BSE_EQ|INE414G01012",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 2614.5,
+        "bseLTP": 2613.8,
+        "diff": 0.6999999999998181,
+        "pct": 0.0002678093197642582,
+        "threshold": 0.0005,
+        "message": "Price difference 0.027% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "ADANIENT",
+      "nseKey": "NSE_EQ|INE423A01024",
+      "bseKey": "BSE_EQ|INE423A01024",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 2630.7,
+        "bseLTP": 2630.65,
+        "diff": 0.04999999999972715,
+        "pct": 0.00001900670936830333,
+        "threshold": 0.0005,
+        "message": "Price difference 0.002% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "MPHASIS",
+      "nseKey": "NSE_EQ|INE356A01018",
+      "bseKey": "BSE_EQ|INE356A01018",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 2864.9,
+        "bseLTP": 2866.7,
+        "pct": 0.0006282941812976812,
+        "nseLiquidity": 26,
+        "bseLiquidity": 15,
+        "nseSpreadPct": 0.03841050352677942,
+        "bseSpreadPct": 0.1187814421464537,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 26 below minimum 1000",
+          "BSE liquidity 15 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 26 below minimum 1000, BSE liquidity 15 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "GRASIM",
+      "nseKey": "NSE_EQ|INE047A01021",
+      "bseKey": "BSE_EQ|INE047A01021",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 2862.5,
+        "bseLTP": 2864.4,
+        "pct": 0.0006637554585153156,
+        "nseLiquidity": 115,
+        "bseLiquidity": 151,
+        "nseSpreadPct": 0.006986899563312423,
+        "bseSpreadPct": 0.11184509454406602,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 115 below minimum 1000",
+          "BSE liquidity 151 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 115 below minimum 1000, BSE liquidity 151 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "ANGELONE",
+      "nseKey": "NSE_EQ|INE732I01013",
+      "bseKey": "BSE_EQ|INE732I01013",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 2924,
+        "bseLTP": 2924.7,
+        "diff": 0.6999999999998181,
+        "pct": 0.00023939808481525927,
+        "threshold": 0.0005,
+        "message": "Price difference 0.024% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "TVSMOTOR",
+      "nseKey": "NSE_EQ|INE494B01023",
+      "bseKey": "BSE_EQ|INE494B01023",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 2934.6,
+        "bseLTP": 2931,
+        "pct": 0.0012282497441146057,
+        "nseLiquidity": 97,
+        "bseLiquidity": 38,
+        "nseSpreadPct": 0.04772781508879542,
+        "bseSpreadPct": 0.0920967356823779,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 97 below minimum 1000",
+          "BSE liquidity 38 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 97 below minimum 1000, BSE liquidity 38 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "TIINDIA",
+      "nseKey": "NSE_EQ|INE974X01010",
+      "bseKey": "BSE_EQ|INE974X01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 3117.3,
+        "bseLTP": 3118.35,
+        "diff": 1.0499999999997272,
+        "pct": 0.00033682994899423446,
+        "threshold": 0.0005,
+        "message": "Price difference 0.034% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "PIDILITIND",
+      "nseKey": "NSE_EQ|INE318A01026",
+      "bseKey": "BSE_EQ|INE318A01026",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 3063.1,
+        "bseLTP": 3065.2,
+        "pct": 0.0006855799680062385,
+        "nseLiquidity": 29,
+        "bseLiquidity": 31,
+        "nseSpreadPct": 0.003264773098266701,
+        "bseSpreadPct": 0.11431557631381259,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 29 below minimum 1000",
+          "BSE liquidity 31 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 29 below minimum 1000, BSE liquidity 31 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "MAZDOCK",
+      "nseKey": "NSE_EQ|INE249Z01020",
+      "bseKey": "BSE_EQ|INE249Z01020",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 3328.5,
+        "bseLTP": 3332.25,
+        "pct": 0.0011266336187471834,
+        "nseLiquidity": 226,
+        "bseLiquidity": 131,
+        "nseSpreadPct": 0.03304791948324798,
+        "bseSpreadPct": 0.06158930449151816,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 226 below minimum 1000",
+          "BSE liquidity 131 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 226 below minimum 1000, BSE liquidity 131 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "SRF",
+      "nseKey": "NSE_EQ|INE647A01010",
+      "bseKey": "BSE_EQ|INE647A01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 3222,
+        "bseLTP": 3221.35,
+        "diff": 0.650000000000091,
+        "pct": 0.0002017787573533118,
+        "threshold": 0.0005,
+        "message": "Price difference 0.020% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "SIEMENS",
+      "nseKey": "NSE_EQ|INE003A01024",
+      "bseKey": "BSE_EQ|INE003A01024",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 3328.5,
+        "bseLTP": 3328,
+        "diff": 0.5,
+        "pct": 0.00015024038461538462,
+        "threshold": 0.0005,
+        "message": "Price difference 0.015% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "M&M",
+      "nseKey": "NSE_EQ|INE101A01026",
+      "bseKey": "BSE_EQ|INE101A01026",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 3214.6,
+        "bseLTP": 3214.55,
+        "diff": 0.04999999999972715,
+        "pct": 0.00001555427664827959,
+        "threshold": 0.0005,
+        "message": "Price difference 0.002% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "TORNTPHARM",
+      "nseKey": "NSE_EQ|INE685A01028",
+      "bseKey": "BSE_EQ|INE685A01028",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 3351.2,
+        "bseLTP": 3353.3,
+        "pct": 0.0006266412031512187,
+        "nseLiquidity": 470,
+        "bseLiquidity": 31,
+        "nseSpreadPct": 0.03582303421099224,
+        "bseSpreadPct": 0.11047909108552628,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 470 below minimum 1000",
+          "BSE liquidity 31 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 470 below minimum 1000, BSE liquidity 31 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "CUMMINSIND",
+      "nseKey": "NSE_EQ|INE298A01020",
+      "bseKey": "BSE_EQ|INE298A01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 3432.1,
+        "bseLTP": 3431,
+        "diff": 1.099999999999909,
+        "pct": 0.0003206062372485891,
+        "threshold": 0.0005,
+        "message": "Price difference 0.032% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "TCS",
+      "nseKey": "NSE_EQ|INE467B01029",
+      "bseKey": "BSE_EQ|INE467B01029",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 3449.5,
+        "bseLTP": 3450.6,
+        "diff": 1.099999999999909,
+        "pct": 0.000318886795187682,
+        "threshold": 0.0005,
+        "message": "Price difference 0.032% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "LT",
+      "nseKey": "NSE_EQ|INE018A01030",
+      "bseKey": "BSE_EQ|INE018A01030",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 3670.3,
+        "bseLTP": 3674,
+        "pct": 0.0010080919815818375,
+        "nseLiquidity": 143,
+        "bseLiquidity": 38,
+        "nseSpreadPct": 0.029979287038056357,
+        "bseSpreadPct": 0.07224941041754955,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 143 below minimum 1000",
+          "BSE liquidity 38 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 143 below minimum 1000, BSE liquidity 38 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "TITAN",
+      "nseKey": "NSE_EQ|INE280A01028",
+      "bseKey": "BSE_EQ|INE280A01028",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 3699.5,
+        "bseLTP": 3703.05,
+        "pct": 0.0009595891336667609,
+        "nseLiquidity": 196,
+        "bseLiquidity": 35,
+        "nseSpreadPct": 0.03515223622303234,
+        "bseSpreadPct": 0.07573196294543734,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 196 below minimum 1000",
+          "BSE liquidity 35 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 196 below minimum 1000, BSE liquidity 35 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "KEI",
+      "nseKey": "NSE_EQ|INE878B01027",
+      "bseKey": "BSE_EQ|INE878B01027",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 3819.4,
+        "bseLTP": 3819.2,
+        "diff": 0.20000000000027285,
+        "pct": 0.00005236698785093026,
+        "threshold": 0.0005,
+        "message": "Price difference 0.005% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "PIIND",
+      "nseKey": "NSE_EQ|INE603J01030",
+      "bseKey": "BSE_EQ|INE603J01030",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 4145,
+        "bseLTP": 4141.95,
+        "pct": 0.0007363681357814996,
+        "nseLiquidity": 42,
+        "bseLiquidity": 28,
+        "nseSpreadPct": 0.02654632333422699,
+        "bseSpreadPct": 0.1122659616847269,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 42 below minimum 1000",
+          "BSE liquidity 28 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 42 below minimum 1000, BSE liquidity 28 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "CAMS",
+      "nseKey": "NSE_EQ|INE596I01012",
+      "bseKey": "BSE_EQ|INE596I01012",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 4267,
+        "bseLTP": 4264.05,
+        "pct": 0.0006918305366962906,
+        "nseLiquidity": 27,
+        "bseLiquidity": 48,
+        "nseSpreadPct": 0.02578588340093213,
+        "bseSpreadPct": 0.07152824192962516,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 27 below minimum 1000",
+          "BSE liquidity 48 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 27 below minimum 1000, BSE liquidity 48 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "HEROMOTOCO",
+      "nseKey": "NSE_EQ|INE158A01026",
+      "bseKey": "BSE_EQ|INE158A01026",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 4246.5,
+        "bseLTP": 4249.8,
+        "pct": 0.0007771105616390397,
+        "nseLiquidity": 65,
+        "bseLiquidity": 68,
+        "nseSpreadPct": 0.011775788977861516,
+        "bseSpreadPct": 0.05298917843222685,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 65 below minimum 1000",
+          "BSE liquidity 68 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 65 below minimum 1000, BSE liquidity 68 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "DMART",
+      "nseKey": "NSE_EQ|INE192R01011",
+      "bseKey": "BSE_EQ|INE192R01011",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 4466.7,
+        "bseLTP": 4462.4,
+        "pct": 0.0009636070276085026,
+        "nseLiquidity": 47,
+        "bseLiquidity": 34,
+        "nseSpreadPct": 0.02910426041597112,
+        "bseSpreadPct": 0.070547132203078,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 47 below minimum 1000",
+          "BSE liquidity 34 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 47 below minimum 1000, BSE liquidity 34 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "SUPREMEIND",
+      "nseKey": "NSE_EQ|INE195A01028",
+      "bseKey": "BSE_EQ|INE195A01028",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 4400.2,
+        "bseLTP": 4404.5,
+        "pct": 0.000977228307804232,
+        "nseLiquidity": 59,
+        "bseLiquidity": 25,
+        "nseSpreadPct": 0.03863460751783596,
+        "bseSpreadPct": 0.16259977713596152,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 59 below minimum 1000",
+          "BSE liquidity 25 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 59 below minimum 1000, BSE liquidity 25 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "HAL",
+      "nseKey": "NSE_EQ|INE066F01020",
+      "bseKey": "BSE_EQ|INE066F01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 4940,
+        "bseLTP": 4937.75,
+        "diff": 2.25,
+        "pct": 0.00045567313047440637,
+        "threshold": 0.0005,
+        "message": "Price difference 0.046% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "ALKEM",
+      "nseKey": "NSE_EQ|INE540L01014",
+      "bseKey": "BSE_EQ|INE540L01014",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 4889.3,
+        "bseLTP": 4887.55,
+        "diff": 1.75,
+        "pct": 0.0003580526030424241,
+        "threshold": 0.0005,
+        "message": "Price difference 0.036% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "HDFCAMC",
+      "nseKey": "NSE_EQ|INE127D01025",
+      "bseKey": "BSE_EQ|INE127D01025",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 5199,
+        "bseLTP": 5200,
+        "diff": 1,
+        "pct": 0.00019234468166955183,
+        "threshold": 0.0005,
+        "message": "Price difference 0.019% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "LTIM",
+      "nseKey": "NSE_EQ|INE214T01019",
+      "bseKey": "BSE_EQ|INE214T01019",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 5326,
+        "bseLTP": 5321.15,
+        "pct": 0.0009114571098353483,
+        "nseLiquidity": 225,
+        "bseLiquidity": 11,
+        "nseSpreadPct": 0.018779342723004695,
+        "bseSpreadPct": 0.10050440058988314,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 225 below minimum 1000",
+          "BSE liquidity 11 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 225 below minimum 1000, BSE liquidity 11 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "EICHERMOT",
+      "nseKey": "NSE_EQ|INE066A01021",
+      "bseKey": "BSE_EQ|INE066A01021",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 5658.5,
+        "bseLTP": 5657,
+        "diff": 1.5,
+        "pct": 0.00026515821106593603,
+        "threshold": 0.0005,
+        "message": "Price difference 0.027% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "INDIGO",
+      "nseKey": "NSE_EQ|INE646L01027",
+      "bseKey": "BSE_EQ|INE646L01027",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 5978,
+        "bseLTP": 5975.8,
+        "diff": 2.199999999999818,
+        "pct": 0.0003681515445630406,
+        "threshold": 0.0005,
+        "message": "Price difference 0.037% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "KAYNES",
+      "nseKey": "NSE_EQ|INE918Z01012",
+      "bseKey": "BSE_EQ|INE918Z01012",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 6098.5,
+        "bseLTP": 6099.4,
+        "diff": 0.8999999999996362,
+        "pct": 0.00014757727309988296,
+        "threshold": 0.0005,
+        "message": "Price difference 0.015% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "BRITANNIA",
+      "nseKey": "NSE_EQ|INE216A01030",
+      "bseKey": "BSE_EQ|INE216A01030",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 5809.5,
+        "bseLTP": 5812.7,
+        "pct": 0.0005508219295980409,
+        "nseLiquidity": 183,
+        "bseLiquidity": 19,
+        "nseSpreadPct": 0.008602150537634409,
+        "bseSpreadPct": 0.1222757058838631,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 183 below minimum 1000",
+          "BSE liquidity 19 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 183 below minimum 1000, BSE liquidity 19 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "ABB",
+      "nseKey": "NSE_EQ|INE117A01022",
+      "bseKey": "BSE_EQ|INE117A01022",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 6060,
+        "bseLTP": 6061.95,
+        "diff": 1.949999999999818,
+        "pct": 0.00032178217821779176,
+        "threshold": 0.0005,
+        "message": "Price difference 0.032% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "PERSISTENT",
+      "nseKey": "NSE_EQ|INE262H01021",
+      "bseKey": "BSE_EQ|INE262H01021",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 6058,
+        "bseLTP": 6058.7,
+        "diff": 0.6999999999998181,
+        "pct": 0.00011554968636510698,
+        "threshold": 0.0005,
+        "message": "Price difference 0.012% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "TRENT",
+      "nseKey": "NSE_EQ|INE849A01020",
+      "bseKey": "BSE_EQ|INE849A01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 6162,
+        "bseLTP": 6162.2,
+        "diff": 0.1999999999998181,
+        "pct": 0.00003245699448228142,
+        "threshold": 0.0005,
+        "message": "Price difference 0.003% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "TATAELXSI",
+      "nseKey": "NSE_EQ|INE670A01012",
+      "bseKey": "BSE_EQ|INE670A01012",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 6290,
+        "bseLTP": 6293.6,
+        "pct": 0.000572337042925336,
+        "nseLiquidity": 82,
+        "bseLiquidity": 13,
+        "nseSpreadPct": 0.01590077913817777,
+        "bseSpreadPct": 0.09543806069860661,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 82 below minimum 1000",
+          "BSE liquidity 13 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 82 below minimum 1000, BSE liquidity 13 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "POLYCAB",
+      "nseKey": "NSE_EQ|INE455K01017",
+      "bseKey": "BSE_EQ|INE455K01017",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 6633.5,
+        "bseLTP": 6635,
+        "diff": 1.5,
+        "pct": 0.00022612497173437853,
+        "threshold": 0.0005,
+        "message": "Price difference 0.023% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "DIVISLAB",
+      "nseKey": "NSE_EQ|INE361B01024",
+      "bseKey": "BSE_EQ|INE361B01024",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 6742,
+        "bseLTP": 6738.15,
+        "pct": 0.0005713734482017118,
+        "nseLiquidity": 85,
+        "bseLiquidity": 10,
+        "nseSpreadPct": 0.01483459427384661,
+        "bseSpreadPct": 0.09645848946005506,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 85 below minimum 1000",
+          "BSE liquidity 10 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 85 below minimum 1000, BSE liquidity 10 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "AMBER",
+      "nseKey": "NSE_EQ|INE371P01015",
+      "bseKey": "BSE_EQ|INE371P01015",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 6810,
+        "bseLTP": 6811.7,
+        "diff": 1.699999999999818,
+        "pct": 0.00024963289280467227,
+        "threshold": 0.0005,
+        "message": "Price difference 0.025% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "nseKey": "NSE_EQ|INE437A01024",
+      "bseKey": "BSE_EQ|INE437A01024",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 7491,
+        "bseLTP": 7490,
+        "diff": 1,
+        "pct": 0.0001335113484646195,
+        "threshold": 0.0005,
+        "message": "Price difference 0.013% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "nseKey": "NSE_EQ|INE917I01010",
+      "bseKey": "BSE_EQ|INE917I01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 8392,
+        "bseLTP": 8395.1,
+        "diff": 3.100000000000364,
+        "pct": 0.00036939942802673544,
+        "threshold": 0.0005,
+        "message": "Price difference 0.037% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "MCX",
+      "nseKey": "NSE_EQ|INE745G01035",
+      "bseKey": "BSE_EQ|INE745G01035",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 9038,
+        "bseLTP": 9035,
+        "diff": 3,
+        "pct": 0.0003320420586607637,
+        "threshold": 0.0005,
+        "message": "Price difference 0.033% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "OFSS",
+      "nseKey": "NSE_EQ|INE881D01027",
+      "bseKey": "BSE_EQ|INE881D01027",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 9116,
+        "bseLTP": 9114.45,
+        "diff": 1.5499999999992724,
+        "pct": 0.00017005963058651616,
+        "threshold": 0.0005,
+        "message": "Price difference 0.017% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "nseKey": "NSE_EQ|INE481G01011",
+      "bseKey": "BSE_EQ|INE481G01011",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 12174,
+        "bseLTP": 12170,
+        "diff": 4,
+        "pct": 0.0003286770747740345,
+        "threshold": 0.0005,
+        "message": "Price difference 0.033% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "MARUTI",
+      "nseKey": "NSE_EQ|INE585B01010",
+      "bseKey": "BSE_EQ|INE585B01010",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 12439,
+        "bseLTP": 12441.9,
+        "diff": 2.899999999999636,
+        "pct": 0.00023313771203470023,
+        "threshold": 0.0005,
+        "message": "Price difference 0.023% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "DIXON",
+      "nseKey": "NSE_EQ|INE935N01020",
+      "bseKey": "BSE_EQ|INE935N01020",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 14533,
+        "bseLTP": 14538.65,
+        "diff": 5.649999999999636,
+        "pct": 0.00038877038464182456,
+        "threshold": 0.0005,
+        "message": "Price difference 0.039% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "SOLARINDS",
+      "nseKey": "NSE_EQ|INE343H01029",
+      "bseKey": "BSE_EQ|INE343H01029",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 17561,
+        "bseLTP": 17574.15,
+        "pct": 0.0007488184044189656,
+        "nseLiquidity": 23,
+        "bseLiquidity": 6,
+        "nseSpreadPct": 0.0056947608200455585,
+        "bseSpreadPct": 0.12505804231463197,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 23 below minimum 1000",
+          "BSE liquidity 6 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 23 below minimum 1000, BSE liquidity 6 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "SHREECEM",
+      "nseKey": "NSE_EQ|INE070A01015",
+      "bseKey": "BSE_EQ|INE070A01015",
+      "rejectionReason": "LOW_THRESHOLD",
+      "details": {
+        "nseLTP": 31435,
+        "bseLTP": 31425.55,
+        "diff": 9.450000000000728,
+        "pct": 0.00030071072741768174,
+        "threshold": 0.0005,
+        "message": "Price difference 0.030% below threshold 0.050%"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "BOSCHLTD",
+      "nseKey": "NSE_EQ|INE323A01026",
+      "bseKey": "BSE_EQ|INE323A01026",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 32515,
+        "bseLTP": 32470.05,
+        "pct": 0.0013843526572949758,
+        "nseLiquidity": 65,
+        "bseLiquidity": 10,
+        "nseSpreadPct": 0.06151007227433493,
+        "bseSpreadPct": 0.1912663742019601,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 65 below minimum 1000",
+          "BSE liquidity 10 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 65 below minimum 1000, BSE liquidity 10 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    },
+    {
+      "symbol": "PAGEIND",
+      "nseKey": "NSE_EQ|INE761H01022",
+      "bseKey": "BSE_EQ|INE761H01022",
+      "rejectionReason": "LOW_LIQUIDITY",
+      "details": {
+        "nseLTP": 49675,
+        "bseLTP": 49704.95,
+        "pct": 0.0006029189733265645,
+        "nseLiquidity": 22,
+        "bseLiquidity": 5,
+        "nseSpreadPct": 0.020132876988121603,
+        "bseSpreadPct": 0.15490712119518488,
+        "minLiquidityRequired": 1000,
+        "maxSpreadAllowed": 100,
+        "qualityCheckReasons": [
+          "NSE liquidity 22 below minimum 1000",
+          "BSE liquidity 5 below minimum 1000"
+        ],
+        "message": "Quality check failed: NSE liquidity 22 below minimum 1000, BSE liquidity 5 below minimum 1000"
+      },
+      "timestamp": "2025-07-01T04:31:00.738Z"
+    }
+  ]
+}

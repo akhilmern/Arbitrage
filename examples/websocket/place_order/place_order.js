@@ -5,10 +5,10 @@ var UpstoxClient = require("upstox-js-sdk");
 let defaultClient = UpstoxClient.ApiClient.instance;
 let apiVersion = "2.0";
 let OAUTH2 = defaultClient.authentications["OAUTH2"];
-OAUTH2.accessToken = "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODVlYTUyODMzYjdhNjJiZmIxY2M1NTQiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTAzMzEyOCwiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUxMDYxNjAwfQ.EVfegFJ7h4plejcmB9Rv0CXuFfIt7zSFsI4Z-8HQldg"; // Replace with your actual token
+OAUTH2.accessToken = "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODYyMDNlNjFkZDVkYzRiZGY2YzkwZjQiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTI1Mzk5MCwiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUxMzIwODAwfQ.pVA9wjGbHsD6CEJL82hdMyNHA7yloJWXM08VKI1tHWc"; // Replace with your actual token
 
 // Function to place an order
-const placeOrder = async () => {
+const buyOrder = async () => {
   let apiInstance = new UpstoxClient.OrderApi();
 
   // let orderRequest = new UpstoxClient.PlaceOrderRequest();
@@ -57,10 +57,39 @@ const placeOrder = async () => {
 
 };
 
+
+const sellOrder = async () => {
+  let apiInstance = new UpstoxClient.OrderApi();
+
+  let body = new UpstoxClient.PlaceOrderRequest(
+    1,
+    UpstoxClient.PlaceOrderRequest.ProductEnum.D,
+    UpstoxClient.PlaceOrderRequest.ValidityEnum.DAY,
+    0.0,
+    "BSE_EQ|INE528G01035",
+    UpstoxClient.PlaceOrderRequest.OrderTypeEnum.MARKET,
+    UpstoxClient.PlaceOrderRequest.TransactionTypeEnum.SELL,
+    0,
+    0.0,
+    false
+  ); 
+
+  let apiVersion = "2.0"; 
+
+  apiInstance.placeOrder(body, apiVersion, (error, data, response) => {
+    if (error) {
+      console.error(error.response.text);
+    } else {
+      console.log('API called successfully. Returned data: ' + data);
+    }
+  });
+
+};
 // Execute the placeOrder function
 (async () => {
   try {
-    // await placeOrder();
+    await buyOrder();
+    await sellOrder();
   } catch (error) {
     console.error("An error occurred:", error);
   }

@@ -1,0 +1,66 @@
+{
+  "timestamp": "2025-06-30T04:20:37.542Z",
+  "filters": {
+    "arbitrageThreshold": 0.001,
+    "minLiquidity": 1000,
+    "maxSpreadPct": 1,
+    "tradingAmount": 100000,
+    "maxQuantityPerOrder": 100000,
+    "topOpportunitiesPerScan": 3
+  },
+  "totalInstruments": 101,
+  "validPairs": 101,
+  "opportunitiesFound": 1,
+  "rejectedByNoDepth": 0,
+  "rejectedByLiquidity": 7,
+  "rejectedBySpread": 0,
+  "opportunities": [
+    {
+      "symbol": "IDEA",
+      "nseKey": "NSE_EQ|INE669E01016",
+      "bseKey": "BSE_EQ|INE669E01016",
+      "nseLTP": 7.36,
+      "bseLTP": 7.35,
+      "diff": 0.010000000000000675,
+      "pct": 0.0013605442176871667,
+      "profit": 0.010000000000000675,
+      "direction": "Buy BSE, Sell NSE",
+      "nseDepthMetrics": {
+        "totalBuyQty": 6873474,
+        "totalSellQty": 10115822,
+        "avgBuyPrice": 7.3313298020767945,
+        "avgSellPrice": 7.381660424629852,
+        "bestBuyPrice": 7.35,
+        "bestSellPrice": 7.36,
+        "spread": 0.010000000000000675,
+        "spreadPct": 0.13605442176871665,
+        "liquidity": 6873474,
+        "buyOrdersCount": 5,
+        "sellOrdersCount": 5
+      },
+      "bseDepthMetrics": {
+        "totalBuyQty": 2174249,
+        "totalSellQty": 1204784,
+        "avgBuyPrice": 7.333293615404675,
+        "avgSellPrice": 7.378834322168954,
+        "bestBuyPrice": 7.35,
+        "bestSellPrice": 7.36,
+        "spread": 0.010000000000000675,
+        "spreadPct": 0.13605442176871665,
+        "liquidity": 1204784,
+        "buyOrdersCount": 5,
+        "sellOrdersCount": 5
+      },
+      "qualityScore": 29.86394557823128,
+      "timestamp": "2025-06-30T04:20:36.029Z"
+    }
+  ],
+  "activeOrders": 1,
+  "summary": {
+    "averageDifference": 0.0013605442176871667,
+    "averageQualityScore": 29.86394557823128,
+    "totalProfit": 0.010000000000000675,
+    "maxDifference": 0.0013605442176871667,
+    "totalTradingAmount": 100000
+  }
+}

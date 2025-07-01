@@ -1,0 +1,111 @@
+🚀 Starting High-Performance Arbitrage Trading System...
+
+🔌 Setting up WebSocket connections...
+✅ Portfolio WebSocket setup completed
+✅ Market Data WebSocket setup completed
+🔌 WebSocket setup completed
+🔄 Starting continuous arbitrage scanning...
+
+⏱️ Current scan interval: 30 seconds
+🎯 Arbitrage threshold: 5.000%
+🧪 Paper trading: ENABLED
+
+🚀 Running initial scan...
+🚀 Starting High-Performance Arbitrage Scanner...
+
+📁 Loaded 2127 matching instruments from file
+
+📊 Total instruments to scan: 4254 (2127 pairs)
+🎯 Arbitrage threshold: 5.000%
+💧 Minimum liquidity: 1,000 shares
+📈 Maximum spread: 1.0%
+💰 Trading amount per opportunity: ₹100,000
+📦 Maximum quantity per order: 100,000 shares
+🚀 Top opportunities per scan: 1
+🧪 Paper trading mode: ENABLED
+🎭 Simulate order fills: ENABLED
+🔌 WebSockets: ENABLED
+
+⚠️ Market data WebSocket not connected, using REST API
+   This is normal for paper trading or when markets are closed
+🔍 Fetching LTP data (WebSocket + REST API)...
+📈 Got 0/4254 LTP values from real-time WebSocket
+🔍 Fetching 4254 missing LTP values via REST API
+✅ Fetched LTP data for 4250 instruments
+
+potentialInstruments====== [
+  'NSE_EQ|INE707C20018', 'BSE_EQ|INE707C20018',
+  'NSE_EQ|INE890C01046', 'BSE_EQ|INE890C01046',
+  'NSE_EQ|INE023M01027', 'BSE_EQ|INE023M01027',
+  'NSE_EQ|INE472M01018', 'BSE_EQ|INE472M01018',
+  'NSE_EQ|INE308E01029', 'BSE_EQ|INE308E01029',
+  'NSE_EQ|INE540A01017', 'BSE_EQ|INE540A01017',
+  'NSE_EQ|INE014B01011', 'BSE_EQ|INE014B01011',
+  'NSE_EQ|INE0US801024', 'BSE_EQ|INE0US801024',
+  'NSE_EQ|INE472B01011', 'BSE_EQ|INE472B01011',
+  'NSE_EQ|INE505Y01010', 'BSE_EQ|INE505Y01010',
+  'NSE_EQ|INE286H01012', 'BSE_EQ|INE286H01012',
+  'NSE_EQ|INE060J01017', 'BSE_EQ|INE060J01017',
+  'NSE_EQ|INE878I01022', 'BSE_EQ|INE878I01022',
+  'NSE_EQ|INE594B01012', 'BSE_EQ|INE594B01012',
+  'NSE_EQ|INE774D01024', 'BSE_EQ|INE774D01024',
+  'NSE_EQ|INE617A01013', 'BSE_EQ|INE617A01013',
+  'NSE_EQ|INE774D08MG3', 'BSE_EQ|INE774D08MG3'
+]
+🔍 Found 34 instruments with arbitrage potential, fetching depth data...
+
+✅ Market Data WebSocket connected
+✅ Portfolio WebSocket connected
+✅ Fetched depth data for 33 instruments
+
+📈 Analyzed 100/2127 pairs...
+📈 Analyzed 200/2127 pairs...
+📈 Analyzed 300/2127 pairs...
+📈 Analyzed 400/2127 pairs...
+📈 Analyzed 500/2127 pairs...
+📈 Analyzed 600/2127 pairs...
+📈 Analyzed 700/2127 pairs...
+📈 Analyzed 800/2127 pairs...
+📈 Analyzed 900/2127 pairs...
+📈 Analyzed 1000/2127 pairs...
+📈 Analyzed 1100/2127 pairs...
+📈 Analyzed 1200/2127 pairs...
+📈 Analyzed 1300/2127 pairs...
+📈 Analyzed 1400/2127 pairs...
+📈 Analyzed 1500/2127 pairs...
+📈 Analyzed 1600/2127 pairs...
+📈 Analyzed 1700/2127 pairs...
+📈 Analyzed 1800/2127 pairs...
+📈 Analyzed 1900/2127 pairs...
+📈 Analyzed 2000/2127 pairs...
+📈 Analyzed 2100/2127 pairs...
+📊 Analysis complete: 2124 valid pairs out of 2127 total pairs
+🔍 Quality filtering results:
+   ✅ Accepted opportunities: 0
+   ❌ Rejected by no depth data: 0
+   ❌ Rejected by low liquidity: 17
+   ❌ Rejected by high spread: 2
+
+
+====================================================================================================
+✅ HIGH-PERFORMANCE ARBITRAGE SCAN COMPLETE
+====================================================================================================
+💾 Results saved to: /Users/akhil/Documents/akhilmern/Arbitrage/TraderV3/BestResults/arbitrage_10-26-02.json
+📊 Total pairs analyzed: 2127
+📊 Valid pairs with data: 2124
+🚀 Active orders: 0
+⏰ Scan completed at: 6/30/2025, 10:26:02 AM
+🔄 Next scan scheduled at: 10:26:32 AM
+⏱️ Scan interval: 30 seconds
+
+💡 No arbitrage opportunities found. Possible reasons:
+   • Market closed (Sunday/Holiday)
+   • No significant price differences between NSE/BSE
+   • Quality filters too strict (liquidity/spread)
+   • Try lowering ARB_THRESHOLD to 0.005 (0.05%)
+
+====================================================================================================
+🔄 Setting up continuous scanning every 30 seconds...
+✅ Continuous scanning started successfully!
+🔄 System will keep running until you press Ctrl+C
+

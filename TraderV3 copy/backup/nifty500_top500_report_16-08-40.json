@@ -1,0 +1,298 @@
+{
+  "timestamp": "2025-06-29T10:38:40.951Z",
+  "filters": {
+    "topCount": 500,
+    "inputFile": "/Users/akhil/Documents/akhilmern/Arbitrage/TraderV2/FilteredInstruments.json",
+    "outputFile": "/Users/akhil/Documents/akhilmern/Arbitrage/TraderV2/FilteredInstruments_Top500_Nifty.json",
+    "dataSource": "Nifty 500 Index (Sample Data)",
+    "description": "Top 500 stocks by market cap from Nifty 500 index"
+  },
+  "summary": {
+    "totalInstruments": 2127,
+    "instrumentsWithNiftyRanking": 101,
+    "highestRank": 1,
+    "lowestRank": 120,
+    "averageMarketCap": 187371.23762376237,
+    "totalMarketCap": 18924495
+  },
+  "top20ByRanking": [
+    {
+      "symbol": "RELIANCE",
+      "niftyRank": 1,
+      "marketCap": 2000000,
+      "marketCapInCrores": 0.2,
+      "sector": "Oil & Gas",
+      "nseKey": "NSE_EQ|INE002A01018",
+      "bseKey": "BSE_EQ|INE002A01018"
+    },
+    {
+      "symbol": "TCS",
+      "niftyRank": 2,
+      "marketCap": 1500000,
+      "marketCapInCrores": 0.15,
+      "sector": "IT",
+      "nseKey": "NSE_EQ|INE467B01029",
+      "bseKey": "BSE_EQ|INE467B01029"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "niftyRank": 3,
+      "marketCap": 1200000,
+      "marketCapInCrores": 0.12,
+      "sector": "Banking",
+      "nseKey": "NSE_EQ|INE040A01034",
+      "bseKey": "BSE_EQ|INE040A01034"
+    },
+    {
+      "symbol": "INFY",
+      "niftyRank": 4,
+      "marketCap": 1100000,
+      "marketCapInCrores": 0.11,
+      "sector": "IT",
+      "nseKey": "NSE_EQ|INE009A01021",
+      "bseKey": "BSE_EQ|INE009A01021"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "niftyRank": 5,
+      "marketCap": 1000000,
+      "marketCapInCrores": 0.1,
+      "sector": "Banking",
+      "nseKey": "NSE_EQ|INE090A01021",
+      "bseKey": "BSE_EQ|INE090A01021"
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "niftyRank": 6,
+      "marketCap": 900000,
+      "marketCapInCrores": 0.09,
+      "sector": "FMCG",
+      "nseKey": "NSE_EQ|INE030A01027",
+      "bseKey": "BSE_EQ|INE030A01027"
+    },
+    {
+      "symbol": "ITC",
+      "niftyRank": 7,
+      "marketCap": 850000,
+      "marketCapInCrores": 0.085,
+      "sector": "FMCG",
+      "nseKey": "NSE_EQ|INE154A01025",
+      "bseKey": "BSE_EQ|INE154A01025"
+    },
+    {
+      "symbol": "SBIN",
+      "niftyRank": 8,
+      "marketCap": 800000,
+      "marketCapInCrores": 0.08,
+      "sector": "Banking",
+      "nseKey": "NSE_EQ|INE062A01020",
+      "bseKey": "BSE_EQ|INE062A01020"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "niftyRank": 9,
+      "marketCap": 750000,
+      "marketCapInCrores": 0.075,
+      "sector": "Telecom",
+      "nseKey": "NSE_EQ|INE397D01024",
+      "bseKey": "BSE_EQ|INE397D01024"
+    },
+    {
+      "symbol": "AXISBANK",
+      "niftyRank": 10,
+      "marketCap": 700000,
+      "marketCapInCrores": 0.07,
+      "sector": "Banking",
+      "nseKey": "NSE_EQ|INE238A01034",
+      "bseKey": "BSE_EQ|INE238A01034"
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "niftyRank": 11,
+      "marketCap": 650000,
+      "marketCapInCrores": 0.065,
+      "sector": "Banking",
+      "nseKey": "NSE_EQ|INE237A01028",
+      "bseKey": "BSE_EQ|INE237A01028"
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "niftyRank": 12,
+      "marketCap": 600000,
+      "marketCapInCrores": 0.06,
+      "sector": "Chemicals",
+      "nseKey": "NSE_EQ|INE021A01026",
+      "bseKey": "BSE_EQ|INE021A01026"
+    },
+    {
+      "symbol": "MARUTI",
+      "niftyRank": 13,
+      "marketCap": 550000,
+      "marketCapInCrores": 0.055,
+      "sector": "Auto",
+      "nseKey": "NSE_EQ|INE585B01010",
+      "bseKey": "BSE_EQ|INE585B01010"
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "niftyRank": 14,
+      "marketCap": 500000,
+      "marketCapInCrores": 0.05,
+      "sector": "Cement",
+      "nseKey": "NSE_EQ|INE481G01011",
+      "bseKey": "BSE_EQ|INE481G01011"
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "niftyRank": 15,
+      "marketCap": 450000,
+      "marketCapInCrores": 0.045,
+      "sector": "Pharma",
+      "nseKey": "NSE_EQ|INE044A01036",
+      "bseKey": "BSE_EQ|INE044A01036"
+    },
+    {
+      "symbol": "TATAMOTORS",
+      "niftyRank": 16,
+      "marketCap": 400000,
+      "marketCapInCrores": 0.04,
+      "sector": "Auto",
+      "nseKey": "NSE_EQ|INE155A01022",
+      "bseKey": "BSE_EQ|INE155A01022"
+    },
+    {
+      "symbol": "WIPRO",
+      "niftyRank": 17,
+      "marketCap": 380000,
+      "marketCapInCrores": 0.038,
+      "sector": "IT",
+      "nseKey": "NSE_EQ|INE075A01022",
+      "bseKey": "BSE_EQ|INE075A01022"
+    },
+    {
+      "symbol": "TECHM",
+      "niftyRank": 18,
+      "marketCap": 350000,
+      "marketCapInCrores": 0.035,
+      "sector": "IT",
+      "nseKey": "NSE_EQ|INE669C01036",
+      "bseKey": "BSE_EQ|INE669C01036"
+    },
+    {
+      "symbol": "NESTLEIND",
+      "niftyRank": 20,
+      "marketCap": 300000,
+      "marketCapInCrores": 0.03,
+      "sector": "FMCG",
+      "nseKey": "NSE_EQ|INE239A01024",
+      "bseKey": "BSE_EQ|INE239A01024"
+    },
+    {
+      "symbol": "TITAN",
+      "niftyRank": 21,
+      "marketCap": 280000,
+      "marketCapInCrores": 0.028,
+      "sector": "Consumer Goods",
+      "nseKey": "NSE_EQ|INE280A01028",
+      "bseKey": "BSE_EQ|INE280A01028"
+    }
+  ],
+  "sectorDistribution": [
+    [
+      "Banking",
+      16
+    ],
+    [
+      "Cement",
+      11
+    ],
+    [
+      "IT",
+      10
+    ],
+    [
+      "FMCG",
+      9
+    ],
+    [
+      "Auto Ancillaries",
+      6
+    ],
+    [
+      "Telecom",
+      5
+    ],
+    [
+      "Auto",
+      5
+    ],
+    [
+      "Pharma",
+      5
+    ],
+    [
+      "Consumer Electronics",
+      5
+    ],
+    [
+      "Oil & Gas",
+      4
+    ],
+    [
+      "Metals",
+      4
+    ],
+    [
+      "Power",
+      4
+    ],
+    [
+      "Chemicals",
+      3
+    ],
+    [
+      "NBFC",
+      2
+    ],
+    [
+      "Steel",
+      2
+    ],
+    [
+      "Insurance",
+      2
+    ],
+    [
+      "Consumer Goods",
+      1
+    ],
+    [
+      "Mining",
+      1
+    ],
+    [
+      "Diversified",
+      1
+    ],
+    [
+      "Construction",
+      1
+    ],
+    [
+      "Agro Chemicals",
+      1
+    ],
+    [
+      "Healthcare",
+      1
+    ],
+    [
+      "Ports",
+      1
+    ],
+    [
+      "Beverages",
+      1
+    ]
+  ]
+}

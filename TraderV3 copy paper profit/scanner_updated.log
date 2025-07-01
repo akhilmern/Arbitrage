@@ -1,0 +1,73 @@
+🚀 Starting High-Performance Arbitrage Trading System...
+
+🔌 Setting up WebSocket connections...
+✅ Portfolio WebSocket setup completed
+✅ Market Data WebSocket setup completed
+🔌 WebSocket setup completed
+🔄 Starting continuous arbitrage scanning...
+
+⏱️ Current scan interval: 30 seconds
+🎯 Arbitrage threshold: 0.500%
+🧪 Paper trading: ENABLED
+
+🚀 Running initial scan...
+🚀 Starting High-Performance Arbitrage Scanner...
+
+📁 Loaded 101 matching instruments from file
+
+📊 Total instruments to scan: 202 (101 pairs)
+🎯 Arbitrage threshold: 0.500%
+💧 Minimum liquidity: 1,000 shares
+📈 Maximum spread: 4.0%
+💰 Trading amount per opportunity: ₹100,000
+📦 Maximum quantity per order: 100,000 shares
+🚀 Top opportunities per scan: 1
+🧪 Paper trading mode: ENABLED
+🎭 Simulate order fills: ENABLED
+🔌 WebSockets: ENABLED
+
+⚠️ Market data WebSocket not connected, using REST API
+   This is normal for paper trading or when markets are closed
+🔍 Fetching LTP data (WebSocket + REST API)...
+📈 Got 0/202 LTP values from real-time WebSocket
+🔍 Fetching 202 missing LTP values via REST API
+✅ Fetched LTP data for 202 instruments
+
+potentialInstruments====== []
+🔍 Found 0 instruments with arbitrage potential, fetching depth data...
+
+✅ Fetched depth data for 0 instruments
+
+📈 Analyzed 100/101 pairs...
+📊 Analysis complete: 101 valid pairs out of 101 total pairs
+🔍 Quality filtering results:
+   ✅ Accepted opportunities: 0
+   ❌ Rejected by no depth data: 0
+   ❌ Rejected by low liquidity: 0
+   ❌ Rejected by high spread: 0
+
+
+====================================================================================================
+✅ HIGH-PERFORMANCE ARBITRAGE SCAN COMPLETE
+====================================================================================================
+💾 Results saved to: /Users/akhil/Documents/akhilmern/Arbitrage/TraderV3/BestResults/arbitrage_10-09-31.json
+📊 Total pairs analyzed: 101
+📊 Valid pairs with data: 101
+🚀 Active orders: 0
+⏰ Scan completed at: 6/30/2025, 10:09:31 AM
+🔄 Next scan scheduled at: 10:10:01 AM
+⏱️ Scan interval: 30 seconds
+
+💡 No arbitrage opportunities found. Possible reasons:
+   • Market closed (Sunday/Holiday)
+   • No significant price differences between NSE/BSE
+   • Quality filters too strict (liquidity/spread)
+   • Try lowering ARB_THRESHOLD to 0.005 (0.05%)
+
+====================================================================================================
+🔄 Setting up continuous scanning every 30 seconds...
+✅ Continuous scanning started successfully!
+🔄 System will keep running until you press Ctrl+C
+
+✅ Portfolio WebSocket connected
+✅ Market Data WebSocket connected

@@ -1,0 +1,26 @@
+{
+  "timestamp": "2025-06-30T04:36:44.123Z",
+  "filters": {
+    "arbitrageThreshold": 0.005,
+    "minLiquidity": 1000,
+    "maxSpreadPct": 4,
+    "tradingAmount": 100000,
+    "maxQuantityPerOrder": 100000,
+    "topOpportunitiesPerScan": 1
+  },
+  "totalInstruments": 101,
+  "validPairs": 101,
+  "opportunitiesFound": 0,
+  "rejectedByNoDepth": 0,
+  "rejectedByLiquidity": 0,
+  "rejectedBySpread": 0,
+  "opportunities": [],
+  "activeOrders": 0,
+  "summary": {
+    "averageDifference": 0,
+    "averageQualityScore": 0,
+    "totalProfit": 0,
+    "maxDifference": 0,
+    "totalTradingAmount": 0
+  }
+}

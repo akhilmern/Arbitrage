@@ -1,0 +1,66 @@
+{
+  "timestamp": "2025-06-30T04:21:10.029Z",
+  "filters": {
+    "arbitrageThreshold": 0.001,
+    "minLiquidity": 1000,
+    "maxSpreadPct": 1,
+    "tradingAmount": 100000,
+    "maxQuantityPerOrder": 100000,
+    "topOpportunitiesPerScan": 3
+  },
+  "totalInstruments": 101,
+  "validPairs": 101,
+  "opportunitiesFound": 1,
+  "rejectedByNoDepth": 0,
+  "rejectedByLiquidity": 12,
+  "rejectedBySpread": 0,
+  "opportunities": [
+    {
+      "symbol": "UCOBANK",
+      "nseKey": "NSE_EQ|INE691A01018",
+      "bseKey": "BSE_EQ|INE691A01018",
+      "nseLTP": 31.82,
+      "bseLTP": 31.86,
+      "diff": 0.03999999999999915,
+      "pct": 0.0012570710245128581,
+      "profit": 0.03999999999999915,
+      "direction": "Buy NSE, Sell BSE",
+      "nseDepthMetrics": {
+        "totalBuyQty": 76186,
+        "totalSellQty": 42265,
+        "avgBuyPrice": 31.83479891318615,
+        "avgSellPrice": 31.90795575535313,
+        "bestBuyPrice": 31.86,
+        "bestSellPrice": 31.88,
+        "spread": 0.019999999999999574,
+        "spreadPct": 0.06277463904582414,
+        "liquidity": 42265,
+        "buyOrdersCount": 5,
+        "sellOrdersCount": 5
+      },
+      "bseDepthMetrics": {
+        "totalBuyQty": 40709,
+        "totalSellQty": 24934,
+        "avgBuyPrice": 31.81661033186765,
+        "avgSellPrice": 31.910275928451114,
+        "bestBuyPrice": 31.85,
+        "bestSellPrice": 31.88,
+        "spread": 0.029999999999997584,
+        "spreadPct": 0.09419152276294374,
+        "liquidity": 24934,
+        "buyOrdersCount": 5,
+        "sellOrdersCount": 5
+      },
+      "qualityScore": 16.688640940642518,
+      "timestamp": "2025-06-30T04:21:08.527Z"
+    }
+  ],
+  "activeOrders": 1,
+  "summary": {
+    "averageDifference": 0.0012570710245128581,
+    "averageQualityScore": 16.688640940642518,
+    "totalProfit": 0.03999999999999915,
+    "maxDifference": 0.0012570710245128581,
+    "totalTradingAmount": 100000
+  }
+}
