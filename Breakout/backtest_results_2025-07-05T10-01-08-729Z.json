@@ -1,0 +1,171 @@
+{
+  "timestamp": "2025-07-05T10:01:08.729Z",
+  "configuration": {
+    "ACCESS_TOKEN": "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODY4ZTdhOWVlYzNmMTZiMjY5ZDlhM2IiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTcwNTUxMywiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUxNzUyODAwfQ.55vQGI3nbAuKgZQLpTZbIuIgN7bmkoYaLQtTUrO8bVY",
+    "API_VERSION": "2.0",
+    "RESISTANCE_LOOKBACK_DAYS": 20,
+    "SUPPORT_LOOKBACK_DAYS": 20,
+    "BREAKOUT_THRESHOLD_PERCENT": 1.5,
+    "BREAKDOWN_THRESHOLD_PERCENT": 1.5,
+    "VOLUME_AVERAGE_DAYS": 10,
+    "VOLUME_SPIKE_THRESHOLD": 2,
+    "RSI_PERIOD": 14,
+    "RSI_OVERBOUGHT": 70,
+    "RSI_OVERSOLD": 30,
+    "MACD_FAST": 12,
+    "MACD_SLOW": 26,
+    "MACD_SIGNAL": 9,
+    "MIN_PATTERN_BARS": 5,
+    "MAX_PATTERN_BARS": 50,
+    "MIN_LIQUIDITY_VOLUME": 100000,
+    "MAX_SPREAD_PERCENT": 0.5,
+    "MIN_PRICE": 50,
+    "MAX_PRICE": 10000,
+    "MIN_VOLATILITY": 0.02,
+    "MAX_VOLATILITY": 0.15,
+    "SCORE_WEIGHTS": {
+      "PRICE_BREAKOUT": 30,
+      "VOLUME_BREAKOUT": 25,
+      "RSI_SIGNAL": 15,
+      "MACD_SIGNAL": 10,
+      "MA_SIGNAL": 10,
+      "PATTERN_SIGNAL": 10
+    },
+    "MIN_BREAKOUT_SCORE": 30,
+    "MAX_RESULTS": 20,
+    "SAVE_RESULTS": true,
+    "LOG_LEVEL": "INFO",
+    "CANDLE_INTERVAL": "1day",
+    "MAX_INSTRUMENTS_TO_SCAN": 50,
+    "BATCH_SIZE": 5,
+    "BATCH_DELAY": 1000,
+    "MONITORING_INTERVAL": 300000,
+    "ENABLE_ALERTS": true,
+    "ALERT_THRESHOLDS": {
+      "STRONG_BREAKOUT": 70,
+      "MODERATE_BREAKOUT": 50,
+      "WEAK_BREAKOUT": 30
+    },
+    "SECTOR_FILTERS": {
+      "ENABLED": false,
+      "INCLUDED_SECTORS": [
+        "BANKING",
+        "IT",
+        "PHARMA",
+        "AUTO",
+        "ENERGY"
+      ],
+      "EXCLUDED_SECTORS": []
+    },
+    "MARKET_CAP_FILTERS": {
+      "ENABLED": false,
+      "MIN_MARKET_CAP": 10000,
+      "MAX_MARKET_CAP": 100000
+    },
+    "TIME_FILTERS": {
+      "ENABLED": true,
+      "START_TIME": "09:15",
+      "END_TIME": "15:30",
+      "TIMEZONE": "Asia/Kolkata"
+    },
+    "PATTERNS": {
+      "DOUBLE_TOP": {
+        "ENABLED": true,
+        "MIN_PEAK_DISTANCE": 5,
+        "MAX_PRICE_DIFFERENCE": 0.02
+      },
+      "DOUBLE_BOTTOM": {
+        "ENABLED": true,
+        "MIN_TROUGH_DISTANCE": 5,
+        "MAX_PRICE_DIFFERENCE": 0.02
+      },
+      "ASCENDING_TRIANGLE": {
+        "ENABLED": true,
+        "MIN_TOUCHES": 3,
+        "MAX_RESISTANCE_VARIANCE": 0.03
+      },
+      "DESCENDING_TRIANGLE": {
+        "ENABLED": true,
+        "MIN_TOUCHES": 3,
+        "MAX_SUPPORT_VARIANCE": 0.03
+      },
+      "FLAG_PATTERN": {
+        "ENABLED": false,
+        "MIN_FLAG_LENGTH": 5,
+        "MAX_FLAG_LENGTH": 20
+      }
+    },
+    "TRADING_STRATEGY": {
+      "ENTRY_SIGNALS": {
+        "STRONG_BREAKOUT": {
+          "MIN_SCORE": 70,
+          "MIN_VOLUME_CONFIRMATION": true,
+          "MIN_PATTERN_CONFIRMATION": true
+        },
+        "MODERATE_BREAKOUT": {
+          "MIN_SCORE": 50,
+          "MIN_VOLUME_CONFIRMATION": true,
+          "MIN_PATTERN_CONFIRMATION": false
+        },
+        "WEAK_BREAKOUT": {
+          "MIN_SCORE": 30,
+          "MIN_VOLUME_CONFIRMATION": false,
+          "MIN_PATTERN_CONFIRMATION": false
+        }
+      },
+      "RISK_MANAGEMENT": {
+        "STOP_LOSS_PERCENT": 2,
+        "TAKE_PROFIT_RATIO": 2,
+        "MAX_POSITION_SIZE": 0.05,
+        "MAX_DAILY_LOSS": 0.02,
+        "TIME_STOP_DAYS": 3
+      }
+    },
+    "PERFORMANCE": {
+      "ENABLE_CACHING": true,
+      "CACHE_DURATION": 86400000,
+      "ENABLE_PARALLEL_PROCESSING": true,
+      "MAX_CONCURRENT_REQUESTS": 3,
+      "ENABLE_COMPRESSION": true,
+      "ENABLE_PERFORMANCE_LOGGING": false
+    },
+    "NOTIFICATIONS": {
+      "CONSOLE": {
+        "ENABLED": true,
+        "SHOW_PROGRESS": true,
+        "SHOW_DETAILS": true
+      },
+      "FILE": {
+        "ENABLED": true,
+        "LOG_FILE": "breakout_scanner.log",
+        "RESULTS_FILE": "breakout_results.json"
+      },
+      "EMAIL": {
+        "ENABLED": false,
+        "SMTP_HOST": "smtp.gmail.com",
+        "SMTP_PORT": 587,
+        "SMTP_USER": "your-email@gmail.com",
+        "SMTP_PASS": "your-app-password",
+        "TO_EMAIL": "alerts@yourdomain.com"
+      },
+      "WEBHOOK": {
+        "ENABLED": false,
+        "URL": "https://your-webhook-url.com/breakout-alerts",
+        "METHOD": "POST",
+        "HEADERS": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer your-webhook-token"
+        }
+      }
+    },
+    "DEBUG": {
+      "ENABLE_DETAILED_LOGGING": false,
+      "SAVE_INTERMEDIATE_RESULTS": false,
+      "SHOW_API_TIMING": false,
+      "VALIDATE_DATA": true,
+      "TEST_MODE": false
+    }
+  },
+  "totalTrades": 0,
+  "backtestResults": []
+}

@@ -1,0 +1,6 @@
+Symbol,Score,Price,Volume,Date,Time,Timeframe,CandleType,ChartURL
+RELIANCE,85,2515.4,11117052,2025-07-05,15:01:02,1 Day,BULLISH,https://www.tradingview.com/chart/?symbol=NSE:RELIANCE&interval=1D
+TCS,78,3895.75,5234567,2025-07-05,15:01:02,1 Hour,BULLISH,https://www.tradingview.com/chart/?symbol=NSE:TCS&interval=60
+INFY,72,1456.8,8765432,2025-07-05,15:01:02,15 Minutes,BULLISH,https://www.tradingview.com/chart/?symbol=NSE:INFY&interval=15
+HDFCBANK,68,1678.9,6543210,2025-07-05,15:01:02,1 Day,BULLISH,https://www.tradingview.com/chart/?symbol=NSE:HDFCBANK&interval=1D
+ICICIBANK,65,987.65,9876543,2025-07-05,15:01:02,1 Hour,BULLISH,https://www.tradingview.com/chart/?symbol=NSE:ICICIBANK&interval=60

@@ -1,0 +1,604 @@
+{
+  "timestamp": "2025-07-05T09:31:02.713Z",
+  "configuration": {
+    "ACCESS_TOKEN": "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODY4ZTdhOWVlYzNmMTZiMjY5ZDlhM2IiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTcwNTUxMywiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUxNzUyODAwfQ.55vQGI3nbAuKgZQLpTZbIuIgN7bmkoYaLQtTUrO8bVY",
+    "API_VERSION": "2.0",
+    "RESISTANCE_LOOKBACK_DAYS": 20,
+    "SUPPORT_LOOKBACK_DAYS": 20,
+    "BREAKOUT_THRESHOLD_PERCENT": 1.5,
+    "BREAKDOWN_THRESHOLD_PERCENT": 1.5,
+    "VOLUME_AVERAGE_DAYS": 10,
+    "VOLUME_SPIKE_THRESHOLD": 2,
+    "RSI_PERIOD": 14,
+    "RSI_OVERBOUGHT": 70,
+    "RSI_OVERSOLD": 30,
+    "MACD_FAST": 12,
+    "MACD_SLOW": 26,
+    "MACD_SIGNAL": 9,
+    "MIN_PATTERN_BARS": 5,
+    "MAX_PATTERN_BARS": 50,
+    "MIN_LIQUIDITY_VOLUME": 100000,
+    "MAX_SPREAD_PERCENT": 0.5,
+    "MIN_PRICE": 50,
+    "MAX_PRICE": 10000,
+    "MIN_VOLATILITY": 0.02,
+    "MAX_VOLATILITY": 0.15,
+    "SCORE_WEIGHTS": {
+      "PRICE_BREAKOUT": 30,
+      "VOLUME_BREAKOUT": 25,
+      "RSI_SIGNAL": 15,
+      "MACD_SIGNAL": 10,
+      "MA_SIGNAL": 10,
+      "PATTERN_SIGNAL": 10
+    },
+    "MIN_BREAKOUT_SCORE": 30,
+    "MAX_RESULTS": 20,
+    "SAVE_RESULTS": true,
+    "LOG_LEVEL": "INFO",
+    "CANDLE_INTERVAL": "1day",
+    "MAX_INSTRUMENTS_TO_SCAN": 50,
+    "BATCH_SIZE": 5,
+    "BATCH_DELAY": 1000,
+    "MONITORING_INTERVAL": 300000,
+    "ENABLE_ALERTS": true,
+    "ALERT_THRESHOLDS": {
+      "STRONG_BREAKOUT": 70,
+      "MODERATE_BREAKOUT": 50,
+      "WEAK_BREAKOUT": 30
+    },
+    "SECTOR_FILTERS": {
+      "ENABLED": false,
+      "INCLUDED_SECTORS": [
+        "BANKING",
+        "IT",
+        "PHARMA",
+        "AUTO",
+        "ENERGY"
+      ],
+      "EXCLUDED_SECTORS": []
+    },
+    "MARKET_CAP_FILTERS": {
+      "ENABLED": false,
+      "MIN_MARKET_CAP": 10000,
+      "MAX_MARKET_CAP": 100000
+    },
+    "TIME_FILTERS": {
+      "ENABLED": true,
+      "START_TIME": "09:15",
+      "END_TIME": "15:30",
+      "TIMEZONE": "Asia/Kolkata"
+    },
+    "PATTERNS": {
+      "DOUBLE_TOP": {
+        "ENABLED": true,
+        "MIN_PEAK_DISTANCE": 5,
+        "MAX_PRICE_DIFFERENCE": 0.02
+      },
+      "DOUBLE_BOTTOM": {
+        "ENABLED": true,
+        "MIN_TROUGH_DISTANCE": 5,
+        "MAX_PRICE_DIFFERENCE": 0.02
+      },
+      "ASCENDING_TRIANGLE": {
+        "ENABLED": true,
+        "MIN_TOUCHES": 3,
+        "MAX_RESISTANCE_VARIANCE": 0.03
+      },
+      "DESCENDING_TRIANGLE": {
+        "ENABLED": true,
+        "MIN_TOUCHES": 3,
+        "MAX_SUPPORT_VARIANCE": 0.03
+      },
+      "FLAG_PATTERN": {
+        "ENABLED": false,
+        "MIN_FLAG_LENGTH": 5,
+        "MAX_FLAG_LENGTH": 20
+      }
+    },
+    "TRADING_STRATEGY": {
+      "ENTRY_SIGNALS": {
+        "STRONG_BREAKOUT": {
+          "MIN_SCORE": 70,
+          "MIN_VOLUME_CONFIRMATION": true,
+          "MIN_PATTERN_CONFIRMATION": true
+        },
+        "MODERATE_BREAKOUT": {
+          "MIN_SCORE": 50,
+          "MIN_VOLUME_CONFIRMATION": true,
+          "MIN_PATTERN_CONFIRMATION": false
+        },
+        "WEAK_BREAKOUT": {
+          "MIN_SCORE": 30,
+          "MIN_VOLUME_CONFIRMATION": false,
+          "MIN_PATTERN_CONFIRMATION": false
+        }
+      },
+      "RISK_MANAGEMENT": {
+        "STOP_LOSS_PERCENT": 2,
+        "TAKE_PROFIT_RATIO": 2,
+        "MAX_POSITION_SIZE": 0.05,
+        "MAX_DAILY_LOSS": 0.02,
+        "TIME_STOP_DAYS": 3
+      }
+    },
+    "PERFORMANCE": {
+      "ENABLE_CACHING": true,
+      "CACHE_DURATION": 86400000,
+      "ENABLE_PARALLEL_PROCESSING": true,
+      "MAX_CONCURRENT_REQUESTS": 3,
+      "ENABLE_COMPRESSION": true,
+      "ENABLE_PERFORMANCE_LOGGING": false
+    },
+    "NOTIFICATIONS": {
+      "CONSOLE": {
+        "ENABLED": true,
+        "SHOW_PROGRESS": true,
+        "SHOW_DETAILS": true
+      },
+      "FILE": {
+        "ENABLED": true,
+        "LOG_FILE": "breakout_scanner.log",
+        "RESULTS_FILE": "breakout_results.json"
+      },
+      "EMAIL": {
+        "ENABLED": false,
+        "SMTP_HOST": "smtp.gmail.com",
+        "SMTP_PORT": 587,
+        "SMTP_USER": "your-email@gmail.com",
+        "SMTP_PASS": "your-app-password",
+        "TO_EMAIL": "alerts@yourdomain.com"
+      },
+      "WEBHOOK": {
+        "ENABLED": false,
+        "URL": "https://your-webhook-url.com/breakout-alerts",
+        "METHOD": "POST",
+        "HEADERS": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer your-webhook-token"
+        }
+      }
+    },
+    "DEBUG": {
+      "ENABLE_DETAILED_LOGGING": false,
+      "SAVE_INTERMEDIATE_RESULTS": false,
+      "SHOW_API_TIMING": false,
+      "VALIDATE_DATA": true,
+      "TEST_MODE": false
+    }
+  },
+  "totalInstrumentsScanned": 5,
+  "opportunitiesFound": 5,
+  "demoMode": true,
+  "results": [
+    {
+      "symbol": "RELIANCE",
+      "instrumentKey": "NSE_EQ|INE002A01018",
+      "currentPrice": 2515.4,
+      "currentVolume": 11117052,
+      "breakoutScore": 85,
+      "timeframe": "1day",
+      "timeframeDescription": "1 Day",
+      "breakoutSignals": [
+        {
+          "type": "PRICE_BREAKOUT",
+          "signal": "RESISTANCE_BREAKOUT",
+          "strength": 30
+        },
+        {
+          "type": "VOLUME_BREAKOUT",
+          "signal": "HIGH_VOLUME",
+          "strength": 25
+        },
+        {
+          "type": "RSI_SIGNAL",
+          "signal": "OVERSOLD_BOUNCE",
+          "strength": 15
+        },
+        {
+          "type": "MACD_SIGNAL",
+          "signal": "BULLISH_CROSSOVER",
+          "strength": 10
+        },
+        {
+          "type": "MA_SIGNAL",
+          "signal": "BULLISH_ALIGNMENT",
+          "strength": 10
+        }
+      ],
+      "technicalIndicators": {
+        "rsi": 57.97011749731644,
+        "macd": {
+          "macd": 16.426084480657824,
+          "signal": 12.215710392126967,
+          "histogram": 3.234106844079998
+        },
+        "sma20": 2508.1857279895294,
+        "sma50": 2510.8388100271654,
+        "avgVolume": 8893641.6
+      },
+      "levels": {
+        "resistance": 2542.535518018153,
+        "support": 2495.4793041959156
+      },
+      "patterns": [
+        {
+          "type": "ASCENDING_TRIANGLE",
+          "confidence": 0.8,
+          "resistance": 2542.535518018153
+        }
+      ],
+      "breakoutDetails": {
+        "date": "2025-07-05",
+        "time": "15:01:02",
+        "dateTime": "2025-07-05T09:31:02.672Z",
+        "candleInterval": "1day",
+        "candleFrequency": "1 Day",
+        "breakoutCandle": {
+          "open": 2512.9387918731973,
+          "high": 2528.8996769679225,
+          "low": 2504.5595087011243,
+          "close": 2515.4,
+          "volume": 11117052,
+          "bodySize": 2.4612081268028305,
+          "upperShadow": 13.499676967922369,
+          "lowerShadow": 8.379283172072974,
+          "isBullish": true,
+          "isBearish": false,
+          "isDoji": false
+        },
+        "tradingViewFormat": {
+          "date": "2025-07-05",
+          "time": "15:01:02",
+          "interval": "1day",
+          "symbol": "RELIANCE",
+          "chartUrl": "https://www.tradingview.com/chart/?symbol=NSE:RELIANCE&interval=1D"
+        }
+      },
+      "timestamp": "2025-07-05T09:31:02.675Z"
+    },
+    {
+      "symbol": "TCS",
+      "instrumentKey": "NSE_EQ|INE467B01029",
+      "currentPrice": 3895.75,
+      "currentVolume": 5234567,
+      "breakoutScore": 78,
+      "timeframe": "1hour",
+      "timeframeDescription": "1 Hour",
+      "breakoutSignals": [
+        {
+          "type": "PRICE_BREAKOUT",
+          "signal": "RESISTANCE_BREAKOUT",
+          "strength": 30
+        },
+        {
+          "type": "VOLUME_BREAKOUT",
+          "signal": "HIGH_VOLUME",
+          "strength": 25
+        },
+        {
+          "type": "RSI_SIGNAL",
+          "signal": "OVERSOLD_BOUNCE",
+          "strength": 15
+        },
+        {
+          "type": "MACD_SIGNAL",
+          "signal": "BULLISH_CROSSOVER",
+          "strength": 10
+        },
+        {
+          "type": "MA_SIGNAL",
+          "signal": "BULLISH_ALIGNMENT",
+          "strength": 10
+        }
+      ],
+      "technicalIndicators": {
+        "rsi": 51.69596146588939,
+        "macd": {
+          "macd": 15.67006257571494,
+          "signal": 12.630305689484,
+          "histogram": 3.5189080576987664
+        },
+        "sma20": 3846.4582004281597,
+        "sma50": 3865.553653047739,
+        "avgVolume": 4187653.6
+      },
+      "levels": {
+        "resistance": 3918.52895135041,
+        "support": 3880.064466561747
+      },
+      "patterns": [
+        {
+          "type": "ASCENDING_TRIANGLE",
+          "confidence": 0.8,
+          "resistance": 3918.52895135041
+        }
+      ],
+      "breakoutDetails": {
+        "date": "2025-07-05",
+        "time": "15:01:02",
+        "dateTime": "2025-07-05T09:31:02.675Z",
+        "candleInterval": "1hour",
+        "candleFrequency": "1 Hour",
+        "breakoutCandle": {
+          "open": 3880.319326527999,
+          "high": 3897.361200210202,
+          "low": 3875.1470579539587,
+          "close": 3895.75,
+          "volume": 5234567,
+          "bodySize": 15.430673472001217,
+          "upperShadow": 1.6112002102017868,
+          "lowerShadow": 5.1722685740401175,
+          "isBullish": true,
+          "isBearish": false,
+          "isDoji": false
+        },
+        "tradingViewFormat": {
+          "date": "2025-07-05",
+          "time": "15:01:02",
+          "interval": "1hour",
+          "symbol": "TCS",
+          "chartUrl": "https://www.tradingview.com/chart/?symbol=NSE:TCS&interval=60"
+        }
+      },
+      "timestamp": "2025-07-05T09:31:02.675Z"
+    },
+    {
+      "symbol": "INFY",
+      "instrumentKey": "NSE_EQ|INE009A01021",
+      "currentPrice": 1456.8,
+      "currentVolume": 8765432,
+      "breakoutScore": 72,
+      "timeframe": "15minute",
+      "timeframeDescription": "15 Minutes",
+      "breakoutSignals": [
+        {
+          "type": "PRICE_BREAKOUT",
+          "signal": "RESISTANCE_BREAKOUT",
+          "strength": 30
+        },
+        {
+          "type": "VOLUME_BREAKOUT",
+          "signal": "HIGH_VOLUME",
+          "strength": 25
+        },
+        {
+          "type": "RSI_SIGNAL",
+          "signal": "OVERSOLD_BOUNCE",
+          "strength": 15
+        },
+        {
+          "type": "MACD_SIGNAL",
+          "signal": "BULLISH_CROSSOVER",
+          "strength": 10
+        },
+        {
+          "type": "MA_SIGNAL",
+          "signal": "BULLISH_ALIGNMENT",
+          "strength": 10
+        }
+      ],
+      "technicalIndicators": {
+        "rsi": 55.61662571921166,
+        "macd": {
+          "macd": 15.937533750352555,
+          "signal": 10.742327322126917,
+          "histogram": 2.656844354342673
+        },
+        "sma20": 1437.2173147384822,
+        "sma50": 1455.8589821931437,
+        "avgVolume": 7012345.600000001
+      },
+      "levels": {
+        "resistance": 1485.7062508266183,
+        "support": 1449.331289595986
+      },
+      "patterns": [
+        {
+          "type": "ASCENDING_TRIANGLE",
+          "confidence": 0.8,
+          "resistance": 1485.7062508266183
+        }
+      ],
+      "breakoutDetails": {
+        "date": "2025-07-05",
+        "time": "15:01:02",
+        "dateTime": "2025-07-05T09:31:02.675Z",
+        "candleInterval": "15minute",
+        "candleFrequency": "15 Minutes",
+        "breakoutCandle": {
+          "open": 1454.9128469144819,
+          "high": 1467.8055938048608,
+          "low": 1448.2197304476383,
+          "close": 1456.8,
+          "volume": 8765432,
+          "bodySize": 1.8871530855180936,
+          "upperShadow": 11.005593804860837,
+          "lowerShadow": 6.6931164668435486,
+          "isBullish": true,
+          "isBearish": false,
+          "isDoji": true
+        },
+        "tradingViewFormat": {
+          "date": "2025-07-05",
+          "time": "15:01:02",
+          "interval": "15minute",
+          "symbol": "INFY",
+          "chartUrl": "https://www.tradingview.com/chart/?symbol=NSE:INFY&interval=15"
+        }
+      },
+      "timestamp": "2025-07-05T09:31:02.675Z"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "instrumentKey": "NSE_EQ|INE040A01034",
+      "currentPrice": 1678.9,
+      "currentVolume": 6543210,
+      "breakoutScore": 68,
+      "timeframe": "1day",
+      "timeframeDescription": "1 Day",
+      "breakoutSignals": [
+        {
+          "type": "PRICE_BREAKOUT",
+          "signal": "RESISTANCE_BREAKOUT",
+          "strength": 30
+        },
+        {
+          "type": "VOLUME_BREAKOUT",
+          "signal": "HIGH_VOLUME",
+          "strength": 25
+        },
+        {
+          "type": "RSI_SIGNAL",
+          "signal": "OVERSOLD_BOUNCE",
+          "strength": 15
+        },
+        {
+          "type": "MACD_SIGNAL",
+          "signal": "BULLISH_CROSSOVER",
+          "strength": 10
+        },
+        {
+          "type": "MA_SIGNAL",
+          "signal": "BULLISH_ALIGNMENT",
+          "strength": 10
+        }
+      ],
+      "technicalIndicators": {
+        "rsi": 54.14142807165028,
+        "macd": {
+          "macd": 12.532264758298748,
+          "signal": 12.06812708090265,
+          "histogram": 2.8850324222597807
+        },
+        "sma20": 1658.779893676097,
+        "sma50": 1609.8105799882878,
+        "avgVolume": 5234568
+      },
+      "levels": {
+        "resistance": 1703.7413289173642,
+        "support": 1660.791509383435
+      },
+      "patterns": [
+        {
+          "type": "ASCENDING_TRIANGLE",
+          "confidence": 0.8,
+          "resistance": 1703.7413289173642
+        }
+      ],
+      "breakoutDetails": {
+        "date": "2025-07-05",
+        "time": "15:01:02",
+        "dateTime": "2025-07-05T09:31:02.675Z",
+        "candleInterval": "1day",
+        "candleFrequency": "1 Day",
+        "breakoutCandle": {
+          "open": 1667.230663774996,
+          "high": 1688.2000469289123,
+          "low": 1664.9019279592592,
+          "close": 1678.9,
+          "volume": 6543210,
+          "bodySize": 11.669336225004145,
+          "upperShadow": 9.300046928912252,
+          "lowerShadow": 2.3287358157367635,
+          "isBullish": true,
+          "isBearish": false,
+          "isDoji": false
+        },
+        "tradingViewFormat": {
+          "date": "2025-07-05",
+          "time": "15:01:02",
+          "interval": "1day",
+          "symbol": "HDFCBANK",
+          "chartUrl": "https://www.tradingview.com/chart/?symbol=NSE:HDFCBANK&interval=1D"
+        }
+      },
+      "timestamp": "2025-07-05T09:31:02.675Z"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "instrumentKey": "NSE_EQ|INE090A01021",
+      "currentPrice": 987.65,
+      "currentVolume": 9876543,
+      "breakoutScore": 65,
+      "timeframe": "1hour",
+      "timeframeDescription": "1 Hour",
+      "breakoutSignals": [
+        {
+          "type": "PRICE_BREAKOUT",
+          "signal": "RESISTANCE_BREAKOUT",
+          "strength": 30
+        },
+        {
+          "type": "VOLUME_BREAKOUT",
+          "signal": "HIGH_VOLUME",
+          "strength": 25
+        },
+        {
+          "type": "RSI_SIGNAL",
+          "signal": "OVERSOLD_BOUNCE",
+          "strength": 15
+        },
+        {
+          "type": "MACD_SIGNAL",
+          "signal": "BULLISH_CROSSOVER",
+          "strength": 10
+        },
+        {
+          "type": "MA_SIGNAL",
+          "signal": "BULLISH_ALIGNMENT",
+          "strength": 10
+        }
+      ],
+      "technicalIndicators": {
+        "rsi": 45.74893518292107,
+        "macd": {
+          "macd": 14.511387046758774,
+          "signal": 10.579911750842385,
+          "histogram": 3.634828596836372
+        },
+        "sma20": 980.088818979443,
+        "sma50": 926.5140276652193,
+        "avgVolume": 7901234.4
+      },
+      "levels": {
+        "resistance": 1013.8440791507944,
+        "support": 976.6559252245353
+      },
+      "patterns": [
+        {
+          "type": "ASCENDING_TRIANGLE",
+          "confidence": 0.8,
+          "resistance": 1013.8440791507944
+        }
+      ],
+      "breakoutDetails": {
+        "date": "2025-07-05",
+        "time": "15:01:02",
+        "dateTime": "2025-07-05T09:31:02.675Z",
+        "candleInterval": "1hour",
+        "candleFrequency": "1 Hour",
+        "breakoutCandle": {
+          "open": 979.2635975518916,
+          "high": 990.0260864417422,
+          "low": 978.0591887116017,
+          "close": 987.65,
+          "volume": 9876543,
+          "bodySize": 8.386402448108356,
+          "upperShadow": 2.3760864417422454,
+          "lowerShadow": 1.2044088402899433,
+          "isBullish": true,
+          "isBearish": false,
+          "isDoji": false
+        },
+        "tradingViewFormat": {
+          "date": "2025-07-05",
+          "time": "15:01:02",
+          "interval": "1hour",
+          "symbol": "ICICIBANK",
+          "chartUrl": "https://www.tradingview.com/chart/?symbol=NSE:ICICIBANK&interval=60"
+        }
+      },
+      "timestamp": "2025-07-05T09:31:02.675Z"
+    }
+  ]
+}
