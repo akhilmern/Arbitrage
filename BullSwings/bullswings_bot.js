@@ -26,7 +26,7 @@ class BullSwingsBot {
     // Initialize components
     this.dataManager = new DataManager();
     this.scanner = new Scanner(this.dataManager);
-    this.tradingEngine = new TradingEngine();
+    this.tradingEngine = new TradingEngine(this.dataManager);
     
     // Performance tracking
     this.scanCount = 0;
@@ -133,6 +133,11 @@ class BullSwingsBot {
       
       console.log(`\n🔍 Processing ${validSignals.length} valid signals...`);
       
+      // Debug: Print signalStrength and entryCondition for each valid signal
+      validSignals.forEach(signal => {
+        console.log(`DEBUG: ${signal.symbol} | signalStrength: ${signal.signal.signalStrength} | entryCondition: ${signal.signal.entryCondition}`);
+      });
+      
       // Sort by ranking score and entry condition
       const entrySignals = validSignals
         .filter(signal => signal.signal.entryCondition)
@@ -162,14 +167,12 @@ class BullSwingsBot {
   updatePositions() {
     try {
       const positions = this.tradingEngine.getPositions();
-      
       for (const position of positions) {
         // Get current price from data manager (prefer real-time LTP)
         const instrumentData = this.dataManager.getInstrumentData(position.symbol);
-        
-        if (instrumentData) {
-          let currentPrice = instrumentData.candles[instrumentData.candles.length - 1].close;
-          
+        if (instrumentData && instrumentData.candles && instrumentData.candles.length > 0) {
+          let lastCandle = instrumentData.candles[instrumentData.candles.length - 1];
+          let currentPrice = lastCandle.close;
           // Use real-time LTP if available
           if (instrumentData.lastLTP && typeof instrumentData.lastLTP === 'number') {
             const hasRecentData = this.dataManager.hasRecentRealTimeData(position.symbol, 30);
@@ -177,11 +180,12 @@ class BullSwingsBot {
               currentPrice = instrumentData.lastLTP;
             }
           }
-          
           this.tradingEngine.updatePosition(position.symbol, currentPrice);
+        } else {
+          // Log and skip if no valid data
+          console.warn(`⚠️ No valid instrument data or candles for ${position.symbol}, skipping update.`);
         }
       }
-      
     } catch (error) {
       console.error('❌ Error updating positions:', error.message);
     }

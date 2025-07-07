@@ -1,0 +1,284 @@
+[
+  {
+    "name": "RELIANCE INDUSTRIES LTD",
+    "symbol": "RELIANCE",
+    "nseKey": "NSE_EQ|INE002A01018",
+    "bseKey": "BSE_EQ|INE002A01018"
+  },
+  {
+    "name": "TATA CONSULTANCY SERV LT",
+    "symbol": "TCS",
+    "nseKey": "NSE_EQ|INE467B01029",
+    "bseKey": "BSE_EQ|INE467B01029"
+  },
+  {
+    "name": "INFOSYS LIMITED",
+    "symbol": "INFY",
+    "nseKey": "NSE_EQ|INE009A01021",
+    "bseKey": "BSE_EQ|INE009A01021"
+  },
+  {
+    "name": "ICICI BANK LTD.",
+    "symbol": "ICICIBANK",
+    "nseKey": "NSE_EQ|INE090A01021",
+    "bseKey": "BSE_EQ|INE090A01021"
+  },
+  {
+    "name": "AXIS BANK LIMITED",
+    "symbol": "AXISBANK",
+    "nseKey": "NSE_EQ|INE238A01034",
+    "bseKey": "BSE_EQ|INE238A01034"
+  },
+  {
+    "name": "KOTAK MAHINDRA BANK LTD",
+    "symbol": "KOTAKBANK",
+    "nseKey": "NSE_EQ|INE237A01028",
+    "bseKey": "BSE_EQ|INE237A01028"
+  },
+  {
+    "name": "STATE BANK OF INDIA",
+    "symbol": "SBIN",
+    "nseKey": "NSE_EQ|INE062A01020",
+    "bseKey": "BSE_EQ|INE062A01020"
+  },
+  {
+    "name": "BANK OF BARODA",
+    "symbol": "BANKBARODA",
+    "nseKey": "NSE_EQ|INE028A01039",
+    "bseKey": "BSE_EQ|INE028A01039"
+  },
+  {
+    "name": "LARSEN & TOUBRO LTD.",
+    "symbol": "LT",
+    "nseKey": "NSE_EQ|INE018A01030",
+    "bseKey": "BSE_EQ|INE018A01030"
+  },
+  {
+    "name": "HINDUSTAN UNILEVER LTD.",
+    "symbol": "HINDUNILVR",
+    "nseKey": "NSE_EQ|INE030A01027",
+    "bseKey": "BSE_EQ|INE030A01027"
+  },
+  {
+    "name": "ITC LIMITED",
+    "symbol": "ITC",
+    "nseKey": "NSE_EQ|INE154A01025",
+    "bseKey": "BSE_EQ|INE154A01025"
+  },
+  {
+    "name": "MARUTI SUZUKI INDIA LTD.",
+    "symbol": "MARUTI",
+    "nseKey": "NSE_EQ|INE585B01010",
+    "bseKey": "BSE_EQ|INE585B01010"
+  },
+  {
+    "name": "TATA MOTORS LIMITED",
+    "symbol": "TATAMOTORS",
+    "nseKey": "NSE_EQ|INE155A01022",
+    "bseKey": "BSE_EQ|INE155A01022"
+  },
+  {
+    "name": "MAHINDRA & MAHINDRA LTD",
+    "symbol": "M&M",
+    "nseKey": "NSE_EQ|INE101A01026",
+    "bseKey": "BSE_EQ|INE101A01026"
+  },
+  {
+    "name": "BAJAJ AUTO LIMITED",
+    "symbol": "BAJAJ-AUTO",
+    "nseKey": "NSE_EQ|INE917I01010",
+    "bseKey": "BSE_EQ|INE917I01010"
+  },
+  {
+    "name": "BHARTI AIRTEL LIMITED",
+    "symbol": "BHARTIARTL",
+    "nseKey": "NSE_EQ|INE397D01024",
+    "bseKey": "BSE_EQ|INE397D01024"
+  },
+  {
+    "name": "COAL INDIA LIMITED",
+    "symbol": "COALINDIA",
+    "nseKey": "NSE_EQ|INE522F01014",
+    "bseKey": "BSE_EQ|INE522F01014"
+  },
+  {
+    "name": "NTPC LTD",
+    "symbol": "NTPC",
+    "nseKey": "NSE_EQ|INE733E01010",
+    "bseKey": "BSE_EQ|INE733E01010"
+  },
+  {
+    "name": "POWER GRID CORP. LTD.",
+    "symbol": "POWERGRID",
+    "nseKey": "NSE_EQ|INE752E01010",
+    "bseKey": "BSE_EQ|INE752E01010"
+  },
+  {
+    "name": "TATA STEEL LIMITED",
+    "symbol": "TATASTEEL",
+    "nseKey": "NSE_EQ|INE081A01020",
+    "bseKey": "BSE_EQ|INE081A01020"
+  },
+  {
+    "name": "JSW STEEL LIMITED",
+    "symbol": "JSWSTEEL",
+    "nseKey": "NSE_EQ|INE019A01038",
+    "bseKey": "BSE_EQ|INE019A01038"
+  },
+  {
+    "name": "HINDALCO  INDUSTRIES  LTD",
+    "symbol": "HINDALCO",
+    "nseKey": "NSE_EQ|INE038A01020",
+    "bseKey": "BSE_EQ|INE038A01020"
+  },
+  {
+    "name": "ADANI ENTERPRISES LIMITED",
+    "symbol": "ADANIENT",
+    "nseKey": "NSE_EQ|INE423A01024",
+    "bseKey": "BSE_EQ|INE423A01024"
+  },
+  {
+    "name": "ADANI PORT & SEZ LTD",
+    "symbol": "ADANIPORTS",
+    "nseKey": "NSE_EQ|INE742F01042",
+    "bseKey": "BSE_EQ|INE742F01042"
+  },
+  {
+    "name": "DLF LIMITED",
+    "symbol": "DLF",
+    "nseKey": "NSE_EQ|INE271C01023",
+    "bseKey": "BSE_EQ|INE271C01023"
+  },
+  {
+    "name": "GODREJ PROPERTIES LTD",
+    "symbol": "GODREJPROP",
+    "nseKey": "NSE_EQ|INE484J01027",
+    "bseKey": "BSE_EQ|INE484J01027"
+  },
+  {
+    "name": "ASIAN PAINTS LIMITED",
+    "symbol": "ASIANPAINT",
+    "nseKey": "NSE_EQ|INE021A01026",
+    "bseKey": "BSE_EQ|INE021A01026"
+  },
+  {
+    "name": "PIDILITE INDUSTRIES LTD",
+    "symbol": "PIDILITIND",
+    "nseKey": "NSE_EQ|INE318A01026",
+    "bseKey": "BSE_EQ|INE318A01026"
+  },
+  {
+    "name": "DIVI S LABORATORIES LTD",
+    "symbol": "DIVISLAB",
+    "nseKey": "NSE_EQ|INE361B01024",
+    "bseKey": "BSE_EQ|INE361B01024"
+  },
+  {
+    "name": "SUN PHARMACEUTICAL IND L",
+    "symbol": "SUNPHARMA",
+    "nseKey": "NSE_EQ|INE044A01036",
+    "bseKey": "BSE_EQ|INE044A01036"
+  },
+  {
+    "name": "CIPLA LTD",
+    "symbol": "CIPLA",
+    "nseKey": "NSE_EQ|INE059A01026",
+    "bseKey": "BSE_EQ|INE059A01026"
+  },
+  {
+    "name": "DR. REDDY S LABORATORIES",
+    "symbol": "DRREDDY",
+    "nseKey": "NSE_EQ|INE089A01031",
+    "bseKey": "BSE_EQ|INE089A01031"
+  },
+  {
+    "name": "BAJAJ FINANCE LIMITED",
+    "symbol": "BAJFINANCE",
+    "nseKey": "NSE_EQ|INE296A01032",
+    "bseKey": "BSE_EQ|INE296A01032"
+  },
+  {
+    "name": "BAJAJ FINSERV LTD.",
+    "symbol": "BAJAJFINSV",
+    "nseKey": "NSE_EQ|INE918I01026",
+    "bseKey": "BSE_EQ|INE918I01026"
+  },
+  {
+    "name": "HCL TECHNOLOGIES LTD",
+    "symbol": "HCLTECH",
+    "nseKey": "NSE_EQ|INE860A01027",
+    "bseKey": "BSE_EQ|INE860A01027"
+  },
+  {
+    "name": "TECH MAHINDRA LIMITED",
+    "symbol": "TECHM",
+    "nseKey": "NSE_EQ|INE669C01036",
+    "bseKey": "BSE_EQ|INE669C01036"
+  },
+  {
+    "name": "WIPRO LTD",
+    "symbol": "WIPRO",
+    "nseKey": "NSE_EQ|INE075A01022",
+    "bseKey": "BSE_EQ|INE075A01022"
+  },
+  {
+    "name": "LARSEN & TOUBRO INFOTECH",
+    "symbol": "LTI",
+    "nseKey": "NSE_EQ|INE214T01019",
+    "bseKey": "BSE_EQ|INE214T01019"
+  },
+  {
+    "name": "ULTRATECH CEMENT LIMITED",
+    "symbol": "ULTRACEMCO",
+    "nseKey": "NSE_EQ|INE481G01011",
+    "bseKey": "BSE_EQ|INE481G01011"
+  },
+  {
+    "name": "SHREE CEMENT LIMITED",
+    "symbol": "SHREECEM",
+    "nseKey": "NSE_EQ|INE070A01015",
+    "bseKey": "BSE_EQ|INE070A01015"
+  },
+  {
+    "name": "GRASIM INDUSTRIES LTD",
+    "symbol": "GRASIM",
+    "nseKey": "NSE_EQ|INE047A01021",
+    "bseKey": "BSE_EQ|INE047A01021"
+  },
+  {
+    "name": "EICHER MOTORS LTD",
+    "symbol": "EICHERMOT",
+    "nseKey": "NSE_EQ|INE066A01021",
+    "bseKey": "BSE_EQ|INE066A01021"
+  },
+  {
+    "name": "INDUSIND BANK LIMITED",
+    "symbol": "INDUSINDBK",
+    "nseKey": "NSE_EQ|INE095A01012",
+    "bseKey": "BSE_EQ|INE095A01012"
+  },
+  {
+    "name": "INFO EDGE (I) LTD",
+    "symbol": "NAUKRI",
+    "nseKey": "NSE_EQ|INE663F01032",
+    "bseKey": "BSE_EQ|INE663F01032"
+  },
+  {
+    "name": "TATA CONSUMER PRODUCT LTD",
+    "symbol": "TATACONSUM",
+    "nseKey": "NSE_EQ|INE192A01025",
+    "bseKey": "BSE_EQ|INE192A01025"
+  },
+  {
+    "name": "PVR INOX LIMITED",
+    "symbol": "PVRINOX",
+    "nseKey": "NSE_EQ|INE191H01014",
+    "bseKey": "BSE_EQ|532689"
+  },
+  {
+    "name": "JINDAL STEEL & POWER LTD",
+    "symbol": "JINDALSTEL",
+    "nseKey": "NSE_EQ|INE749A01030",
+    "bseKey": "BSE_EQ|INE749A01030"
+  }
+]

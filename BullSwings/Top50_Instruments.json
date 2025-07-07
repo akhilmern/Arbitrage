@@ -18,12 +18,6 @@
     "bseKey": "BSE_EQ|INE009A01021"
   },
   {
-    "name": "HDFC BANK LTD",
-    "symbol": "HDFCBANK",
-    "nseKey": "NSE_EQ|INE040A01034",
-    "bseKey": "BSE_EQ|INE040A01034"
-  },
-  {
     "name": "ICICI BANK LTD.",
     "symbol": "ICICIBANK",
     "nseKey": "NSE_EQ|INE090A01021",
@@ -52,12 +46,6 @@
     "symbol": "BANKBARODA",
     "nseKey": "NSE_EQ|INE028A01039",
     "bseKey": "BSE_EQ|INE028A01039"
-  },
-  {
-    "name": "HDFC LTD",
-    "symbol": "HDFC",
-    "nseKey": "NSE_EQ|INE001A01036",
-    "bseKey": "BSE_EQ|500010"
   },
   {
     "name": "LARSEN & TOUBRO LTD.",

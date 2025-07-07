@@ -146,7 +146,7 @@ class DataManager {
   /**
    * Fetch historical data for an instrument
    */
-  async fetchHistoricalData(symbol, days = 30) {
+  async fetchHistoricalData(symbol, days = 7) {
     const instrument = this.instruments.get(symbol);
     if (!instrument) {
       console.error(`❌ Instrument not found: ${symbol}`);
@@ -284,14 +284,19 @@ class DataManager {
         try {
           // Try protobuf decoding first
           const decodedData = this.decodeProtobuf(data);
-          
           if (decodedData && decodedData.feeds) {
-            // Process protobuf data
-            this.processProtobufData(decodedData);
+            try {
+              this.processProtobufData(decodedData);
+            } catch (err) {
+              console.error('❌ Error in processProtobufData:', err);
+            }
           } else {
-            // Fallback to JSON parsing
-            const msg = JSON.parse(data);
-            this.processJsonData(msg);
+            try {
+              const msg = JSON.parse(data);
+              this.processJsonData(msg);
+            } catch (err) {
+              console.error('❌ Error in processJsonData:', err);
+            }
           }
         } catch (err) {
           // Log the raw data for debugging
@@ -330,42 +335,44 @@ class DataManager {
    * Process protobuf market data
    */
   processProtobufData(feedResponse) {
-    if (!feedResponse.feeds) return;
-
-    let updateCount = 0;
-    Object.entries(feedResponse.feeds).forEach(([instrumentKey, feed]) => {
-      const symbol = this.getSymbolByInstrumentKey(instrumentKey);
-      if (!symbol) return;
-
-      const instrument = this.instruments.get(symbol);
-      if (!instrument) return;
-
-      let lastPrice = null;
-      let volume = 0;
-
-      // Extract data based on feed type
-      if (feed.fullFeed) {
-        if (feed.fullFeed.marketFF) {
-          const marketData = feed.fullFeed.marketFF;
-          lastPrice = marketData.ltpc?.ltp || null;
-          volume = marketData.vtt || 0;
-        } else if (feed.fullFeed.indexFF) {
-          const indexData = feed.fullFeed.indexFF;
-          lastPrice = indexData.ltpc?.ltp || null;
+    try {
+      if (!feedResponse.feeds) return;
+      let updateCount = 0;
+      Object.entries(feedResponse.feeds).forEach(([instrumentKey, feed]) => {
+        const symbol = this.getSymbolByInstrumentKey(instrumentKey);
+        if (!symbol) return;
+        const instrument = this.instruments.get(symbol);
+        if (!instrument) return;
+        let lastPrice = null;
+        let volume = 0;
+        // Extract data based on feed type
+        if (feed.fullFeed) {
+          if (feed.fullFeed.marketFF) {
+            const marketData = feed.fullFeed.marketFF;
+            lastPrice = marketData.ltpc?.ltp || null;
+            volume = marketData.vtt || 0;
+          } else if (feed.fullFeed.indexFF) {
+            const indexData = feed.fullFeed.indexFF;
+            lastPrice = indexData.ltpc?.ltp || null;
+          }
+        } else if (feed.ltpc) {
+          lastPrice = feed.ltpc.ltp || null;
         }
-      } else if (feed.ltpc) {
-        lastPrice = feed.ltpc.ltp || null;
+        if (lastPrice !== null) {
+          try {
+            this.updateInstrumentPrice(symbol, lastPrice, volume);
+          } catch (err) {
+            console.error(`❌ Error in updateInstrumentPrice for ${symbol}:`, err);
+          }
+          updateCount++;
+        }
+      });
+      // Log batch updates periodically
+      if (updateCount > 0 && Math.random() < 0.1) { // Log ~10% of batches
+        console.log(`📊 WebSocket batch: Updated ${updateCount} instruments`);
       }
-
-      if (lastPrice !== null) {
-        this.updateInstrumentPrice(symbol, lastPrice, volume);
-        updateCount++;
-      }
-    });
-    
-    // Log batch updates periodically
-    if (updateCount > 0 && Math.random() < 0.1) { // Log ~10% of batches
-      console.log(`📊 WebSocket batch: Updated ${updateCount} instruments`);
+    } catch (err) {
+      console.error('❌ Error in processProtobufData:', err);
     }
   }
 
@@ -373,12 +380,20 @@ class DataManager {
    * Process JSON market data (fallback)
    */
   processJsonData(msg) {
-    if (msg && msg.data && msg.data.instrumentKey && msg.data.lastPrice) {
-      const symbol = this.getSymbolByInstrumentKey(msg.data.instrumentKey);
-      if (symbol) {
-        const volume = msg.data.volumeTradedToday || 0;
-        this.updateInstrumentPrice(symbol, msg.data.lastPrice, volume);
+    try {
+      if (msg && msg.data && msg.data.instrumentKey && msg.data.lastPrice) {
+        const symbol = this.getSymbolByInstrumentKey(msg.data.instrumentKey);
+        if (symbol) {
+          const volume = msg.data.volumeTradedToday || 0;
+          try {
+            this.updateInstrumentPrice(symbol, msg.data.lastPrice, volume);
+          } catch (err) {
+            console.error(`❌ Error in updateInstrumentPrice for ${symbol}:`, err);
+          }
+        }
       }
+    } catch (err) {
+      console.error('❌ Error in processJsonData:', err);
     }
   }
 
@@ -386,41 +401,42 @@ class DataManager {
    * Update instrument price and create/update candles
    */
   updateInstrumentPrice(symbol, lastPrice, volume) {
-    const instrument = this.instruments.get(symbol);
-    if (!instrument) return;
-    
-    // Update latest LTP from WebSocket
-    const oldLTP = instrument.lastLTP;
-    instrument.lastLTP = lastPrice;
-    
-    // Log LTP updates for debugging
-    // if (oldLTP !== lastPrice) {
-    //   console.log(`📡 LTP Update: ${symbol} ₹${oldLTP?.toFixed(2) || 'N/A'} → ₹${lastPrice.toFixed(2)}`);
-    // }
-    
-    const now = new Date();
-    const lastCandle = instrument.candles[instrument.candles.length - 1];
-    if (!lastCandle || now - lastCandle.timestamp >= 60000) {
-      // New candle
-      instrument.candles.push({
-        timestamp: new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), now.getMinutes(), 0, 0),
-        open: lastPrice,
-        high: lastPrice,
-        low: lastPrice,
-        close: lastPrice,
-        volume: volume
-      });
-      if (instrument.candles.length > this.config.DATA.MAX_CANDLES) {
-        instrument.candles.shift();
+    try {
+      const instrument = this.instruments.get(symbol);
+      if (!instrument) return;
+      // Update latest LTP from WebSocket
+      const oldLTP = instrument.lastLTP;
+      instrument.lastLTP = lastPrice;
+      // Log LTP updates for debugging
+      // if (oldLTP !== lastPrice) {
+      //   console.log(`📡 LTP Update: ${symbol} ₹${oldLTP?.toFixed(2) || 'N/A'} → ₹${lastPrice.toFixed(2)}`);
+      // }
+      const now = new Date();
+      const lastCandle = instrument.candles[instrument.candles.length - 1];
+      if (!lastCandle || now - lastCandle.timestamp >= 60000) {
+        // New candle
+        instrument.candles.push({
+          timestamp: new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), now.getMinutes(), 0, 0),
+          open: lastPrice,
+          high: lastPrice,
+          low: lastPrice,
+          close: lastPrice,
+          volume: volume
+        });
+        if (instrument.candles.length > this.config.DATA.MAX_CANDLES) {
+          instrument.candles.shift();
+        }
+      } else {
+        // Update current candle
+        lastCandle.close = lastPrice;
+        if (lastPrice > lastCandle.high) lastCandle.high = lastPrice;
+        if (lastPrice < lastCandle.low) lastCandle.low = lastPrice;
+        lastCandle.volume = volume;
       }
-    } else {
-      // Update current candle
-      lastCandle.close = lastPrice;
-      if (lastPrice > lastCandle.high) lastCandle.high = lastPrice;
-      if (lastPrice < lastCandle.low) lastCandle.low = lastPrice;
-      lastCandle.volume = volume;
+      instrument.lastUpdate = now;
+    } catch (err) {
+      console.error(`❌ Error in updateInstrumentPrice for ${symbol}:`, err);
     }
-    instrument.lastUpdate = now;
   }
 
   /**

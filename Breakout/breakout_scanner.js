@@ -610,9 +610,18 @@ async function scanBreakouts() {
         console.log(`   🔻 Lower Shadow: ₹${candle.lowerShadow.toFixed(2)}`);
         console.log(`   🎯 Candle Type: ${candle.isBullish ? '🟢 BULLISH' : candle.isBearish ? '🔴 BEARISH' : '⚪ DOJI'}`);
         
-        console.log(`\n🚀 BREAKOUT SIGNALS:`);
-        result.breakoutSignals.forEach(signal => {
-          console.log(`   • ${signal.type}: ${signal.signal} (${signal.strength} pts)`);
+        // Show top 5 signals by strength
+        const topSignals = result.breakoutSignals
+          .slice() // copy
+          .sort((a, b) => b.strength - a.strength)
+          .slice(0, 5);
+        console.log(`\n🚀 TOP 5 BREAKOUT SIGNALS:`);
+        topSignals.forEach(signal => {
+          let details = '';
+          if (signal.details) {
+            details = ` | Details: ${JSON.stringify(signal.details)}`;
+          }
+          console.log(`   • ${signal.type}: ${signal.signal} (${signal.strength} pts)${details}`);
         });
         
         if (result.technicalIndicators.rsi) {
@@ -652,7 +661,13 @@ async function scanBreakouts() {
         configuration: CONFIG,
         totalInstrumentsScanned: instrumentsToScan.length,
         opportunitiesFound: results.length,
-        results: results
+        results: results.map(r => ({
+          ...r,
+          top5Signals: r.breakoutSignals
+            .slice()
+            .sort((a, b) => b.strength - a.strength)
+            .slice(0, 5)
+        }))
       };
       
       fs.writeFileSync(outputFile, JSON.stringify(outputData, null, 2));

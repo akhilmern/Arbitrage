@@ -207,10 +207,7 @@ class TechnicalIndicators {
    * Detect volume spike
    */
   detectVolumeSpike(volume, avgVolume) {
-    if (!avgVolume || avgVolume === 0) {
-      return false;
-    }
-    return volume > avgVolume * this.config.VOLUME_MULTIPLIER;
+    return volume > avgVolume;
   }
 
   /**
@@ -379,17 +376,20 @@ class TechnicalIndicators {
    * Generate complete signal analysis
    */
   generateSignal(indicators) {
+    const config = require('./config.js');
+    const configEntry = config.ENTRY_CONDITIONS;
     const supertrendFlip = this.isSupertrendFlip(indicators);
     const rsiConditions = this.checkRSIConditions(indicators);
     const volumeOK = this.checkVolumeConditions(indicators);
     const bullishOverride = this.checkBullishOverride(indicators);
     const signalStrength = this.calculateSignalStrength(indicators);
 
-    // Main entry condition
-    const mainEntry = supertrendFlip && rsiConditions.rsiOK && volumeOK;
-    
-    // Final entry condition
-    const entryCondition = mainEntry || bullishOverride;
+    // Main entry logic using config
+    const mainEntry =
+      (!configEntry.REQUIRE_SUPERTREND_FLIP || supertrendFlip) &&
+      (!configEntry.REQUIRE_RSI_OK || rsiConditions.rsiOK) &&
+      (!configEntry.REQUIRE_VOLUME_OK || volumeOK);
+    const entryCondition = mainEntry || (configEntry.ALLOW_BULLISH_OVERRIDE && bullishOverride);
 
     return {
       // Signal conditions
@@ -400,17 +400,14 @@ class TechnicalIndicators {
       bullishOverride,
       mainEntry,
       entryCondition,
-      
       // Signal strength
       signalStrength,
-      
       // Current values
       currentPrice: indicators.candles[indicators.candles.length - 1].close,
       currentRSI: indicators.rsi,
       currentATR: indicators.atr,
       currentSupertrend: indicators.supertrend,
       currentDirection: indicators.direction,
-      
       // Timestamp
       timestamp: new Date().toISOString()
     };

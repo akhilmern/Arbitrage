@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2025-07-07T06:51:43.366Z",
+  "summary": {
+    "totalTrades": 0,
+    "closedTrades": 0,
+    "openTrades": 0,
+    "winningTrades": 0,
+    "losingTrades": 0,
+    "winRate": 0,
+    "totalPnL": 0,
+    "totalPnLPercent": 0,
+    "maxDrawdown": 0,
+    "initialCapital": 100000,
+    "currentCapital": 100000
+  },
+  "performance": {
+    "avgWin": 0,
+    "avgLoss": 0,
+    "bestTrade": {
+      "pnl": null
+    },
+    "worstTrade": {
+      "pnl": null
+    },
+    "avgHoldTime": 0
+  },
+  "trades": {
+    "closed": [],
+    "open": []
+  },
+  "analysis": {
+    "bySymbol": {},
+    "byExitReason": {},
+    "byTimeOfDay": {
+      "morning": {
+        "count": 0,
+        "totalPnL": 0,
+        "avgPnL": 0
+      },
+      "afternoon": {
+        "count": 0,
+        "totalPnL": 0,
+        "avgPnL": 0
+      },
+      "evening": {
+        "count": 0,
+        "totalPnL": 0,
+        "avgPnL": 0
+      }
+    }
+  }
+}

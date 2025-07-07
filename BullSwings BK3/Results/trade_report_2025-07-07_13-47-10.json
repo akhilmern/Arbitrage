@@ -1,0 +1,460 @@
+{
+  "generatedAt": "2025-07-07T08:17:10.545Z",
+  "summary": {
+    "totalTrades": 7,
+    "closedTrades": 5,
+    "openTrades": 2,
+    "winningTrades": 3,
+    "losingTrades": 1,
+    "winRate": 42.857142857142854,
+    "totalPnL": 5.400000000000546,
+    "totalPnLPercent": 0.005400000000000546,
+    "maxDrawdown": 0.0035999460008158085,
+    "initialCapital": 100000,
+    "currentCapital": 100005.4
+  },
+  "performance": {
+    "avgWin": 3,
+    "avgLoss": -3.5999999999994543,
+    "bestTrade": {
+      "id": "TRADE_1751876020482_82mz4uy7q",
+      "symbol": "EICHERMOT",
+      "type": "BUY",
+      "quantity": 3,
+      "entryPrice": 5686,
+      "positionValue": 17058,
+      "timestamp": "2025-07-07T08:13:40.482Z",
+      "entryTime": "2025-07-07T08:13:40.482Z",
+      "signal": {
+        "supertrendFlip": true,
+        "rsiOK": true,
+        "rsiStrongBuy": false,
+        "volumeOK": false,
+        "bullishOverride": false,
+        "mainEntry": true,
+        "entryCondition": true,
+        "signalStrength": 55,
+        "currentPrice": 5686,
+        "currentRSI": 56.38297872340426,
+        "currentATR": 15.35,
+        "currentSupertrend": 5639.95,
+        "currentDirection": 1,
+        "timestamp": "2025-07-07T08:12:10.474Z",
+        "priceSource": "websocket_ltp"
+      },
+      "rankingScore": 38,
+      "status": "CLOSED",
+      "priceSource": "websocket_ltp",
+      "metadata": {
+        "strategy": "Supertrend + RSI + Volume",
+        "entryCondition": true,
+        "stopLoss": 5572.28,
+        "trailingStop": null
+      },
+      "exitPrice": 5687.5,
+      "exitTime": "2025-07-07T08:14:10.489Z",
+      "exitReason": "Signal Dilution",
+      "pnl": 4.5,
+      "pnlPercent": 0.026380583890256774,
+      "holdTime": "0m",
+      "finalValue": 17062.5
+    },
+    "worstTrade": {
+      "id": "TRADE_1751875960490_t4tyk38z2",
+      "symbol": "RELIANCE",
+      "type": "BUY",
+      "quantity": 12,
+      "entryPrice": 1541.3,
+      "positionValue": 18495.6,
+      "timestamp": "2025-07-07T08:12:40.490Z",
+      "entryTime": "2025-07-07T08:12:40.490Z",
+      "signal": {
+        "supertrendFlip": true,
+        "rsiOK": false,
+        "rsiStrongBuy": false,
+        "volumeOK": false,
+        "bullishOverride": false,
+        "mainEntry": true,
+        "entryCondition": true,
+        "signalStrength": 55,
+        "currentPrice": 1541.3,
+        "currentRSI": 70.91633466135465,
+        "currentATR": 6.709999999999991,
+        "currentSupertrend": 1521.1200000000001,
+        "currentDirection": 1,
+        "timestamp": "2025-07-07T08:12:10.433Z",
+        "priceSource": "websocket_ltp"
+      },
+      "rankingScore": 28,
+      "status": "CLOSED",
+      "priceSource": "websocket_ltp",
+      "metadata": {
+        "strategy": "Supertrend + RSI + Volume",
+        "entryCondition": true,
+        "stopLoss": 1510.474,
+        "trailingStop": null
+      },
+      "exitPrice": 1541,
+      "exitTime": "2025-07-07T08:13:40.490Z",
+      "exitReason": "Signal Dilution",
+      "pnl": -3.5999999999994543,
+      "pnlPercent": -0.01946408875624178,
+      "holdTime": "1m",
+      "finalValue": 18492
+    },
+    "avgHoldTime": 0
+  },
+  "trades": {
+    "closed": [
+      {
+        "id": "TRADE_1751875960490_3dv6lotz8",
+        "symbol": "EICHERMOT",
+        "type": "BUY",
+        "quantity": 3,
+        "entryPrice": 5686,
+        "positionValue": 17058,
+        "timestamp": "2025-07-07T08:12:40.490Z",
+        "entryTime": "2025-07-07T08:12:40.490Z",
+        "signal": {
+          "supertrendFlip": true,
+          "rsiOK": true,
+          "rsiStrongBuy": false,
+          "volumeOK": false,
+          "bullishOverride": false,
+          "mainEntry": true,
+          "entryCondition": true,
+          "signalStrength": 55,
+          "currentPrice": 5686,
+          "currentRSI": 56.38297872340426,
+          "currentATR": 15.35,
+          "currentSupertrend": 5639.95,
+          "currentDirection": 1,
+          "timestamp": "2025-07-07T08:12:10.474Z",
+          "priceSource": "websocket_ltp"
+        },
+        "rankingScore": 38,
+        "status": "CLOSED",
+        "priceSource": "websocket_ltp",
+        "metadata": {
+          "strategy": "Supertrend + RSI + Volume",
+          "entryCondition": true,
+          "stopLoss": 5572.28,
+          "trailingStop": null
+        },
+        "exitPrice": 5686.5,
+        "exitTime": "2025-07-07T08:13:10.484Z",
+        "exitReason": "Signal Dilution",
+        "pnl": 1.5,
+        "pnlPercent": 0.008793527963418923,
+        "holdTime": "0m",
+        "finalValue": 17059.5
+      },
+      {
+        "id": "TRADE_1751875960490_t4tyk38z2",
+        "symbol": "RELIANCE",
+        "type": "BUY",
+        "quantity": 12,
+        "entryPrice": 1541.3,
+        "positionValue": 18495.6,
+        "timestamp": "2025-07-07T08:12:40.490Z",
+        "entryTime": "2025-07-07T08:12:40.490Z",
+        "signal": {
+          "supertrendFlip": true,
+          "rsiOK": false,
+          "rsiStrongBuy": false,
+          "volumeOK": false,
+          "bullishOverride": false,
+          "mainEntry": true,
+          "entryCondition": true,
+          "signalStrength": 55,
+          "currentPrice": 1541.3,
+          "currentRSI": 70.91633466135465,
+          "currentATR": 6.709999999999991,
+          "currentSupertrend": 1521.1200000000001,
+          "currentDirection": 1,
+          "timestamp": "2025-07-07T08:12:10.433Z",
+          "priceSource": "websocket_ltp"
+        },
+        "rankingScore": 28,
+        "status": "CLOSED",
+        "priceSource": "websocket_ltp",
+        "metadata": {
+          "strategy": "Supertrend + RSI + Volume",
+          "entryCondition": true,
+          "stopLoss": 1510.474,
+          "trailingStop": null
+        },
+        "exitPrice": 1541,
+        "exitTime": "2025-07-07T08:13:40.490Z",
+        "exitReason": "Signal Dilution",
+        "pnl": -3.5999999999994543,
+        "pnlPercent": -0.01946408875624178,
+        "holdTime": "1m",
+        "finalValue": 18492
+      },
+      {
+        "id": "TRADE_1751876020482_82mz4uy7q",
+        "symbol": "EICHERMOT",
+        "type": "BUY",
+        "quantity": 3,
+        "entryPrice": 5686,
+        "positionValue": 17058,
+        "timestamp": "2025-07-07T08:13:40.482Z",
+        "entryTime": "2025-07-07T08:13:40.482Z",
+        "signal": {
+          "supertrendFlip": true,
+          "rsiOK": true,
+          "rsiStrongBuy": false,
+          "volumeOK": false,
+          "bullishOverride": false,
+          "mainEntry": true,
+          "entryCondition": true,
+          "signalStrength": 55,
+          "currentPrice": 5686,
+          "currentRSI": 56.38297872340426,
+          "currentATR": 15.35,
+          "currentSupertrend": 5639.95,
+          "currentDirection": 1,
+          "timestamp": "2025-07-07T08:12:10.474Z",
+          "priceSource": "websocket_ltp"
+        },
+        "rankingScore": 38,
+        "status": "CLOSED",
+        "priceSource": "websocket_ltp",
+        "metadata": {
+          "strategy": "Supertrend + RSI + Volume",
+          "entryCondition": true,
+          "stopLoss": 5572.28,
+          "trailingStop": null
+        },
+        "exitPrice": 5687.5,
+        "exitTime": "2025-07-07T08:14:10.489Z",
+        "exitReason": "Signal Dilution",
+        "pnl": 4.5,
+        "pnlPercent": 0.026380583890256774,
+        "holdTime": "0m",
+        "finalValue": 17062.5
+      },
+      {
+        "id": "TRADE_1751876050482_3tjuvv283",
+        "symbol": "RELIANCE",
+        "type": "BUY",
+        "quantity": 12,
+        "entryPrice": 1541.3,
+        "positionValue": 18495.6,
+        "timestamp": "2025-07-07T08:14:10.482Z",
+        "entryTime": "2025-07-07T08:14:10.482Z",
+        "signal": {
+          "supertrendFlip": true,
+          "rsiOK": false,
+          "rsiStrongBuy": false,
+          "volumeOK": false,
+          "bullishOverride": false,
+          "mainEntry": true,
+          "entryCondition": true,
+          "signalStrength": 55,
+          "currentPrice": 1541.3,
+          "currentRSI": 70.91633466135465,
+          "currentATR": 6.709999999999991,
+          "currentSupertrend": 1521.1200000000001,
+          "currentDirection": 1,
+          "timestamp": "2025-07-07T08:12:10.433Z",
+          "priceSource": "websocket_ltp"
+        },
+        "rankingScore": 28,
+        "status": "CLOSED",
+        "priceSource": "websocket_ltp",
+        "metadata": {
+          "strategy": "Supertrend + RSI + Volume",
+          "entryCondition": true,
+          "stopLoss": 1510.474,
+          "trailingStop": null
+        },
+        "exitPrice": 1541.3,
+        "exitTime": "2025-07-07T08:14:40.495Z",
+        "exitReason": "Signal Dilution",
+        "pnl": 0,
+        "pnlPercent": 0,
+        "holdTime": "0m",
+        "finalValue": 18495.6
+      },
+      {
+        "id": "TRADE_1751876080483_hv7xjwunh",
+        "symbol": "EICHERMOT",
+        "type": "BUY",
+        "quantity": 3,
+        "entryPrice": 5686,
+        "positionValue": 17058,
+        "timestamp": "2025-07-07T08:14:40.483Z",
+        "entryTime": "2025-07-07T08:14:40.483Z",
+        "signal": {
+          "supertrendFlip": true,
+          "rsiOK": true,
+          "rsiStrongBuy": false,
+          "volumeOK": false,
+          "bullishOverride": false,
+          "mainEntry": true,
+          "entryCondition": true,
+          "signalStrength": 55,
+          "currentPrice": 5686,
+          "currentRSI": 56.38297872340426,
+          "currentATR": 15.35,
+          "currentSupertrend": 5639.95,
+          "currentDirection": 1,
+          "timestamp": "2025-07-07T08:12:10.474Z",
+          "priceSource": "websocket_ltp"
+        },
+        "rankingScore": 38,
+        "status": "CLOSED",
+        "priceSource": "websocket_ltp",
+        "metadata": {
+          "strategy": "Supertrend + RSI + Volume",
+          "entryCondition": true,
+          "stopLoss": 5572.28,
+          "trailingStop": null
+        },
+        "exitPrice": 5687,
+        "exitTime": "2025-07-07T08:15:10.493Z",
+        "exitReason": "Signal Dilution",
+        "pnl": 3,
+        "pnlPercent": 0.017587055926837847,
+        "holdTime": "0m",
+        "finalValue": 17061
+      }
+    ],
+    "open": [
+      {
+        "id": "TRADE_1751875960480_ukh3mflrw",
+        "symbol": "ITC",
+        "type": "BUY",
+        "quantity": 48,
+        "entryPrice": 416.3,
+        "positionValue": 19982.4,
+        "timestamp": "2025-07-07T08:12:40.480Z",
+        "entryTime": "2025-07-07T08:12:40.480Z",
+        "signal": {
+          "supertrendFlip": false,
+          "rsiOK": true,
+          "rsiStrongBuy": true,
+          "volumeOK": true,
+          "bullishOverride": false,
+          "mainEntry": true,
+          "entryCondition": true,
+          "signalStrength": 60,
+          "currentPrice": 416.3,
+          "currentRSI": 16.1016949152541,
+          "currentATR": 1.059999999999991,
+          "currentSupertrend": 419.38,
+          "currentDirection": -1,
+          "timestamp": "2025-07-07T08:12:10.447Z",
+          "priceSource": "websocket_ltp"
+        },
+        "rankingScore": 50,
+        "status": "OPEN",
+        "priceSource": "websocket_ltp",
+        "metadata": {
+          "strategy": "Supertrend + RSI + Volume",
+          "entryCondition": true,
+          "stopLoss": 407.974,
+          "trailingStop": null
+        }
+      },
+      {
+        "id": "TRADE_1751875960490_las66nkou",
+        "symbol": "ICICIBANK",
+        "type": "BUY",
+        "quantity": 13,
+        "entryPrice": 1433.6,
+        "positionValue": 18636.8,
+        "timestamp": "2025-07-07T08:12:40.490Z",
+        "entryTime": "2025-07-07T08:12:40.490Z",
+        "signal": {
+          "supertrendFlip": false,
+          "rsiOK": true,
+          "rsiStrongBuy": true,
+          "volumeOK": true,
+          "bullishOverride": false,
+          "mainEntry": true,
+          "entryCondition": true,
+          "signalStrength": 60,
+          "currentPrice": 1433.6,
+          "currentRSI": 21.563981042654206,
+          "currentATR": 5.6300000000000185,
+          "currentSupertrend": 1450.2900000000002,
+          "currentDirection": -1,
+          "timestamp": "2025-07-07T08:12:10.441Z",
+          "priceSource": "websocket_ltp"
+        },
+        "rankingScore": 50,
+        "status": "OPEN",
+        "priceSource": "websocket_ltp",
+        "metadata": {
+          "strategy": "Supertrend + RSI + Volume",
+          "entryCondition": true,
+          "stopLoss": 1404.9279999999999,
+          "trailingStop": null
+        }
+      }
+    ]
+  },
+  "analysis": {
+    "bySymbol": {
+      "ITC": {
+        "totalTrades": 1,
+        "winningTrades": 0,
+        "losingTrades": 0,
+        "totalPnL": 0,
+        "avgPnL": 0,
+        "winRate": 0
+      },
+      "ICICIBANK": {
+        "totalTrades": 1,
+        "winningTrades": 0,
+        "losingTrades": 0,
+        "totalPnL": 0,
+        "avgPnL": 0,
+        "winRate": 0
+      },
+      "EICHERMOT": {
+        "totalTrades": 3,
+        "winningTrades": 3,
+        "losingTrades": 0,
+        "totalPnL": 9,
+        "avgPnL": 3,
+        "winRate": 100
+      },
+      "RELIANCE": {
+        "totalTrades": 2,
+        "winningTrades": 0,
+        "losingTrades": 1,
+        "totalPnL": -3.5999999999994543,
+        "avgPnL": -1.7999999999997272,
+        "winRate": 0
+      }
+    },
+    "byExitReason": {
+      "Signal Dilution": {
+        "count": 5,
+        "totalPnL": 5.400000000000546,
+        "avgPnL": 1.080000000000109
+      }
+    },
+    "byTimeOfDay": {
+      "morning": {
+        "count": 0,
+        "totalPnL": 0,
+        "avgPnL": 0
+      },
+      "afternoon": {
+        "count": 7,
+        "totalPnL": 5.400000000000546,
+        "avgPnL": 0.7714285714286494
+      },
+      "evening": {
+        "count": 0,
+        "totalPnL": 0,
+        "avgPnL": 0
+      }
+    }
+  }
+}

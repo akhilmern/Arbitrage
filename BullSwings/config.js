@@ -26,7 +26,7 @@ module.exports = {
     RSI_STRONG_BUY: 40,      // RSI Confirmed Strong Buy
     
     // Volume Parameters
-    VOLUME_MULTIPLIER: 1.3,  // Volume Spike Multiplier
+    VOLUME_MULTIPLIER: 1.3,  // Volume Spike Multiplier (match Pine Script)
     VOLUME_SMA_PERIOD: 20,   // Average Volume Period
     
     // Candle Parameters
@@ -53,27 +53,27 @@ module.exports = {
     STOP_LOSS_PERCENT: 2,    // Stop loss percentage per position
     
     // Entry/Exit Rules
-    MIN_SIGNAL_STRENGTH: 70, // Minimum signal strength to enter
+    MIN_SIGNAL_STRENGTH: 0, // Minimum signal strength to enter (match Pine Script)
     EXIT_ON_SIGNAL_DILUTION: true,
-    HOLD_TIME_MINUTES: 30,   // Minimum hold time in minutes
+    HOLD_TIME_MINUTES: 60,   // Minimum hold time in minutes
   },
   
   // === Scanner Configuration ===
   SCANNER: {
     MAX_INSTRUMENTS: 50,     // Number of instruments to scan
-    SCAN_INTERVAL: 300000,   // Scan interval in ms (5 minutes)
-    CANDLE_INTERVAL: "5minute", // Candle interval for analysis (1minute is supported by API)
+    SCAN_INTERVAL: 60000,   // Scan interval in ms (1 minute, match Pine Script)
+    CANDLE_INTERVAL: "1minute", // Candle interval for analysis (match Pine Script)
     
     // Ranking Criteria
     RANKING_WEIGHTS: {
-      SUPERTREND_SIGNAL: 40,
+      SUPERTREND_SIGNAL: 20,
       RSI_STRENGTH: 25,
       VOLUME_CONFIRMATION: 20,
       BULL_CANDLE_STRENGTH: 15
     },
     
     // Top signals to track
-    TOP_SIGNALS: 5
+    TOP_SIGNALS: 50
   },
   
   // === WebSocket Configuration ===
@@ -143,5 +143,13 @@ module.exports = {
     SHOW_CALCULATIONS: false,
     SIMULATE_DELAYS: false,
     TEST_MODE: false
+  },
+  
+  // === Entry Condition Configuration ===
+  ENTRY_CONDITIONS: {
+    REQUIRE_SUPERTREND_FLIP: true,    // Require supertrend flip for entry
+    REQUIRE_RSI_OK: true,             // Require RSI OK for entry
+    REQUIRE_VOLUME_OK: true,          // Require volume confirmation for entry
+    ALLOW_BULLISH_OVERRIDE: true      // Allow bullish override as alternative entry
   }
 }; 

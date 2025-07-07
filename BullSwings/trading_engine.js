@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 class TradingEngine {
-  constructor() {
+  constructor(dataManager = undefined) {
     this.config = CONFIG.TRADING;
     this.positions = new Map();
     this.trades = [];
@@ -28,6 +28,9 @@ class TradingEngine {
     this.winningTrades = 0;
     this.losingTrades = 0;
     this.totalTrades = 0;
+    
+    // Reference to dataManager for real-time checks
+    this.dataManager = dataManager;
     
     // Load existing trades if available
     this.loadTrades();
@@ -378,39 +381,42 @@ class TradingEngine {
     if (!position || position.status !== 'OPEN') {
       return { shouldClose: false, reason: null };
     }
-    
     const currentPrice = position.currentPrice;
-    
     // Check stop loss
     if (currentPrice <= position.stopLoss) {
       return { shouldClose: true, reason: 'Stop Loss' };
     }
-    
     // Check trailing stop
     if (currentPrice <= position.trailingStop) {
       return { shouldClose: true, reason: 'Trailing Stop' };
     }
-    
-    // Check signal dilution (if new signal is provided)
-    if (currentSignal && this.config.EXIT_ON_SIGNAL_DILUTION) {
-      if (currentSignal.signal.signalStrength < position.signalStrength * 0.7) {
-        return { shouldClose: true, reason: 'Signal Dilution' };
-      }
-    }
-    
-    // Check minimum hold time
+    // Combined exit: signal decay OR hold time exceeded
     const holdTime = Date.now() - position.entryTime.getTime();
     const minHoldTime = this.config.HOLD_TIME_MINUTES * 60 * 1000;
-    
-    if (holdTime < minHoldTime) {
-      return { shouldClose: false, reason: 'Minimum hold time not met' };
+    let signalDecay = false;
+    let holdTimeExceeded = false;
+    // Check signal decay (if new signal is provided)
+    if (currentSignal && this.config.EXIT_ON_SIGNAL_DILUTION) {
+      const epsilon = 0.01;
+      const dilutionThreshold = position.signalStrength * 0.7;
+      if (currentSignal.signal.signalStrength < dilutionThreshold - epsilon) {
+        signalDecay = true;
+      }
     }
-    
+    // Check hold time
+    if (holdTime >= minHoldTime) {
+      holdTimeExceeded = true;
+    }
+    if (signalDecay || holdTimeExceeded) {
+      let reason = [];
+      if (signalDecay) reason.push('Signal Decay');
+      if (holdTimeExceeded) reason.push('Hold Time Exceeded');
+      return { shouldClose: true, reason: reason.join(' & ') };
+    }
     // Check for profit taking (optional)
     if (position.pnlPercent >= 5) { // 5% profit
       return { shouldClose: true, reason: 'Profit Taking' };
     }
-    
     return { shouldClose: false, reason: null };
   }
 

@@ -90,8 +90,8 @@ class Scanner {
       // Generate signal analysis
       const signal = this.indicators.generateSignal(indicators);
       
-      // Only return if there's a valid signal
-      if (signal.signalStrength < this.config.MIN_SIGNAL_STRENGTH) {
+      // Only return if there's a valid entry condition
+      if (!signal.entryCondition) {
         return null;
       }
       
@@ -120,13 +120,35 @@ class Scanner {
         console.log(`⚠️ ${instrument.symbol}: No LTP available, using candle close ₹${currentPrice.toFixed(2)}`);
       }
       
+      // Log all indicator values and signal analysis for debugging
+      console.log(`\n🔎 Indicator values for ${instrument.symbol}:`);
+      console.log({
+        supertrend: indicators.supertrend,
+        direction: indicators.direction,
+        previousDirection: indicators.previousDirection,
+        rsi: indicators.rsi,
+        atr: indicators.atr,
+        volumeSMA: indicators.volumeSMA,
+        volumeSpike: indicators.volumeSpike,
+        bullishCandle: indicators.bullishCandle,
+        // Optionally, add more arrays for trend analysis
+      });
+      console.log('Signal analysis:', signal);
+      console.log(`Total Weight (Ranking Score): ${rankingScore}`);
+      
       return {
         symbol: instrument.symbol,
         instrumentKey: instrument.instrumentKey,
-        metadata: instrument.metadata,
+        metadata: {
+          timestamp: new Date(),
+          volume: instrument.candles[instrument.candles.length - 1].volume
+        },
         
         // Signal analysis
         signal: { ...signal, priceSource },
+        
+        // Add signals array for reporting
+        signals: signal.signals || [],
         
         // Ranking
         rankingScore: rankingScore,
@@ -341,7 +363,9 @@ class Scanner {
         supertrendFlip: signal.signal.supertrendFlip,
         rsiValue: signal.signal.currentRSI,
         volumeOK: signal.signal.volumeOK,
-        bullishOverride: signal.signal.bullishOverride
+        bullishOverride: signal.signal.bullishOverride,
+        // Include signals array for top 5 extraction
+        signals: signal.signals || []
       }))
     };
     
@@ -377,6 +401,16 @@ class Scanner {
         console.log(`   RSI: ${signal.rsiValue?.toFixed(1) || 'N/A'}`);
         console.log(`   Volume OK: ${signal.volumeOK ? 'YES' : 'NO'}`);
         console.log(`   Bullish Override: ${signal.bullishOverride ? 'YES' : 'NO'}`);
+        // Show top 5 signals if available
+        if (signal.signals && Array.isArray(signal.signals)) {
+          const top5 = signal.signals.slice().sort((a, b) => b.strength - a.strength).slice(0, 5);
+          console.log('   Top 5 Signals:');
+          top5.forEach((s, i) => {
+            let details = '';
+            if (s.details) details = ` | Details: ${JSON.stringify(s.details)}`;
+            console.log(`     ${i + 1}. ${s.type}: ${s.signal} (${s.strength} pts)${details}`);
+          });
+        }
         console.log('');
       });
     } else {
@@ -384,6 +418,38 @@ class Scanner {
     }
     
     console.log('='.repeat(80));
+  }
+
+  /**
+   * Save scan report as JSON
+   */
+  saveScanReport() {
+    try {
+      const fs = require('fs');
+      const path = require('path');
+      const resultsDir = path.join(__dirname, 'Results');
+      if (!fs.existsSync(resultsDir)) {
+        fs.mkdirSync(resultsDir, { recursive: true });
+      }
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+      const filename = `scan_report_${timestamp}.json`;
+      const filepath = path.join(resultsDir, filename);
+      const report = this.generateScanReport();
+      // Add top 5 signals for each top signal
+      report.topSignals = report.topSignals.map(signal => {
+        if (signal.signals && Array.isArray(signal.signals)) {
+          return {
+            ...signal,
+            top5Signals: signal.signals.slice().sort((a, b) => b.strength - a.strength).slice(0, 5)
+          };
+        }
+        return signal;
+      });
+      fs.writeFileSync(filepath, JSON.stringify(report, null, 2));
+      console.log(`💾 Scan report saved to: ${filepath}`);
+    } catch (error) {
+      console.error('❌ Error saving scan report:', error.message);
+    }
   }
 }
 
