@@ -1,0 +1,61 @@
+{
+  "timestamp": "2025-07-08T15:24:02.265+05:30",
+  "summary": {
+    "totalTrades": 2,
+    "closedTrades": 2,
+    "openTrades": 0,
+    "totalPnL": -27.500000000001364,
+    "avgHoldTime": null
+  },
+  "trades": {
+    "closed": [
+      {
+        "id": "TRADE_1751967872174_zo4ng1za7",
+        "symbol": "HINDUNILVR",
+        "type": "BUY",
+        "quantity": 8,
+        "entryPrice": 2395.4,
+        "positionValue": 19163.2,
+        "timestamp": "2025-07-08T09:44:32.174Z",
+        "entryTime": "2025-07-08T09:44:32.174Z",
+        "rankingScore": 28,
+        "status": "CLOSED",
+        "priceSource": "websocket_ltp",
+        "exitPrice": 2393.2,
+        "exitTime": "2025-07-08T09:49:32.268Z",
+        "exitReason": "Signal Decay",
+        "pnl": -17.600000000002183,
+        "netPnl": -111.17595520000219,
+        "pnlPercent": -0.0918426985054802,
+        "holdTime": "5m",
+        "finalValue": 19145.6,
+        "totalDeductions": 93.57595520000001,
+        "grossPnL": 75.97595519999783
+      },
+      {
+        "id": "TRADE_1751967872193_h7tqbhc5g",
+        "symbol": "BHARTIARTL",
+        "type": "BUY",
+        "quantity": 9,
+        "entryPrice": 2031.6,
+        "positionValue": 18284.399999999998,
+        "timestamp": "2025-07-08T09:44:32.193Z",
+        "entryTime": "2025-07-08T09:44:32.193Z",
+        "rankingScore": 23,
+        "status": "CLOSED",
+        "priceSource": "websocket_ltp",
+        "exitPrice": 2030.5,
+        "exitTime": "2025-07-08T09:49:32.286Z",
+        "exitReason": "Signal Decay",
+        "pnl": -9.899999999999181,
+        "netPnl": -102.81409059999919,
+        "pnlPercent": -0.05414451663712882,
+        "holdTime": "5m",
+        "finalValue": 18274.5,
+        "totalDeductions": 92.91409060000001,
+        "grossPnL": 83.01409060000083
+      }
+    ],
+    "open": []
+  }
+}

@@ -7,6 +7,12 @@
 
 const fs = require('fs');
 const path = require('path');
+const { DateTime } = require('luxon');
+function toISTISOString(date) {
+  if (!date) return '';
+  const dt = typeof date === 'string' ? new Date(date) : date;
+  return DateTime.fromJSDate(dt).setZone('Asia/Kolkata').toISO();
+}
 
 class TradeViewer {
   constructor() {
@@ -36,7 +42,7 @@ class TradeViewer {
     tradeFiles.forEach((file, index) => {
       const filePath = path.join(this.resultsDir, file);
       const stats = fs.statSync(filePath);
-      console.log(`${index + 1}. ${file} (${stats.size} bytes, ${stats.mtime.toLocaleString()})`);
+      console.log(`${index + 1}. ${file} (${stats.size} bytes, ${toISTISOString(stats.mtime)})`);
     });
     
     return tradeFiles;
@@ -96,7 +102,7 @@ class TradeViewer {
         const emoji = trade.pnl >= 0 ? '💰' : '📉';
         console.log(`\n${index + 1}. ${emoji} ${trade.symbol} (${trade.id})`);
         console.log('   ┌─ Entry Details:');
-        console.log(`   │  ⏰ Time: ${new Date(trade.entryTime || trade.timestamp).toLocaleString()}`);
+        console.log(`   │  ⏰ Time: ${toISTISOString(trade.entryTime || trade.timestamp)}`);
         console.log(`   │  💰 Price: ₹${trade.entryPrice?.toFixed(2) || trade.price?.toFixed(2)}`);
         console.log(`   │  📊 Quantity: ${trade.quantity?.toLocaleString()}`);
         console.log(`   │  💵 Value: ₹${trade.positionValue?.toLocaleString() || (trade.entryPrice * trade.quantity)?.toLocaleString()}`);
@@ -104,7 +110,7 @@ class TradeViewer {
         console.log(`   │  🏆 Ranking: ${trade.rankingScore?.toFixed(1) || 'N/A'}/100`);
         
         console.log('   └─ Exit Details:');
-        console.log(`      ⏰ Time: ${new Date(trade.exitTime).toLocaleString()}`);
+        console.log(`      ⏰ Time: ${toISTISOString(trade.exitTime)}`);
         console.log(`      💰 Price: ₹${trade.exitPrice?.toFixed(2)}`);
         console.log(`      💵 Value: ₹${trade.finalValue?.toLocaleString()}`);
         console.log(`      📈 P&L: ₹${trade.pnl?.toFixed(2)} (${trade.pnlPercent?.toFixed(2)}%)`);
@@ -122,7 +128,7 @@ class TradeViewer {
       openTrades.forEach((trade, index) => {
         console.log(`\n${index + 1}. 🔓 ${trade.symbol} (${trade.id})`);
         console.log('   ┌─ Entry Details:');
-        console.log(`   │  ⏰ Time: ${new Date(trade.entryTime || trade.timestamp).toLocaleString()}`);
+        console.log(`   │  ⏰ Time: ${toISTISOString(trade.entryTime || trade.timestamp)}`);
         console.log(`   │  💰 Price: ₹${trade.entryPrice?.toFixed(2) || trade.price?.toFixed(2)}`);
         console.log(`   │  📊 Quantity: ${trade.quantity?.toLocaleString()}`);
         console.log(`   │  💵 Value: ₹${trade.positionValue?.toLocaleString() || (trade.entryPrice * trade.quantity)?.toLocaleString()}`);

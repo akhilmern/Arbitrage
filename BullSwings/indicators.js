@@ -328,11 +328,18 @@ class TechnicalIndicators {
   /**
    * Check bullish override conditions
    */
-  checkBullishOverride(indicators) {
+  checkBullishOverride(indicators, symbol = '') {
     if (!this.config.ENABLE_BULL_OVERRIDE) {
       return false;
     }
-
+    let failed = [];
+    if (!indicators.bullishCandle) failed.push('bullishCandle');
+    if (!indicators.volumeSpike) failed.push('volumeSpike');
+    if (!indicators.rsi) failed.push('rsi');
+    else if (!(indicators.rsi < this.config.BULL_OVERRIDE_RSI_MAX)) failed.push(`rsi<${this.config.BULL_OVERRIDE_RSI_MAX}`);
+    if (failed.length > 0 && symbol) {
+      console.log(`    ↳ BullishOverride fail for ${symbol}: ${failed.join(', ')}`);
+    }
     return indicators.bullishCandle && 
            indicators.volumeSpike && 
            indicators.rsi && 
@@ -375,13 +382,13 @@ class TechnicalIndicators {
   /**
    * Generate complete signal analysis
    */
-  generateSignal(indicators) {
+  generateSignal(indicators, symbol = '') {
     const config = require('./config.js');
     const configEntry = config.ENTRY_CONDITIONS;
     const supertrendFlip = this.isSupertrendFlip(indicators);
     const rsiConditions = this.checkRSIConditions(indicators);
     const volumeOK = this.checkVolumeConditions(indicators);
-    const bullishOverride = this.checkBullishOverride(indicators);
+    const bullishOverride = this.checkBullishOverride(indicators, symbol);
     const signalStrength = this.calculateSignalStrength(indicators);
 
     // Main entry logic using config

@@ -16,6 +16,14 @@ const TradingEngine = require('./trading_engine.js');
 const CONFIG = require('./config.js');
 const fs = require('fs');
 const path = require('path');
+const { DateTime } = require('luxon'); // Add at the top for timezone handling
+
+// Helper to convert to IST ISO string
+function toISTISOString(date) {
+  if (!date) return '';
+  const dt = typeof date === 'string' ? new Date(date) : date;
+  return DateTime.fromJSDate(dt).setZone('Asia/Kolkata').toISO();
+}
 
 class BullSwingsBot {
   constructor() {
@@ -57,6 +65,14 @@ class BullSwingsBot {
       // Display initial performance
       console.log('\n💰 Initial Performance:');
       this.tradingEngine.displayPerformance();
+      
+      // Close all open trades from previous sessions
+      const openPositions = this.tradingEngine.getPositions();
+      for (const pos of openPositions) {
+        this.tradingEngine.closePosition(pos.symbol, 'Bot Restart');
+      }
+      // Set bot restart time for new session
+      this.tradingEngine.setBotRestartTime();
       
       console.log('\n✅ Bot initialized successfully!');
       return true;
@@ -133,27 +149,40 @@ class BullSwingsBot {
       
       console.log(`\n🔍 Processing ${validSignals.length} valid signals...`);
       
-      // Debug: Print signalStrength and entryCondition for each valid signal
+      // Debug: Print signalStrength, entryCondition, currentDirection, and supertrendFlip for each valid signal
       validSignals.forEach(signal => {
-        console.log(`DEBUG: ${signal.symbol} | signalStrength: ${signal.signal.signalStrength} | entryCondition: ${signal.signal.entryCondition}`);
+        console.log(`DEBUG: ${signal.symbol} | signalStrength: ${signal.signal.signalStrength} | entryCondition: ${signal.signal.entryCondition} | currentDirection: ${signal.signal.currentDirection} | supertrendFlip: ${signal.signal.supertrendFlip}`);
       });
       
-      // Sort by ranking score and entry condition
+      // Only consider signals where supertrendFlip is true (Supertrend flips from bearish to bullish)
       const entrySignals = validSignals
-        .filter(signal => signal.signal.entryCondition)
-        .sort((a, b) => b.rankingScore - a.rankingScore);
-      
-      // Try to open positions for top signals
-      for (const signal of entrySignals) {
+        .filter(signal => signal.signal.entryCondition && signal.signal.supertrendFlip === true)
+        .map(signal => ({
+          ...signal,
+          combinedScore: signal.signal.signalStrength + signal.rankingScore
+        }))
+        .sort((a, b) => b.combinedScore - a.combinedScore);
+
+      // Determine how many positions we can still open
+      const maxPositions = this.config.TRADING.MAX_POSITIONS;
+      const currentOpenPositions = this.tradingEngine.getPositions().length;
+      const availableSlots = Math.max(0, maxPositions - currentOpenPositions);
+
+      let opened = 0;
+      for (let i = 0; i < entrySignals.length && opened < availableSlots; i++) {
+        const signal = entrySignals[i];
         const canOpen = this.tradingEngine.canOpenPosition(signal);
-        
         if (canOpen.canOpen) {
-          console.log(`🎯 Opening position for ${signal.symbol} (Rank: ${signal.rankingScore.toFixed(1)})`);
+          console.log(`🎯 Opening position for ${signal.symbol} (Combined Score: ${signal.combinedScore.toFixed(1)}) [SUPERTREND_FLIP: true]`);
           this.tradingEngine.openPosition(signal);
           this.tradeCount++;
+          opened++;
         } else {
           console.log(`⏸️  Cannot open position for ${signal.symbol}: ${canOpen.reason}`);
         }
+      }
+      if (opened === 0) {
+        console.log('ℹ️ No new positions opened this cycle (all constraints hit or already filled, or no SUPERTREND_FLIP).');
       }
       
     } catch (error) {
@@ -210,10 +239,14 @@ class BullSwingsBot {
             currentSignal = analysis;
           }
         }
-        
-        // Check if position should be closed
+        // SELL: Close if currentDirection is not bullish (not 1)
+        if (currentSignal && currentSignal.signal && currentSignal.signal.currentDirection !== 1) {
+          console.log(`🔴 Closing position for ${position.symbol}: SUPERTREND_DIRECTION turned non-bullish`);
+          this.tradingEngine.closePosition(position.symbol, 'SUPERTREND_DIRECTION turned non-bullish');
+          continue;
+        }
+        // Check if position should be closed by other logic
         const shouldClose = this.tradingEngine.shouldClosePosition(position, currentSignal);
-        
         if (shouldClose.shouldClose) {
           console.log(`🔴 Closing position for ${position.symbol}: ${shouldClose.reason}`);
           this.tradingEngine.closePosition(position.symbol, shouldClose.reason);
@@ -257,7 +290,17 @@ class BullSwingsBot {
     console.log(`📈 Trades Executed: ${this.tradeCount}`);
     console.log(`📊 Active Signals: ${scanStats.validSignals}`);
     console.log(`🔓 Open Positions: ${positions.length}`);
-    console.log(`⏰ Last Scan: ${scanStats.lastScanTime?.toLocaleTimeString()}`);
+    // Fix: lastScanTime is now a string, not a Date object
+    let lastScanTimeStr = 'N/A';
+    if (scanStats.lastScanTime) {
+      try {
+        const d = new Date(scanStats.lastScanTime);
+        lastScanTimeStr = d.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata' });
+      } catch (e) {
+        lastScanTimeStr = scanStats.lastScanTime;
+      }
+    }
+    console.log(`⏰ Last Scan: ${lastScanTimeStr}`);
     
     // Display open positions
     if (positions.length > 0) {
@@ -338,10 +381,10 @@ class BullSwingsBot {
       // Save final performance report
       const performancePath = path.join(resultsDir, CONFIG.LOGGING.PERFORMANCE_FILE);
       const performanceData = {
-        timestamp: new Date().toISOString(),
+        timestamp: toISTISOString(new Date()),
         uptime: this.getUptime(),
-        startTime: this.startTime?.toISOString(),
-        endTime: new Date().toISOString(),
+        startTime: toISTISOString(this.startTime),
+        endTime: toISTISOString(new Date()),
         scanCount: this.scanCount,
         tradeCount: this.tradeCount,
         performance: this.tradingEngine.getPerformanceSummary(),

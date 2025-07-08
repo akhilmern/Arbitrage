@@ -1,0 +1,80 @@
+{
+  "timestamp": "2025-07-08T13:01:10.438+05:30",
+  "summary": {
+    "totalTrades": 5,
+    "closedTrades": 0,
+    "openTrades": 5,
+    "totalPnL": 0,
+    "avgHoldTime": 0
+  },
+  "trades": {
+    "closed": [],
+    "open": [
+      {
+        "id": "TRADE_1751959000378_1g2ddzl65",
+        "symbol": "DRREDDY",
+        "type": "BUY",
+        "quantity": 15,
+        "entryPrice": 1278.8,
+        "positionValue": 19182,
+        "timestamp": "2025-07-08T07:16:40.378Z",
+        "entryTime": "2025-07-08T07:16:40.378Z",
+        "rankingScore": 50,
+        "status": "OPEN",
+        "priceSource": "websocket_ltp"
+      },
+      {
+        "id": "TRADE_1751959000380_twep1qcq5",
+        "symbol": "BANKBARODA",
+        "type": "BUY",
+        "quantity": 83,
+        "entryPrice": 239.38,
+        "positionValue": 19868.54,
+        "timestamp": "2025-07-08T07:16:40.380Z",
+        "entryTime": "2025-07-08T07:16:40.380Z",
+        "rankingScore": 50,
+        "status": "OPEN",
+        "priceSource": "websocket_ltp"
+      },
+      {
+        "id": "TRADE_1751959000381_sba74t8rm",
+        "symbol": "POWERGRID",
+        "type": "BUY",
+        "quantity": 67,
+        "entryPrice": 296.95,
+        "positionValue": 19895.649999999998,
+        "timestamp": "2025-07-08T07:16:40.381Z",
+        "entryTime": "2025-07-08T07:16:40.381Z",
+        "rankingScore": 50,
+        "status": "OPEN",
+        "priceSource": "websocket_ltp"
+      },
+      {
+        "id": "TRADE_1751959000382_xzz93y3nt",
+        "symbol": "COALINDIA",
+        "type": "BUY",
+        "quantity": 52,
+        "entryPrice": 382.9,
+        "positionValue": 19910.8,
+        "timestamp": "2025-07-08T07:16:40.382Z",
+        "entryTime": "2025-07-08T07:16:40.382Z",
+        "rankingScore": 50,
+        "status": "OPEN",
+        "priceSource": "websocket_ltp"
+      },
+      {
+        "id": "TRADE_1751959000383_81e5tdd4o",
+        "symbol": "SBIN",
+        "type": "BUY",
+        "quantity": 24,
+        "entryPrice": 809.7,
+        "positionValue": 19432.800000000003,
+        "timestamp": "2025-07-08T07:16:40.383Z",
+        "entryTime": "2025-07-08T07:16:40.383Z",
+        "rankingScore": 50,
+        "status": "OPEN",
+        "priceSource": "websocket_ltp"
+      }
+    ]
+  }
+}

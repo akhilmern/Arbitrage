@@ -25,10 +25,11 @@
   "author": "BullSwings Trading Bot",
   "license": "MIT",
   "dependencies": {
-    "upstox-js-sdk": "^2.0.0",
-    "ws": "^8.14.2",
+    "axios": "^1.6.0",
+    "luxon": "^3.6.1",
     "protobufjs": "^7.2.5",
-    "axios": "^1.6.0"
+    "upstox-js-sdk": "^2.0.0",
+    "ws": "^8.14.2"
   },
   "devDependencies": {
     "nodemon": "^3.0.2"
@@ -44,4 +45,4 @@
     "url": "https://github.com/yourusername/bullswings-algo-bot/issues"
   },
   "homepage": "https://github.com/yourusername/bullswings-algo-bot#readme"
-} 
+}

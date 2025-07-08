@@ -67,7 +67,12 @@ class Scanner {
     const scanDuration = Date.now() - startTime;
     console.log(`✅ Scan complete in ${scanDuration}ms`);
     console.log(`📈 Found ${scanResults.length} signals, top ${this.topSignals.length} selected`);
-    
+    console.log(`📈 Found ${scanResults.length} signals, top ${this.topSignals.length} selected`);
+    console.log(`📈 Found ${scanResults.length} signals, top ${this.topSignals.length} selected`);
+    console.log(`📈 Found ${scanResults.length} signals, top ${this.topSignals.length} selected`);
+    console.log(`📈 Found ${scanResults.length} signals, top ${this.topSignals.length} selected`);
+    console.log(`📈 Found ${scanResults.length} signals, top ${this.topSignals.length} selected`);
+
     return this.topSignals;
   }
 
@@ -88,10 +93,18 @@ class Scanner {
       }
       
       // Generate signal analysis
-      const signal = this.indicators.generateSignal(indicators);
+      const signal = this.indicators.generateSignal(indicators, instrument.symbol);
       
       // Only return if there's a valid entry condition
       if (!signal.entryCondition) {
+        // Debug: Print which entry conditions failed
+        const failedConditions = [];
+        const configEntry = require('./config.js').ENTRY_CONDITIONS;
+        if (configEntry.REQUIRE_SUPERTREND_FLIP && !signal.supertrendFlip) failedConditions.push('Supertrend Flip');
+        if (configEntry.REQUIRE_RSI_OK && !signal.rsiOK) failedConditions.push('RSI OK');
+        if (configEntry.REQUIRE_VOLUME_OK && !signal.volumeOK) failedConditions.push('Volume OK');
+        if (configEntry.ALLOW_BULLISH_OVERRIDE && !signal.bullishOverride) failedConditions.push('Bullish Override');
+        console.log(`❌ ${instrument.symbol}: Entry blocked. Failed conditions: ${failedConditions.join(', ') || 'Unknown'}`);
         return null;
       }
       

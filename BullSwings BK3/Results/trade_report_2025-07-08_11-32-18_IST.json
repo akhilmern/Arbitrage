@@ -1,0 +1,172 @@
+{
+  "timestamp": "2025-07-08 11:32:18 GMT+5:30",
+  "summary": {
+    "totalTrades": 1,
+    "closedTrades": 0,
+    "openTrades": 1,
+    "totalPnL": 0,
+    "avgHoldTime": 0
+  },
+  "performance": {
+    "avgWin": 0,
+    "avgLoss": 0,
+    "bestTrade": {
+      "pnl": null
+    },
+    "worstTrade": {
+      "pnl": null
+    },
+    "avgHoldTime": 0
+  },
+  "trades": {
+    "closed": [],
+    "open": [
+      {
+        "id": "TRADE_1751953668002_3drc0ztny",
+        "symbol": "HINDALCO",
+        "type": "BUY",
+        "quantity": 72,
+        "entryPrice": 686.5,
+        "positionValue": 49428,
+        "timestamp": "2025-07-08T05:47:48.002Z",
+        "entryTime": "2025-07-08T05:47:48.002Z",
+        "signal": {
+          "supertrendFlip": false,
+          "rsiOK": true,
+          "rsiStrongBuy": true,
+          "volumeOK": true,
+          "bullishOverride": false,
+          "mainEntry": true,
+          "entryCondition": true,
+          "signalStrength": 60,
+          "currentPrice": 686.5,
+          "currentRSI": 33.454545454545624,
+          "currentATR": 2.35,
+          "currentSupertrend": 693.5,
+          "currentDirection": -1,
+          "timestamp": "2025-07-08T05:47:17.979Z",
+          "priceSource": "websocket_ltp"
+        },
+        "rankingScore": 50,
+        "status": "OPEN",
+        "priceSource": "websocket_ltp",
+        "metadata": {
+          "strategy": "Supertrend + RSI + Volume",
+          "entryCondition": true,
+          "stopLoss": 672.77,
+          "trailingStop": null
+        }
+      }
+    ]
+  },
+  "analysis": {
+    "bySymbol": {
+      "INDUSINDBK": {
+        "totalTrades": 2,
+        "winningTrades": 0,
+        "losingTrades": 2,
+        "totalPnL": -46.400000000003956,
+        "avgPnL": -23.200000000001978,
+        "winRate": 0
+      },
+      "SUNPHARMA": {
+        "totalTrades": 1,
+        "winningTrades": 0,
+        "losingTrades": 1,
+        "totalPnL": -54.00000000000546,
+        "avgPnL": -54.00000000000546,
+        "winRate": 0
+      },
+      "GODREJPROP": {
+        "totalTrades": 1,
+        "winningTrades": 1,
+        "losingTrades": 0,
+        "totalPnL": 18.89999999999236,
+        "avgPnL": 18.89999999999236,
+        "winRate": 100
+      },
+      "AXISBANK": {
+        "totalTrades": 1,
+        "winningTrades": 0,
+        "losingTrades": 1,
+        "totalPnL": -8.40000000000191,
+        "avgPnL": -8.40000000000191,
+        "winRate": 0
+      },
+      "TATAMOTORS": {
+        "totalTrades": 4,
+        "winningTrades": 4,
+        "losingTrades": 0,
+        "totalPnL": 90.00000000000819,
+        "avgPnL": 22.500000000002046,
+        "winRate": 100
+      },
+      "M&M": {
+        "totalTrades": 1,
+        "winningTrades": 0,
+        "losingTrades": 0,
+        "totalPnL": 0,
+        "avgPnL": 0,
+        "winRate": 0
+      },
+      "BAJFINANCE": {
+        "totalTrades": 1,
+        "winningTrades": 0,
+        "losingTrades": 0,
+        "totalPnL": 0,
+        "avgPnL": 0,
+        "winRate": 0
+      },
+      "CIPLA": {
+        "totalTrades": 1,
+        "winningTrades": 1,
+        "losingTrades": 0,
+        "totalPnL": 9.8999999999985,
+        "avgPnL": 9.8999999999985,
+        "winRate": 100
+      },
+      "HINDALCO": {
+        "totalTrades": 2,
+        "winningTrades": 0,
+        "losingTrades": 1,
+        "totalPnL": -54,
+        "avgPnL": -27,
+        "winRate": 0
+      }
+    },
+    "byExitReason": {
+      "Hold Time Exceeded": {
+        "count": 3,
+        "totalPnL": -71.10000000001264,
+        "avgPnL": -23.700000000004213
+      },
+      "Bot Shutdown": {
+        "count": 4,
+        "totalPnL": -62.90000000000782,
+        "avgPnL": -15.725000000001955
+      },
+      "Signal Decay": {
+        "count": 4,
+        "totalPnL": 90.00000000000819,
+        "avgPnL": 22.500000000002046
+      }
+    },
+    "byTimeOfDay": {
+      "morning": {
+        "count": 14,
+        "totalPnL": -44.00000000001228,
+        "avgPnL": -3.14285714285802
+      },
+      "afternoon": {
+        "count": 0,
+        "totalPnL": 0,
+        "avgPnL": 0
+      },
+      "evening": {
+        "count": 0,
+        "totalPnL": 0,
+        "avgPnL": 0
+      }
+    }
+  }
+}

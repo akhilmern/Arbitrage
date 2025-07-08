@@ -2,12 +2,18 @@
  * 🚀 BULLSWINGS ALGO TRADING BOT - Configuration
  * 
  * Configuration for the Supertrend + RSI + Smart Volume strategy
- * Based on Pine Script: "Supertrend + RSI + Smart Volume + Bullish Entry (No Repaint)"
+ * Based
+ * 
+ * 
+ * Akhil Comments:
+ * 
+ * Add VOLUME_MULTIPLIER to make code more strict in picking up volume spikes signals for orders.
+ * 
  */
 
 module.exports = {
   // === API Configuration ===
-  ACCESS_TOKEN: "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODZiNDNlMDU3MGU3MDNhYTY0MzBjMTAiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTg2MDE5MiwiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUxOTI1NjAwfQ.-gCbUYGeK_3AbTzhJ1jczl6UmRfwzJFVjNlzMn3os_o",
+  ACCESS_TOKEN: "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODZjOTU0MWJhYzIwNTAzY2EyZGRmNjciLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTk0NjU2MSwiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUyMDEyMDAwfQ.sSvM4lceFHgtpEZuaQG6PjFJYBpMikT6qw_F4Z5o2VQ",
   API_VERSION: "2.0",
   
   // === Instruments Universe ===
@@ -26,7 +32,7 @@ module.exports = {
     RSI_STRONG_BUY: 40,      // RSI Confirmed Strong Buy
     
     // Volume Parameters
-    VOLUME_MULTIPLIER: 1.3,  // Volume Spike Multiplier (match Pine Script)
+    VOLUME_MULTIPLIER: 1.0,  // Volume Spike Multiplier (match Pine Script)
     VOLUME_SMA_PERIOD: 20,   // Average Volume Period
     
     // Candle Parameters

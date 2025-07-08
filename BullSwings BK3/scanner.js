@@ -8,6 +8,12 @@
 
 const TechnicalIndicators = require('./indicators.js');
 const CONFIG = require('./config.js');
+const { DateTime } = require('luxon');
+function toISTISOString(date) {
+  if (!date) return '';
+  const dt = typeof date === 'string' ? new Date(date) : date;
+  return DateTime.fromJSDate(dt).setZone('Asia/Kolkata').toISO();
+}
 
 class Scanner {
   constructor(dataManager) {
@@ -156,7 +162,7 @@ class Scanner {
         lastUpdate: instrument.lastUpdate,
         
         // Timestamp
-        scanTime: new Date().toISOString()
+        scanTime: toISTISOString(new Date())
       };
       
     } catch (error) {
@@ -335,7 +341,7 @@ class Scanner {
       totalScanned: this.scanResults.length,
       topSignals: this.topSignals.length,
       validSignals: validSignals.length,
-      lastScanTime: this.lastScanTime,
+      lastScanTime: toISTISOString(this.lastScanTime),
       scanInterval: this.config.SCAN_INTERVAL,
       isScanning: this.scanInterval !== null
     };
@@ -349,7 +355,7 @@ class Scanner {
     const topSignals = this.getTopSignals();
     
     const report = {
-      timestamp: new Date().toISOString(),
+      timestamp: toISTISOString(new Date()),
       stats: stats,
       topSignals: topSignals.map(signal => ({
         symbol: signal.symbol,

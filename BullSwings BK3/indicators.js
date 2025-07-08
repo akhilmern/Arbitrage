@@ -10,6 +10,12 @@
  */
 
 const CONFIG = require('./config.js');
+const { DateTime } = require('luxon');
+function toISTISOString(date) {
+  if (!date) return '';
+  const dt = typeof date === 'string' ? new Date(date) : date;
+  return DateTime.fromJSDate(dt).setZone('Asia/Kolkata').toISO();
+}
 
 class TechnicalIndicators {
   constructor() {
@@ -421,7 +427,7 @@ class TechnicalIndicators {
       currentSupertrend: indicators.supertrend,
       currentDirection: indicators.direction,
       // Timestamp
-      timestamp: new Date().toISOString()
+      timestamp: toISTISOString(new Date())
     };
   }
 }

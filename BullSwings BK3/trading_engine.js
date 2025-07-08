@@ -11,6 +11,64 @@
 const CONFIG = require('./config.js');
 const fs = require('fs');
 const path = require('path');
+const { DateTime } = require('luxon'); // Add at the top for timezone handling
+
+// === UPSTOX BROKERAGE & DEDUCTIONS ===
+const UPSTOX_BROKERAGE_RATE = 0.0005; // 0.05% brokerage per trade (₹20 or 0.05%, whichever is lower)
+const UPSTOX_MIN_BROKERAGE = 20; // Minimum brokerage ₹20 per trade
+const UPSTOX_MAX_BROKERAGE = 20;
+const STT_RATE = 0.0005; // 0.05% STT (Securities Transaction Tax)
+const EXCHANGE_TRANSACTION_CHARGE = 0.000053; // 0.0053% exchange transaction charge
+const SEBI_CHARGE = 0.000001; // ₹10 per crore SEBI charge
+const GST_RATE = 0.18; // 18% GST on brokerage
+const STAMP_DUTY = 0.00015; // 0.015% stamp duty (varies by state)
+const DP_CHARGE = 15.93; // DP charges per trade
+
+function calculateUpstoxCosts(buyAmount, sellAmount) {
+  const buyBrokerage = Math.min(UPSTOX_MAX_BROKERAGE, Math.max(UPSTOX_MIN_BROKERAGE, buyAmount * UPSTOX_BROKERAGE_RATE));
+  const sellBrokerage = Math.min(UPSTOX_MAX_BROKERAGE, Math.max(UPSTOX_MIN_BROKERAGE, sellAmount * UPSTOX_BROKERAGE_RATE));
+  const totalBrokerage = buyBrokerage + sellBrokerage;
+  const stt = sellAmount * STT_RATE;
+  const buyExchangeCharge = buyAmount * EXCHANGE_TRANSACTION_CHARGE;
+  const sellExchangeCharge = sellAmount * EXCHANGE_TRANSACTION_CHARGE;
+  const totalExchangeCharge = buyExchangeCharge + sellExchangeCharge;
+  const sebiCharge = ((buyAmount + sellAmount) / 10000000) * 10;
+  const gstOnBrokerage = totalBrokerage * GST_RATE;
+  const stampDuty = buyAmount * STAMP_DUTY;
+  const dpCharges = DP_CHARGE * 2; // Both buy and sell
+  const totalDeductions = totalBrokerage + stt + totalExchangeCharge + sebiCharge + gstOnBrokerage + stampDuty + dpCharges;
+  return {
+    buyBrokerage,
+    sellBrokerage,
+    totalBrokerage,
+    stt,
+    buyExchangeCharge,
+    sellExchangeCharge,
+    totalExchangeCharge,
+    sebiCharge,
+    gstOnBrokerage,
+    stampDuty,
+    dpCharges,
+    totalDeductions
+  };
+}
+
+function displayUpstoxCostBreakdown(buyAmount, sellAmount, symbol = "Trade") {
+  const costs = calculateUpstoxCosts(buyAmount, sellAmount);
+  console.log(`\n💰 Upstox Cost Breakdown for ${symbol}:`);
+  console.log(`   Buy Amount: ₹${buyAmount.toFixed(2)} | Sell Amount: ₹${sellAmount.toFixed(2)}`);
+  console.log(`   Brokerage: ₹${costs.totalBrokerage.toFixed(2)} (Buy: ₹${costs.buyBrokerage.toFixed(2)}, Sell: ₹${costs.sellBrokerage.toFixed(2)})`);
+  console.log(`   STT: ₹${costs.stt.toFixed(2)}`);
+  console.log(`   Exchange Charges: ₹${costs.totalExchangeCharge.toFixed(2)}`);
+  console.log(`   SEBI Charge: ₹${costs.sebiCharge.toFixed(2)}`);
+  console.log(`   GST on Brokerage: ₹${costs.gstOnBrokerage.toFixed(2)}`);
+  console.log(`   Stamp Duty: ₹${costs.stampDuty.toFixed(2)}`);
+  console.log(`   DP Charges: ₹${costs.dpCharges.toFixed(2)}`);
+  console.log(`   Total Costs: ₹${costs.totalDeductions.toFixed(2)}`);
+  return costs;
+}
+
+let BOT_RESTART_TIME = new Date();
 
 class TradingEngine {
   constructor(dataManager = undefined) {
@@ -34,6 +92,8 @@ class TradingEngine {
     
     // Load existing trades if available
     this.loadTrades();
+    // Store recent signalStrengths for smoothing (in-memory only)
+    this.signalStrengthHistory = {};
   }
 
   /**
@@ -67,10 +127,24 @@ class TradingEngine {
       if (!fs.existsSync(resultsDir)) {
         fs.mkdirSync(resultsDir, { recursive: true });
       }
-      
+      const { DateTime } = require('luxon');
+      // Helper to convert to IST ISO string
+      function toISTISOString(date) {
+        if (!date) return '';
+        const dt = typeof date === 'string' ? new Date(date) : date;
+        return DateTime.fromJSDate(dt).setZone('Asia/Kolkata').toISO();
+      }
+      // Deep copy and convert all trade timestamps to IST
+      const tradesIST = this.trades.map(trade => {
+        const t = { ...trade };
+        if (t.timestamp) t.timestamp = toISTISOString(t.timestamp);
+        if (t.entryTime) t.entryTime = toISTISOString(t.entryTime);
+        if (t.exitTime) t.exitTime = toISTISOString(t.exitTime);
+        return t;
+      });
       const tradesPath = path.join(resultsDir, CONFIG.LOGGING.TRADES_FILE);
       const tradesData = {
-        timestamp: new Date().toISOString(),
+        timestamp: toISTISOString(new Date()),
         capital: this.capital,
         availableCapital: this.availableCapital,
         totalPnL: this.totalPnL,
@@ -78,14 +152,11 @@ class TradingEngine {
         winningTrades: this.winningTrades,
         losingTrades: this.losingTrades,
         winRate: this.totalTrades > 0 ? (this.winningTrades / this.totalTrades) * 100 : 0,
-        trades: this.trades
+        trades: tradesIST
       };
-      
       fs.writeFileSync(tradesPath, JSON.stringify(tradesData, null, 2));
-      
       // Also save a CSV version for easy analysis
       this.saveTradesCSV();
-      
     } catch (error) {
       console.error('❌ Error saving trades:', error.message);
     }
@@ -340,6 +411,7 @@ class TradingEngine {
     }
     
     console.log('='.repeat(80));
+    console.log(`🟢 ORDER BOUGHT: ${signal.symbol} | Qty: ${quantity} | Price: ₹${entryPrice.toFixed(2)} | Time: ${timestamp.toLocaleString()}`);
     
     return position;
   }
@@ -382,6 +454,12 @@ class TradingEngine {
       return { shouldClose: false, reason: null };
     }
     const currentPrice = position.currentPrice;
+    // Enforce minimum hold time for all exits
+    const minHoldTimeMs = (this.config.MIN_HOLD_TIME_MINUTES || 0) * 60 * 1000;
+    const holdTime = Date.now() - position.entryTime.getTime();
+    if (holdTime < minHoldTimeMs) {
+      return { shouldClose: false, reason: `Min Hold Time (${this.config.MIN_HOLD_TIME_MINUTES} min) Not Reached` };
+    }
     // Check stop loss
     if (currentPrice <= position.stopLoss) {
       return { shouldClose: true, reason: 'Stop Loss' };
@@ -391,18 +469,30 @@ class TradingEngine {
       return { shouldClose: true, reason: 'Trailing Stop' };
     }
     // Combined exit: signal decay OR hold time exceeded
-    const holdTime = Date.now() - position.entryTime.getTime();
     const minHoldTime = this.config.HOLD_TIME_MINUTES * 60 * 1000;
     let signalDecay = false;
     let holdTimeExceeded = false;
-    // Check signal decay (if new signal is provided)
+    // --- Smoothing signal strength for decay check ---
     if (currentSignal && this.config.EXIT_ON_SIGNAL_DILUTION) {
+      const symbol = position.symbol;
+      if (!this.signalStrengthHistory[symbol]) {
+        this.signalStrengthHistory[symbol] = [];
+      }
+      // Add current signal strength to history (keep last 3)
+      this.signalStrengthHistory[symbol].push(currentSignal.signal.signalStrength);
+      if (this.signalStrengthHistory[symbol].length > 3) {
+        this.signalStrengthHistory[symbol].shift();
+      }
+      // Calculate SMA of last 3 signalStrengths
+      const history = this.signalStrengthHistory[symbol];
+      const smoothedSignalStrength = history.reduce((a, b) => a + b, 0) / history.length;
       const epsilon = 0.01;
       const dilutionThreshold = position.signalStrength * 0.7;
-      if (currentSignal.signal.signalStrength < dilutionThreshold - epsilon) {
+      if (smoothedSignalStrength < dilutionThreshold - epsilon) {
         signalDecay = true;
       }
     }
+    // --- End smoothing ---
     // Check hold time
     if (holdTime >= minHoldTime) {
       holdTimeExceeded = true;
@@ -429,27 +519,29 @@ class TradingEngine {
       console.log(`❌ No open position found for ${symbol}`);
       return null;
     }
-    
     const exitPrice = position.currentPrice;
     const exitValue = position.quantity * exitPrice;
     const pnl = position.pnl;
     const pnlPercent = position.pnlPercent;
-    
+    const buyAmount = position.entryPrice * position.quantity;
+    const sellAmount = exitPrice * position.quantity;
+    // Calculate Upstox costs
+    const upstoxCosts = calculateUpstoxCosts(buyAmount, sellAmount);
+    const netPnl = pnl - upstoxCosts.totalDeductions;
     // Use custom timestamp for backtesting, otherwise use current time
     const timestamp = customTimestamp || new Date();
-    
     // Update position status
     position.status = 'CLOSED';
     position.exitPrice = exitPrice;
     position.exitTime = timestamp;
     position.exitReason = reason;
-    
+    position.grossPnl = pnl;
+    position.netPnl = netPnl;
+    position.upstoxCharges = upstoxCosts;
     // Return capital
     this.availableCapital += exitValue;
-    
-    // Update performance metrics
-    this.updatePerformance(pnl, pnlPercent);
-    
+    // Update performance metrics (use netPnl for stats)
+    this.updatePerformance(netPnl, pnlPercent);
     // Find and update the original trade record
     const originalTrade = this.trades.find(t => t.symbol === symbol && t.status === 'OPEN');
     if (originalTrade) {
@@ -458,21 +550,19 @@ class TradingEngine {
       originalTrade.exitTime = timestamp.toISOString();
       originalTrade.exitReason = reason;
       originalTrade.pnl = pnl;
+      originalTrade.netPnl = netPnl;
+      originalTrade.upstoxCharges = upstoxCosts;
       originalTrade.pnlPercent = pnlPercent;
       originalTrade.holdTime = this.formatDuration(position.entryTime, position.exitTime);
       originalTrade.finalValue = exitValue;
     }
-    
     // Remove from active positions
     this.positions.delete(symbol);
-    
     // Save trades
     this.saveTrades();
-    
     // Enhanced console logging
-    const emoji = pnl >= 0 ? '💰' : '📉';
-    const profitEmoji = pnl >= 0 ? '✅' : '❌';
-    
+    const emoji = netPnl >= 0 ? '💰' : '📉';
+    const profitEmoji = netPnl >= 0 ? '✅' : '❌';
     console.log('\n' + '='.repeat(80));
     console.log(`${emoji} TRADE CLOSED ${profitEmoji}`);
     console.log('='.repeat(80));
@@ -485,22 +575,22 @@ class TradingEngine {
     console.log(`📊 Quantity: ${position.quantity.toLocaleString()} shares`);
     console.log(`💵 Entry Value: ₹${(position.entryPrice * position.quantity).toLocaleString()}`);
     console.log(`💵 Exit Value: ₹${exitValue.toLocaleString()}`);
-    console.log(`📈 P&L: ₹${pnl.toFixed(2)} (${pnlPercent.toFixed(2)}%)`);
+    console.log(`📈 Gross P&L: ₹${pnl.toFixed(2)} (${pnlPercent.toFixed(2)}%)`);
+    console.log(`💸 Upstox Charges: ₹${upstoxCosts.totalDeductions.toFixed(2)}`);
+    console.log(`📈 Net P&L: ₹${netPnl.toFixed(2)} (${pnlPercent.toFixed(2)}%)`);
     console.log(`⏱️ Hold Time: ${this.formatDuration(position.entryTime, position.exitTime)}`);
     console.log(`🎯 Exit Reason: ${reason}`);
     console.log(`📈 Signal Strength: ${position.signalStrength.toFixed(1)}/100`);
     console.log(`🏆 Ranking Score: ${position.rankingScore.toFixed(1)}/100`);
-    
+    displayUpstoxCostBreakdown(buyAmount, sellAmount, symbol);
     if (customTimestamp) {
       console.log(`📅 Historical Time: ${customTimestamp.toLocaleString()}`);
     }
-    
     console.log('='.repeat(80));
-    
+    console.log(`🔴 ORDER SOLD: ${symbol} | Qty: ${position.quantity} | Price: ₹${exitPrice.toFixed(2)} | Time: ${timestamp.toLocaleString()} | Reason: ${reason}`);
     // Create trade summary for results
-    this.saveTradeSummary(originalTrade || { symbol, entryPrice: position.entryPrice, exitPrice, pnl, pnlPercent });
-    
-    return trade;
+    this.saveTradeSummary(originalTrade || { symbol, entryPrice: position.entryPrice, exitPrice, pnl, netPnl, upstoxCharges: upstoxCosts, pnlPercent });
+    return { ...position, netPnl, upstoxCharges: upstoxCosts };
   }
 
   /**
@@ -664,50 +754,103 @@ class TradingEngine {
   generateTradeReport() {
     try {
       const resultsDir = path.join(__dirname, 'Results');
-      const now = new Date();
-      const dateStr = now.toISOString().split('T')[0];
-      const timeStr = now.toTimeString().split(' ')[0].replace(/:/g, '-');
-      const reportPath = path.join(resultsDir, `trade_report_${dateStr}_${timeStr}.json`);
-      
-      const closedTrades = this.trades.filter(t => t.status === 'CLOSED');
-      const openTrades = this.trades.filter(t => t.status === 'OPEN');
-      
+      const nowIST = DateTime.now().setZone('Asia/Kolkata');
+      const reportPath = path.join(resultsDir, `trade_report_${nowIST.toFormat('yyyy-LL-dd_HH-mm-ss')}_IST.json`);
+      // Only include trades opened after BOT_RESTART_TIME
+      const newTrades = this.trades.filter(trade => new Date(trade.entryTime || trade.timestamp) >= BOT_RESTART_TIME);
+      const closedTrades = newTrades.filter(t => t.status === 'CLOSED');
+      const openTrades = newTrades.filter(t => t.status === 'OPEN');
+      // Remove upstoxCharges but add totalDeductions and grossPnL to each trade in the report
+      function stripChargesAndAddTotalDeductions(trade) {
+        const { upstoxCharges, signal, metadata, ...rest } = trade;
+        let totalDeductions = upstoxCharges && typeof upstoxCharges.totalDeductions !== 'undefined' ? upstoxCharges.totalDeductions : undefined;
+        let grossPnL = undefined;
+        if (typeof totalDeductions !== 'undefined' && typeof rest.pnl === 'number') {
+          grossPnL = rest.pnl + totalDeductions;
+        }
+        if (typeof totalDeductions !== 'undefined' && typeof grossPnL !== 'undefined') {
+          return { ...rest, totalDeductions, grossPnL };
+        } else if (typeof totalDeductions !== 'undefined') {
+          return { ...rest, totalDeductions };
+        } else {
+          return rest;
+        }
+      }
       const report = {
-        generatedAt: new Date().toISOString(),
+        timestamp: nowIST.toISO(), // ISO string in IST with offset
         summary: {
-          totalTrades: this.totalTrades,
+          totalTrades: newTrades.length,
           closedTrades: closedTrades.length,
           openTrades: openTrades.length,
-          winningTrades: this.winningTrades,
-          losingTrades: this.losingTrades,
-          winRate: this.totalTrades > 0 ? (this.winningTrades / this.totalTrades) * 100 : 0,
-          totalPnL: this.totalPnL,
-          totalPnLPercent: this.totalPnL / this.capital * 100,
-          maxDrawdown: this.maxDrawdown,
-          initialCapital: this.capital,
-          currentCapital: this.capital + this.totalPnL
-        },
-        performance: {
-          avgWin: closedTrades.filter(t => t.pnl > 0).reduce((sum, t) => sum + t.pnl, 0) / this.winningTrades || 0,
-          avgLoss: closedTrades.filter(t => t.pnl < 0).reduce((sum, t) => sum + t.pnl, 0) / this.losingTrades || 0,
-          bestTrade: closedTrades.reduce((best, t) => t.pnl > best.pnl ? t : best, { pnl: -Infinity }),
-          worstTrade: closedTrades.reduce((worst, t) => t.pnl < worst.pnl ? t : worst, { pnl: Infinity }),
-          avgHoldTime: closedTrades.reduce((sum, t) => sum + (t.holdTime || 0), 0) / closedTrades.length || 0
+          totalPnL: closedTrades.reduce((sum, t) => sum + (t.pnl || 0), 0),
+          avgHoldTime: closedTrades.reduce((sum, t) => sum + (t.holdTime || 0), 0) / (closedTrades.length || 1)
         },
         trades: {
-          closed: closedTrades,
-          open: openTrades
-        },
-        analysis: {
-          bySymbol: this.analyzeTradesBySymbol(),
-          byExitReason: this.analyzeTradesByExitReason(),
-          byTimeOfDay: this.analyzeTradesByTimeOfDay()
+          closed: closedTrades.map(stripChargesAndAddTotalDeductions),
+          open: openTrades.map(stripChargesAndAddTotalDeductions)
         }
       };
-      
       fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
-      console.log(`📋 Detailed trade report saved to: ${reportPath}`);
-      
+      console.log(`📋 New trade report (since restart) saved to: ${reportPath}`);
+
+      // --- CSV Export ---
+      // Helper to flatten trade for CSV (excluding signal, metadata, upstox charges)
+      function tradeToCsvRow(trade) {
+        // List only the fields to include (excluding signal, metadata, upstox charges)
+        // We'll include: id, symbol, type, quantity, entryPrice, exitPrice, positionValue, finalValue, timestamp, entryTime, exitTime, rankingScore, status, pnl, pnlPercent, holdTime, exitReason
+        return [
+          trade.id || '',
+          trade.symbol || '',
+          trade.type || '',
+          trade.quantity || '',
+          trade.entryPrice || '',
+          trade.exitPrice || '',
+          trade.positionValue || '',
+          trade.finalValue || '',
+          trade.timestamp || '',
+          trade.entryTime || '',
+          trade.exitTime || '',
+          trade.rankingScore || '',
+          trade.status || '',
+          trade.pnl || '',
+          trade.pnlPercent || '',
+          trade.holdTime || '',
+          trade.exitReason || ''
+        ];
+      }
+      const csvHeader = [
+        'Trade ID',
+        'Symbol',
+        'Type',
+        'Quantity',
+        'Entry Price',
+        'Exit Price',
+        'Position Value',
+        'Final Value',
+        'Timestamp',
+        'Entry Time',
+        'Exit Time',
+        'Ranking Score',
+        'Status',
+        'PnL',
+        'PnL %',
+        'Hold Time',
+        'Exit Reason'
+      ];
+      // Combine closed and open trades for the CSV
+      const allTrades = [...closedTrades, ...openTrades];
+      const csvRows = [csvHeader.join(',')];
+      allTrades.forEach(trade => {
+        csvRows.push(tradeToCsvRow(trade).map(v => (typeof v === 'string' && v.includes(',') ? '"' + v + '"' : v)).join(','));
+      });
+      const csvContent = csvRows.join('\n');
+      const csvPath = reportPath.replace(/\.json$/, '.csv');
+      fs.writeFileSync(csvPath, csvContent);
+      console.log(`📋 Trade report CSV saved to: ${csvPath}`);
+      // --- End CSV Export ---
+
+      // Update trade_summary.json with full historical analysis
+      this.saveTradeSummaryAnalysis();
     } catch (error) {
       console.error('❌ Error generating trade report:', error.message);
     }
@@ -818,6 +961,68 @@ class TradingEngine {
   resetDailyPnL() {
     this.dailyPnL = 0;
     console.log('🔄 Daily P&L reset');
+  }
+
+  setBotRestartTime(restartTime = null) {
+    BOT_RESTART_TIME = restartTime || new Date();
+  }
+
+  saveTradeSummaryAnalysis() {
+    try {
+      const resultsDir = path.join(__dirname, 'Results');
+      const summaryPath = path.join(resultsDir, 'trade_summary.json');
+      const trades = this.trades;
+      const nowIST = DateTime.now().setZone('Asia/Kolkata');
+      // Analysis by symbol
+      const bySymbol = {};
+      trades.forEach(trade => {
+        if (!bySymbol[trade.symbol]) {
+          bySymbol[trade.symbol] = { totalTrades: 0, winningTrades: 0, losingTrades: 0, totalPnL: 0, avgPnL: 0, winRate: 0 };
+        }
+        bySymbol[trade.symbol].totalTrades++;
+        if (trade.pnl > 0) bySymbol[trade.symbol].winningTrades++;
+        if (trade.pnl < 0) bySymbol[trade.symbol].losingTrades++;
+        bySymbol[trade.symbol].totalPnL += trade.pnl || 0;
+      });
+      Object.keys(bySymbol).forEach(sym => {
+        const s = bySymbol[sym];
+        s.avgPnL = s.totalTrades ? s.totalPnL / s.totalTrades : 0;
+        s.winRate = s.totalTrades ? (s.winningTrades / s.totalTrades) * 100 : 0;
+      });
+      // Analysis by exit reason
+      const byExitReason = {};
+      trades.forEach(trade => {
+        const reason = trade.exitReason || 'Unknown';
+        if (!byExitReason[reason]) byExitReason[reason] = { count: 0, totalPnL: 0, avgPnL: 0 };
+        byExitReason[reason].count++;
+        byExitReason[reason].totalPnL += trade.pnl || 0;
+      });
+      Object.keys(byExitReason).forEach(r => {
+        const e = byExitReason[r];
+        e.avgPnL = e.count ? e.totalPnL / e.count : 0;
+      });
+      // Analysis by time of day
+      const byTimeOfDay = { morning: { count: 0, totalPnL: 0, avgPnL: 0 }, afternoon: { count: 0, totalPnL: 0, avgPnL: 0 }, evening: { count: 0, totalPnL: 0, avgPnL: 0 } };
+      trades.forEach(trade => {
+        if (!trade.exitTime) return;
+        const hour = new Date(trade.exitTime).getHours();
+        let bucket = 'morning';
+        if (hour >= 12 && hour < 16) bucket = 'afternoon';
+        if (hour >= 16) bucket = 'evening';
+        byTimeOfDay[bucket].count++;
+        byTimeOfDay[bucket].totalPnL += trade.pnl || 0;
+      });
+      Object.keys(byTimeOfDay).forEach(b => {
+        const t = byTimeOfDay[b];
+        t.avgPnL = t.count ? t.totalPnL / t.count : 0;
+      });
+      // Save summary with timestamp
+      const summary = { timestamp: nowIST.toFormat('yyyy-LL-dd HH:mm:ss ZZZZ'), bySymbol, byExitReason, byTimeOfDay };
+      fs.writeFileSync(summaryPath, JSON.stringify(summary, null, 2));
+      console.log('📊 Updated trade_summary.json with full analysis.');
+    } catch (error) {
+      console.error('❌ Error saving trade summary analysis:', error.message);
+    }
   }
 }
 

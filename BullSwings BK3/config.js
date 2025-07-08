@@ -7,7 +7,8 @@
 
 module.exports = {
   // === API Configuration ===
-  ACCESS_TOKEN: "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODZiNDNlMDU3MGU3MDNhYTY0MzBjMTAiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTg2MDE5MiwiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUxOTI1NjAwfQ.-gCbUYGeK_3AbTzhJ1jczl6UmRfwzJFVjNlzMn3os_o",
+  ACCESS_TOKEN: "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiIzUUM4REsiLCJqdGkiOiI2ODZjOTU0MWJhYzIwNTAzY2EyZGRmNjciLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6ZmFsc2UsImlhdCI6MTc1MTk0NjU2MSwiaXNzIjoidWRhcGktZ2F0ZXdheS1zZXJ2aWNlIiwiZXhwIjoxNzUyMDEyMDAwfQ.sSvM4lceFHgtpEZuaQG6PjFJYBpMikT6qw_F4Z5o2VQ",
+
   API_VERSION: "2.0",
   
   // === Instruments Universe ===
@@ -53,9 +54,10 @@ module.exports = {
     STOP_LOSS_PERCENT: 2,    // Stop loss percentage per position
     
     // Entry/Exit Rules
-    MIN_SIGNAL_STRENGTH: 45, // Minimum signal strength to enter
+    MIN_SIGNAL_STRENGTH: 30, // Minimum signal strength to enter
     EXIT_ON_SIGNAL_DILUTION: true,
-    HOLD_TIME_MINUTES: 60,   // Minimum hold time in minutes
+    HOLD_TIME_MINUTES: 45,   // Max hold time in minutes
+    MIN_HOLD_TIME_MINUTES: 10, // Minimum hold time in minutes
   },
   
   // === Scanner Configuration ===
