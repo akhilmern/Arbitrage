@@ -99,11 +99,9 @@ class Scanner {
       if (!signal.entryCondition) {
         // Debug: Print which entry conditions failed
         const failedConditions = [];
-        const configEntry = require('./config.js').ENTRY_CONDITIONS;
-        if (configEntry.REQUIRE_SUPERTREND_FLIP && !signal.supertrendFlip) failedConditions.push('Supertrend Flip');
-        if (configEntry.REQUIRE_RSI_OK && !signal.rsiOK) failedConditions.push('RSI OK');
-        if (configEntry.REQUIRE_VOLUME_OK && !signal.volumeOK) failedConditions.push('Volume OK');
-        if (configEntry.ALLOW_BULLISH_OVERRIDE && !signal.bullishOverride) failedConditions.push('Bullish Override');
+        if (!signal.vwapReclaim) failedConditions.push('VWAP Reclaim');
+        if (!signal.rsiOK) failedConditions.push('RSI 45-60');
+        if (!signal.volumeOK) failedConditions.push('2x Avg Volume');
         console.log(`❌ ${instrument.symbol}: Entry blocked. Failed conditions: ${failedConditions.join(', ') || 'Unknown'}`);
         return null;
       }

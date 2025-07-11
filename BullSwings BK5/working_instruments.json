@@ -1,0 +1,102 @@
+[
+  {
+    "nseKey": "NSE_EQ|INE669E01016",
+    "bseKey": "BSE_EQ|INE669E01016",
+    "symbol": "IDEA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE528G01035",
+    "bseKey": "BSE_EQ|INE528G01035",
+    "symbol": "YESBANK"
+  },
+  {
+    "nseKey": "NSE_EQ|INE821I01022",
+    "bseKey": "BSE_EQ|INE821I01022",
+    "symbol": "IRB"
+  },
+  {
+    "nseKey": "NSE_EQ|INE584A01023",
+    "bseKey": "BSE_EQ|INE584A01023",
+    "symbol": "NMDC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE092T01019",
+    "bseKey": "BSE_EQ|INE092T01019",
+    "symbol": "IDFCFIRSTB"
+  },
+  {
+    "nseKey": "NSE_EQ|INE647O01011",
+    "bseKey": "BSE_EQ|INE647O01011",
+    "symbol": "ABFRL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE776C01039",
+    "bseKey": "BSE_EQ|INE776C01039",
+    "symbol": "GMRAIRPORT"
+  },
+  {
+    "nseKey": "NSE_EQ|INE848E01016",
+    "bseKey": "BSE_EQ|INE848E01016",
+    "symbol": "NHPC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE548A01028",
+    "bseKey": "BSE_EQ|INE548A01028",
+    "symbol": "HFCL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE002L01015",
+    "bseKey": "BSE_EQ|INE002L01015",
+    "symbol": "SJVN"
+  },
+  {
+    "nseKey": "NSE_EQ|INE160A01022",
+    "bseKey": "BSE_EQ|INE160A01022",
+    "symbol": "PNB"
+  },
+  {
+    "nseKey": "NSE_EQ|INE476A01022",
+    "bseKey": "BSE_EQ|INE476A01022",
+    "symbol": "CANBK"
+  },
+  {
+    "nseKey": "NSE_EQ|INE084A01016",
+    "bseKey": "BSE_EQ|INE084A01016",
+    "symbol": "BANKINDIA"
+  },
+  {
+    "nseKey": "NSE_EQ|INE095N01031",
+    "bseKey": "BSE_EQ|INE095N01031",
+    "symbol": "NBCC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE114A01011",
+    "bseKey": "BSE_EQ|INE114A01011",
+    "symbol": "SAIL"
+  },
+  {
+    "nseKey": "NSE_EQ|INE053F01010",
+    "bseKey": "BSE_EQ|INE053F01010",
+    "symbol": "IRFC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE242A01010",
+    "bseKey": "BSE_EQ|INE242A01010",
+    "symbol": "IOC"
+  },
+  {
+    "nseKey": "NSE_EQ|INE692A01016",
+    "bseKey": "BSE_EQ|INE692A01016",
+    "symbol": "UNIONBANK"
+  },
+  {
+    "nseKey": "NSE_EQ|INE775A01035",
+    "bseKey": "BSE_EQ|INE775A01035",
+    "symbol": "MOTHERSON"
+  },
+  {
+    "nseKey": "NSE_EQ|INE081A01020",
+    "bseKey": "BSE_EQ|INE081A01020",
+    "symbol": "TATASTEEL"
+  }
+]

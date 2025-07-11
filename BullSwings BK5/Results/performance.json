@@ -1,0 +1,31 @@
+{
+  "timestamp": "2025-07-11T15:21:38.646+05:30",
+  "uptime": "0h 12m 45s",
+  "startTime": "2025-07-11T15:08:53.456+05:30",
+  "endTime": "2025-07-11T15:21:38.646+05:30",
+  "scanCount": 0,
+  "tradeCount": 0,
+  "performance": {
+    "capital": 100000,
+    "currentCapital": 100000,
+    "availableCapital": 100000,
+    "totalPnL": 0,
+    "dailyPnL": 0,
+    "totalReturn": 0,
+    "maxDrawdown": 0,
+    "totalTrades": 0,
+    "winningTrades": 0,
+    "losingTrades": 0,
+    "winRate": 0,
+    "openPositions": 0,
+    "maxPositions": 5
+  },
+  "scanStats": {
+    "totalScanned": 0,
+    "topSignals": 0,
+    "validSignals": 0,
+    "lastScanTime": "2025-07-11T15:18:53.539+05:30",
+    "scanInterval": 300000,
+    "isScanning": false
+  }
+}

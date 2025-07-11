@@ -133,15 +133,14 @@ class BullSwingsBot {
       
       console.log(`\n🔍 Processing ${validSignals.length} valid signals...`);
       
-      // Debug: Print signalStrength and entryCondition for each valid signal
-      validSignals.forEach(signal => {
-        console.log(`DEBUG: ${signal.symbol} | signalStrength: ${signal.signal.signalStrength} | entryCondition: ${signal.signal.entryCondition}`);
-      });
-      
-      // Sort by ranking score and entry condition
+      // Only consider signals where entryCondition is true (VWAP Reclaim strategy)
       const entrySignals = validSignals
         .filter(signal => signal.signal.entryCondition)
-        .sort((a, b) => b.rankingScore - a.rankingScore);
+        .map(signal => ({
+          ...signal,
+          combinedScore: signal.signal.mainEntry ? signal.signal.mainEntry + signal.rankingScore : signal.rankingScore
+        }))
+        .sort((a, b) => b.combinedScore - a.combinedScore);
       
       // Try to open positions for top signals
       for (const signal of entrySignals) {

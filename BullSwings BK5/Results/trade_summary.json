@@ -1,0 +1,22 @@
+{
+  "timestamp": "2025-07-11 20:47:05 GMT+5:30",
+  "bySymbol": {},
+  "byExitReason": {},
+  "byTimeOfDay": {
+    "morning": {
+      "count": 0,
+      "totalPnL": 0,
+      "avgPnL": 0
+    },
+    "afternoon": {
+      "count": 0,
+      "totalPnL": 0,
+      "avgPnL": 0
+    },
+    "evening": {
+      "count": 0,
+      "totalPnL": 0,
+      "avgPnL": 0
+    }
+  }
+}

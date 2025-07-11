@@ -1,0 +1,48 @@
+{
+  "name": "bullswings-algo-bot",
+  "version": "1.0.0",
+  "description": "Advanced algorithmic trading bot implementing Supertrend + RSI + Volume strategy for FNO instruments",
+  "main": "bullswings_bot.js",
+  "scripts": {
+    "start": "node bullswings_bot.js",
+    "test": "node test_bot.js",
+    "test-ws": "node test_v3_websocket.js",
+    "view-trades": "node view_trades.js",
+    "dev": "node --inspect bullswings_bot.js",
+    "scan": "node -e \"require('./bullswings_bot.js').runSingleScan()\""
+  },
+  "keywords": [
+    "algo-trading",
+    "trading-bot",
+    "supertrend",
+    "rsi",
+    "volume-analysis",
+    "fno",
+    "upstox",
+    "technical-analysis",
+    "paper-trading"
+  ],
+  "author": "BullSwings Trading Bot",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "luxon": "^3.6.1",
+    "protobufjs": "^7.2.5",
+    "upstox-js-sdk": "^2.0.0",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/bullswings-algo-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/bullswings-algo-bot/issues"
+  },
+  "homepage": "https://github.com/yourusername/bullswings-algo-bot#readme"
+}

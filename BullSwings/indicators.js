@@ -229,6 +229,24 @@ class TechnicalIndicators {
   }
 
   /**
+   * Calculate VWAP (Volume Weighted Average Price)
+   * Returns array of VWAP values for each candle
+   */
+  calculateVWAP(candles) {
+    if (!candles || candles.length === 0) return null;
+    let cumulativePV = 0;
+    let cumulativeVolume = 0;
+    const vwapArr = [];
+    for (let i = 0; i < candles.length; i++) {
+      const typicalPrice = (candles[i].high + candles[i].low + candles[i].close) / 3;
+      cumulativePV += typicalPrice * candles[i].volume;
+      cumulativeVolume += candles[i].volume;
+      vwapArr.push(cumulativeVolume > 0 ? cumulativePV / cumulativeVolume : typicalPrice);
+    }
+    return vwapArr;
+  }
+
+  /**
    * Calculate all indicators for a given instrument
    */
   calculateAllIndicators(candles) {
@@ -248,6 +266,7 @@ class TechnicalIndicators {
     const rsi = this.calculateRSI(closes);
     const atr = this.calculateATR(highs, lows, closes);
     const volumeSMA = this.calculateVolumeSMA(volumes);
+    const vwapArr = this.calculateVWAP(candles);
 
     // Get current values
     const currentIndex = candles.length - 1;
@@ -257,9 +276,12 @@ class TechnicalIndicators {
     const currentRSI = rsi && rsi.length > 0 ? rsi[rsi.length - 1] : null;
     const currentATR = atr && atr.length > 0 ? atr[atr.length - 1] : null;
     const currentVolumeSMA = volumeSMA && volumeSMA.length > 0 ? volumeSMA[volumeSMA.length - 1] : null;
+    const currentVWAP = vwapArr && vwapArr.length > 0 ? vwapArr[vwapArr.length - 1] : null;
+    const prevVWAP = vwapArr && vwapArr.length > 1 ? vwapArr[vwapArr.length - 2] : null;
 
     // Current candle analysis
     const currentCandle = candles[currentIndex];
+    const previousCandle = candles.length > 1 ? candles[currentIndex - 1] : null;
     const volumeSpike = this.detectVolumeSpike(currentCandle.volume, currentVolumeSMA);
     const bullishCandle = this.detectBullishCandle(
       currentCandle.open,
@@ -267,6 +289,19 @@ class TechnicalIndicators {
       currentCandle.low,
       currentCandle.close
     );
+
+    // VWAP Reclaim logic: price crosses above VWAP with volume surge
+    let vwapReclaim = false;
+    if (
+      previousCandle &&
+      prevVWAP !== null &&
+      currentVWAP !== null &&
+      previousCandle.close < prevVWAP && // was below VWAP
+      currentCandle.close > currentVWAP && // now above VWAP
+      currentCandle.volume >= 2 * (currentVolumeSMA || 0) // 2x avg volume
+    ) {
+      vwapReclaim = true;
+    }
 
     return {
       // Current values
@@ -276,18 +311,19 @@ class TechnicalIndicators {
       rsi: currentRSI,
       atr: currentATR,
       volumeSMA: currentVolumeSMA,
-      
+      vwap: currentVWAP,
+      prevVWAP: prevVWAP,
+      vwapReclaim: vwapReclaim,
       // Current candle analysis
       volumeSpike: volumeSpike,
       bullishCandle: bullishCandle,
-      
       // Full arrays for analysis
       supertrendArray: supertrend ? supertrend.supertrend : null,
       directionArray: supertrend ? supertrend.direction : null,
       rsiArray: rsi,
       atrArray: atr,
       volumeSMAArray: volumeSMA,
-      
+      vwapArray: vwapArr,
       // Raw data
       candles: candles
     };
@@ -381,40 +417,26 @@ class TechnicalIndicators {
 
   /**
    * Generate complete signal analysis
+   * ENTRY: Price crosses above VWAP with 2x avg volume, RSI between 45–60
    */
   generateSignal(indicators, symbol = '') {
-    const config = require('./config.js');
-    const configEntry = config.ENTRY_CONDITIONS;
-    const supertrendFlip = this.isSupertrendFlip(indicators);
-    const rsiConditions = this.checkRSIConditions(indicators);
-    const volumeOK = this.checkVolumeConditions(indicators);
-    const bullishOverride = this.checkBullishOverride(indicators, symbol);
-    const signalStrength = this.calculateSignalStrength(indicators);
-
-    // Main entry logic using config
-    const mainEntry =
-      (!configEntry.REQUIRE_SUPERTREND_FLIP || supertrendFlip) &&
-      (!configEntry.REQUIRE_RSI_OK || rsiConditions.rsiOK) &&
-      (!configEntry.REQUIRE_VOLUME_OK || volumeOK);
-    const entryCondition = mainEntry || (configEntry.ALLOW_BULLISH_OVERRIDE && bullishOverride);
-
+    // VWAP Reclaim + Volume + RSI logic
+    const rsiOK = indicators.rsi !== null && indicators.rsi >= 45 && indicators.rsi <= 60;
+    const vwapReclaim = indicators.vwapReclaim;
+    const volumeOK = indicators.volumeSMA && indicators.candles[indicators.candles.length - 1].volume >= 2 * indicators.volumeSMA;
+    const mainEntry = vwapReclaim && rsiOK && volumeOK;
+    // Exit: momentum candle highs or trailing stop (handled elsewhere)
     return {
-      // Signal conditions
-      supertrendFlip,
-      rsiOK: rsiConditions.rsiOK,
-      rsiStrongBuy: rsiConditions.rsiStrongBuy,
+      vwapReclaim,
+      rsiOK,
       volumeOK,
-      bullishOverride,
       mainEntry,
-      entryCondition,
-      // Signal strength
-      signalStrength,
+      entryCondition: mainEntry,
       // Current values
       currentPrice: indicators.candles[indicators.candles.length - 1].close,
       currentRSI: indicators.rsi,
       currentATR: indicators.atr,
-      currentSupertrend: indicators.supertrend,
-      currentDirection: indicators.direction,
+      currentVWAP: indicators.vwap,
       // Timestamp
       timestamp: new Date().toISOString()
     };
