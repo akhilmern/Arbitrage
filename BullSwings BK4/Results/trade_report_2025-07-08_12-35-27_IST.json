@@ -1,0 +1,14 @@
+{
+  "timestamp": "2025-07-08T12:35:27.078+05:30",
+  "summary": {
+    "totalTrades": 0,
+    "closedTrades": 0,
+    "openTrades": 0,
+    "totalPnL": 0,
+    "avgHoldTime": 0
+  },
+  "trades": {
+    "closed": [],
+    "open": []
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "timestamp": "2025-07-11T12:29:53.215+05:30",
+  "summary": {
+    "totalTrades": 1,
+    "closedTrades": 1,
+    "openTrades": 0,
+    "totalPnL": -7,
+    "avgHoldTime": null
+  },
+  "trades": {
+    "closed": [
+      {
+        "id": "TRADE_1752216694775_d30oqb2e0",
+        "symbol": "HINDUNILVR",
+        "type": "BUY",
+        "quantity": 7,
+        "entryPrice": 2523.8,
+        "positionValue": 17666.600000000002,
+        "timestamp": "2025-07-11T06:51:34.775Z",
+        "entryTime": "2025-07-11T06:51:34.775Z",
+        "rankingScore": 28,
+        "status": "CLOSED",
+        "priceSource": "websocket_ltp",
+        "exitPrice": 2522.8,
+        "exitTime": "2025-07-11T06:59:52.194Z",
+        "exitReason": "Bot Shutdown",
+        "pnl": -7,
+        "netPnl": -99.4474048,
+        "pnlPercent": -0.039622791029400105,
+        "holdTime": "8m",
+        "finalValue": 17659.600000000002,
+        "totalDeductions": 92.4474048,
+        "grossPnL": 85.4474048
+      }
+    ],
+    "open": []
+  }
+}

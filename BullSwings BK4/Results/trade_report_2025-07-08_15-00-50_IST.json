@@ -1,0 +1,61 @@
+{
+  "timestamp": "2025-07-08T15:00:50.588+05:30",
+  "summary": {
+    "totalTrades": 2,
+    "closedTrades": 2,
+    "openTrades": 0,
+    "totalPnL": 47.200000000004366,
+    "avgHoldTime": null
+  },
+  "trades": {
+    "closed": [
+      {
+        "id": "TRADE_1751966180459_s9s297no4",
+        "symbol": "ASIANPAINT",
+        "type": "BUY",
+        "quantity": 8,
+        "entryPrice": 2468.2,
+        "positionValue": 19745.6,
+        "timestamp": "2025-07-08T09:16:20.459Z",
+        "entryTime": "2025-07-08T09:16:20.459Z",
+        "rankingScore": 28,
+        "status": "CLOSED",
+        "priceSource": "websocket_ltp",
+        "exitPrice": 2469,
+        "exitTime": "2025-07-08T09:19:20.460Z",
+        "exitReason": "Signal Decay",
+        "pnl": 6.400000000001455,
+        "netPnl": -87.63071039999855,
+        "pnlPercent": 0.0324122842557403,
+        "holdTime": "3m",
+        "finalValue": 19752,
+        "totalDeductions": 94.0307104,
+        "grossPnL": 100.43071040000146
+      },
+      {
+        "id": "TRADE_1751966390458_hkbemk89t",
+        "symbol": "ASIANPAINT",
+        "type": "BUY",
+        "quantity": 8,
+        "entryPrice": 2468.2,
+        "positionValue": 19745.6,
+        "timestamp": "2025-07-08T09:19:50.458Z",
+        "entryTime": "2025-07-08T09:19:50.458Z",
+        "rankingScore": 28,
+        "status": "CLOSED",
+        "priceSource": "websocket_ltp",
+        "exitPrice": 2473.3,
+        "exitTime": "2025-07-08T09:22:50.507Z",
+        "exitReason": "Signal Decay",
+        "pnl": 40.80000000000291,
+        "netPnl": -53.24976799999709,
+        "pnlPercent": 0.20662831213031216,
+        "holdTime": "3m",
+        "finalValue": 19786.4,
+        "totalDeductions": 94.049768,
+        "grossPnL": 134.8497680000029
+      }
+    ],
+    "open": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "timestamp": "2025-07-08T15:19:02.262+05:30",
+  "summary": {
+    "totalTrades": 2,
+    "closedTrades": 0,
+    "openTrades": 2,
+    "totalPnL": 0,
+    "avgHoldTime": 0
+  },
+  "trades": {
+    "closed": [],
+    "open": [
+      {
+        "id": "TRADE_1751967872174_zo4ng1za7",
+        "symbol": "HINDUNILVR",
+        "type": "BUY",
+        "quantity": 8,
+        "entryPrice": 2395.4,
+        "positionValue": 19163.2,
+        "timestamp": "2025-07-08T09:44:32.174Z",
+        "entryTime": "2025-07-08T09:44:32.174Z",
+        "rankingScore": 28,
+        "status": "OPEN",
+        "priceSource": "websocket_ltp"
+      },
+      {
+        "id": "TRADE_1751967872193_h7tqbhc5g",
+        "symbol": "BHARTIARTL",
+        "type": "BUY",
+        "quantity": 9,
+        "entryPrice": 2031.6,
+        "positionValue": 18284.399999999998,
+        "timestamp": "2025-07-08T09:44:32.193Z",
+        "entryTime": "2025-07-08T09:44:32.193Z",
+        "rankingScore": 23,
+        "status": "OPEN",
+        "priceSource": "websocket_ltp"
+      }
+    ]
+  }
+}

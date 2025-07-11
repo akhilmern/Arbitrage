@@ -1,0 +1,220 @@
+{
+  "timestamp": "2025-07-11 12:29:53 GMT+5:30",
+  "bySymbol": {
+    "INDUSINDBK": {
+      "totalTrades": 3,
+      "winningTrades": 0,
+      "losingTrades": 3,
+      "totalPnL": -87.80000000000291,
+      "avgPnL": -29.266666666667636,
+      "winRate": 0
+    },
+    "SUNPHARMA": {
+      "totalTrades": 1,
+      "winningTrades": 0,
+      "losingTrades": 1,
+      "totalPnL": -54.00000000000546,
+      "avgPnL": -54.00000000000546,
+      "winRate": 0
+    },
+    "GODREJPROP": {
+      "totalTrades": 1,
+      "winningTrades": 1,
+      "losingTrades": 0,
+      "totalPnL": 18.89999999999236,
+      "avgPnL": 18.89999999999236,
+      "winRate": 100
+    },
+    "AXISBANK": {
+      "totalTrades": 1,
+      "winningTrades": 0,
+      "losingTrades": 1,
+      "totalPnL": -8.40000000000191,
+      "avgPnL": -8.40000000000191,
+      "winRate": 0
+    },
+    "TATAMOTORS": {
+      "totalTrades": 4,
+      "winningTrades": 4,
+      "losingTrades": 0,
+      "totalPnL": 90.00000000000819,
+      "avgPnL": 22.500000000002046,
+      "winRate": 100
+    },
+    "M&M": {
+      "totalTrades": 1,
+      "winningTrades": 0,
+      "losingTrades": 0,
+      "totalPnL": 0,
+      "avgPnL": 0,
+      "winRate": 0
+    },
+    "BAJFINANCE": {
+      "totalTrades": 1,
+      "winningTrades": 0,
+      "losingTrades": 0,
+      "totalPnL": 0,
+      "avgPnL": 0,
+      "winRate": 0
+    },
+    "CIPLA": {
+      "totalTrades": 1,
+      "winningTrades": 1,
+      "losingTrades": 0,
+      "totalPnL": 9.8999999999985,
+      "avgPnL": 9.8999999999985,
+      "winRate": 100
+    },
+    "HINDALCO": {
+      "totalTrades": 14,
+      "winningTrades": 11,
+      "losingTrades": 2,
+      "totalPnL": 130.15000000000725,
+      "avgPnL": 9.29642857142909,
+      "winRate": 78.57142857142857
+    },
+    "BANKBARODA": {
+      "totalTrades": 3,
+      "winningTrades": 2,
+      "losingTrades": 1,
+      "totalPnL": -13.279999999999717,
+      "avgPnL": -4.426666666666573,
+      "winRate": 66.66666666666666
+    },
+    "POWERGRID": {
+      "totalTrades": 3,
+      "winningTrades": 2,
+      "losingTrades": 1,
+      "totalPnL": 6.700000000001523,
+      "avgPnL": 2.233333333333841,
+      "winRate": 66.66666666666666
+    },
+    "COALINDIA": {
+      "totalTrades": 3,
+      "winningTrades": 1,
+      "losingTrades": 1,
+      "totalPnL": -13,
+      "avgPnL": -4.333333333333333,
+      "winRate": 33.33333333333333
+    },
+    "SBIN": {
+      "totalTrades": 3,
+      "winningTrades": 2,
+      "losingTrades": 1,
+      "totalPnL": 2.399999999997817,
+      "avgPnL": 0.7999999999992724,
+      "winRate": 66.66666666666666
+    },
+    "DRREDDY": {
+      "totalTrades": 1,
+      "winningTrades": 1,
+      "losingTrades": 0,
+      "totalPnL": 33.00000000000068,
+      "avgPnL": 33.00000000000068,
+      "winRate": 100
+    },
+    "TATASTEEL": {
+      "totalTrades": 8,
+      "winningTrades": 1,
+      "losingTrades": 7,
+      "totalPnL": -27.059999999989373,
+      "avgPnL": -3.3824999999986716,
+      "winRate": 12.5
+    },
+    "JSWSTEEL": {
+      "totalTrades": 34,
+      "winningTrades": 12,
+      "losingTrades": 18,
+      "totalPnL": -39.89999999998963,
+      "avgPnL": -1.1735294117644008,
+      "winRate": 35.294117647058826
+    },
+    "HINDUNILVR": {
+      "totalTrades": 37,
+      "winningTrades": 19,
+      "losingTrades": 15,
+      "totalPnL": 168.19999999997162,
+      "avgPnL": 4.545945945945179,
+      "winRate": 51.35135135135135
+    },
+    "INFY": {
+      "totalTrades": 26,
+      "winningTrades": 20,
+      "losingTrades": 3,
+      "totalPnL": 156.00000000000819,
+      "avgPnL": 6.000000000000314,
+      "winRate": 76.92307692307693
+    },
+    "ASIANPAINT": {
+      "totalTrades": 30,
+      "winningTrades": 17,
+      "losingTrades": 12,
+      "totalPnL": 176.00000000000364,
+      "avgPnL": 5.866666666666788,
+      "winRate": 56.666666666666664
+    },
+    "ULTRACEMCO": {
+      "totalTrades": 25,
+      "winningTrades": 6,
+      "losingTrades": 14,
+      "totalPnL": -52,
+      "avgPnL": -2.08,
+      "winRate": 24
+    },
+    "BHARTIARTL": {
+      "totalTrades": 1,
+      "winningTrades": 0,
+      "losingTrades": 1,
+      "totalPnL": -9.899999999999181,
+      "avgPnL": -9.899999999999181,
+      "winRate": 0
+    },
+    "RELIANCE": {
+      "totalTrades": 1,
+      "winningTrades": 0,
+      "losingTrades": 1,
+      "totalPnL": -12,
+      "avgPnL": -12,
+      "winRate": 0
+    }
+  },
+  "byExitReason": {
+    "Hold Time Exceeded": {
+      "count": 8,
+      "totalPnL": -13.850000000015115,
+      "avgPnL": -1.7312500000018893
+    },
+    "Bot Shutdown": {
+      "count": 15,
+      "totalPnL": -154.18000000000598,
+      "avgPnL": -10.278666666667066
+    },
+    "Signal Decay": {
+      "count": 176,
+      "totalPnL": 641.9400000000227,
+      "avgPnL": 3.6473863636364925
+    },
+    "Unknown": {
+      "count": 3,
+      "totalPnL": 0,
+      "avgPnL": 0
+    }
+  },
+  "byTimeOfDay": {
+    "morning": {
+      "count": 11,
+      "totalPnL": -44.00000000001228,
+      "avgPnL": -4.000000000001116
+    },
+    "afternoon": {
+      "count": 188,
+      "totalPnL": 517.9100000000138,
+      "avgPnL": 2.7548404255319885
+    },
+    "evening": {
+      "count": 0,
+      "totalPnL": 0,
+      "avgPnL": 0
+    }
+  }
+}
